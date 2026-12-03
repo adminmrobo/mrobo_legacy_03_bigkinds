@@ -80,6 +80,7 @@
 <section class="step" id="curation">
   <h3 class="t">기능 1 · 증권 기사 작성을 위한 데이터 큐레이션</h3><span class="chip">방법: 공시 분류 → 재료 묶음</span>
   <div class="talk" data-talk='[["doctor","explain","공시 종류는 수십 가지예요. 당시에는 기자가 찾기 쉽게 다섯 묶음으로 나눴어요."],["jupanbot","cheer","그냥 공시 제목으로 검색하면 되지 않아요?"],["moa","explain","같은 일도 공시 제목이 여러 가지예요. 「최대주주등소유주식변동신고서」와 「주식등의대량보유상황보고서」는 제목은 달라도 둘 다 지분 이야기거든요."]]'></div>
+  <figure class="scene"><img src="img/s04_parcel.webp" alt="공시 한 건의 재료를 나뉜 택배 상자에 담는 시아와 확인표를 체크하는 모아" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>공시 한 건의 재료를 나뉜 택배 상자에 담는 시아와 확인표를 체크하는 모아</figcaption></figure>
   <div class="grid2">
     <div class="box why"><h3>왜 다섯 묶음인가</h3>
       <p>① 실적발표(사업 실적) ② 지배·소유구조(지분율 변동, 계열회사, 합병·분할) ③ 투자·자본의 변동(채권 발행, 자본 변동) ④ 중요 사건(배당·자사주, 소송, 계약 등) ⑤ 경영활동(사업·투자 결정).</p>
@@ -95,7 +96,7 @@
 <section class="step" id="goodbad">
   <h3 class="t">기능 2 · 굿 뉴스/배드 뉴스 판별</h3><span class="chip">방법: 공시 발표 때 주가 변화로 판단 (시장 모형)</span>
   <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
-  <figure class="scene"><img src="img/scene_goodbad_rain.webp" alt="모두가 비를 조금 맞은 날 혼자 흠뻑 젖은 사람 — 비정상 수익률 비유" width="1200" height="800" loading="lazy" onerror="this.parentNode.remove()"><figcaption>모두가 비를 조금 맞은 날 혼자 흠뻑 젖은 사람 — 비정상 수익률 비유</figcaption></figure>
+  <figure class="scene"><img src="img/s04_rain.webp" alt="모두 조금 젖은 날 혼자 흠뻑 젖은 사람 — 공시 효과(비정상 수익률) 비유" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>모두 조금 젖은 날 혼자 흠뻑 젖은 사람 — 공시 효과(비정상 수익률) 비유</figcaption></figure>
   <div class="grid2">
     <div class="box why"><h3>왜 이 방법을 쓰나</h3>
       <p>① 공시 전 평소 기간(70~11거래일 전)에 「시장이 1% 움직이면 이 종목은 얼마나 움직였나」를 직선으로 구합니다. ② 공시 뒤 실제 수익률에서 그 직선이 예상한 몫을 뺍니다. 남은 것이 공시 때문에 더 움직인 몫(비정상 수익률)입니다. ③ 공시 당일부터 이틀 뒤까지 더하고, 평소 흔들림과 견줘 충분히 크면 굿 또는 배드로 판정합니다.</p>

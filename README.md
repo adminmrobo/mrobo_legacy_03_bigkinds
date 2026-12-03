@@ -16,7 +16,7 @@ python -m unittest discover -s tests
 
 파이썬 3.9 이상, 추가 설치 없음. GitHub Actions에서 push마다 시험합니다.
 
-페이지 그림은 OpenAI 이미지 API로 받습니다 → [`bigkinds2017/IMAGES.md`](bigkinds2017/IMAGES.md) (내 컴퓨터 또는 Actions 「그림 받기」).
+페이지 그림은 GPT 이미지 API 작업 꾸러미로 받아 `bigkinds2017/tools/place_images.py`로 넣습니다 → [`bigkinds2017/IMAGES.md`](bigkinds2017/IMAGES.md)
 
 - 데이터는 모두 예시입니다(가상 기업, 시뮬레이션 시세, 연구실이 쓴 예시 기사). 투자 권유가 아닙니다.
 - 원 발표 자료의 개인정보(발표자 연락처, 팀 구성원 이름·경력)와 투자 조건은 싣지 않았습니다.

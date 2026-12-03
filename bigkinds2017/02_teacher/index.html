@@ -81,6 +81,7 @@
 <section class="step" id="step-1">
   <h3 class="t">① 무엇을 쓰나 — 항목 순위 세기</h3><span class="chip">방법: 기사마다 쓰인 항목을 세어 순위 매기기</span>
   <div class="talk" data-talk='[["doctor","explain","공시표에는 매출액, 영업이익, 당기순이익, 자산, 부채… 많아요. 기사에는 무엇이 가장 많이 나왔을까요?"],["jupanbot","cheer","매출액이요! 회사는 많이 팔아야 하니까요!"],["moa","explain","세어 보니 영업이익 16편, 매출액 14편, 당기순이익 4편이었어요. 1등은 영업이익이에요."]]'></div>
+  <figure class="scene"><img src="img/s02_corpus.webp" alt="기사 묶음을 분류하는 시아와 세어서 모으는 모아" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>기사 묶음을 분류하는 시아와 세어서 모으는 모아</figcaption></figure>
   <div class="box why"><h3>왜 세어 보나</h3>
     <p>기자가 가장 자주 쓰는 항목이 독자가 가장 궁금해하는 항목이라고 봤습니다. 그래서 3차 봇은 제목에 영업이익을 먼저 올립니다(부호가 바뀐 항목이 있으면 그것이 먼저).</p>
     <p class="easy">쉽게 말하면: 손님이 가장 많이 찾는 메뉴를 메뉴판 맨 위에 올리는 것</p>
@@ -101,6 +102,7 @@
 <section class="step" id="step-3">
   <h3 class="t">③ 어떤 낱말로 — 증감률에 따라 낱말 고르기</h3><span class="chip">방법: 낱말마다 쓰인 증감률 범위를 보고 경계 정하기</span>
   <div class="talk" data-talk='[["doctor","explain","기사들은 「급증」 「증가」 「소폭 증가」를 섞어 써요. 어디서부터 급증일까요?"],["jupanbot","cheer","딱 50%부터 급증이죠! 반올림하기 좋잖아요."],["fruitfly","think","그건 네가 정한 거잖아. 예시에서는 34.5%까지 「증가」, 61.0%부터 「급증」이었어. 둘 사이 어딘가야."]]'></div>
+  <figure class="scene"><img src="img/s02_numberline.webp" alt="두 점의 한가운데에 경계를 긋는 모아" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>두 점의 한가운데에 경계를 긋는 모아</figcaption></figure>
   <div class="grid2">
     <div class="box why"><h3>왜 이 방법을 쓰나</h3>
       <p>① 낱말마다 그 낱말이 쓰인 기사들의 증감률을 모읍니다. ② 「증가」로 쓴 가장 큰 값과 「급증」으로 쓴 가장 작은 값을 찾습니다. ③ 그 둘의 한가운데를 경계로 삼습니다.</p>
