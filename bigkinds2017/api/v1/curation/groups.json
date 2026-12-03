@@ -1,0 +1,57 @@
+{
+ "groups": [
+  {
+   "key": "earnings",
+   "name": "실적발표",
+   "items": [
+    "사업 실적"
+   ]
+  },
+  {
+   "key": "ownership",
+   "name": "지배·소유구조",
+   "items": [
+    "지분율 변동",
+    "계열회사",
+    "합병·분할"
+   ]
+  },
+  {
+   "key": "capital",
+   "name": "투자·자본의 변동",
+   "items": [
+    "채권 발행",
+    "자본 변동"
+   ]
+  },
+  {
+   "key": "events",
+   "name": "중요 사건",
+   "items": [
+    "배당·자사주",
+    "소송",
+    "특허·계약",
+    "최대주주 변경"
+   ]
+  },
+  {
+   "key": "management",
+   "name": "경영활동",
+   "items": [
+    "사업·투자 결정"
+   ]
+  }
+ ],
+ "covered": [
+  {
+   "type": "EARNINGS",
+   "group": "earnings",
+   "item": "사업 실적"
+  },
+  {
+   "type": "STAKE",
+   "group": "ownership",
+   "item": "지분율 변동"
+  }
+ ]
+}

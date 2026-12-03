@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기자를 위한 API — 데이터 큐레이션과 굿/배드 뉴스 판별 · 빅카인즈 2017</title>
+<meta name="description" content="공시 한 건으로 기사를 쓸 재료를 묶어 배달하는 큐레이션 API와, 공시 뒤 주가 움직임으로 굿 뉴스·배드 뉴스를 가리는 기능을 직접 써 보는 서비스 소개. 당시 소스코드를 바탕으로 다시 구현했습니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="기자를 위한 API — 큐레이션과 굿/배드 뉴스 판별">
+<meta property="og:description" content="기사 작성용 데이터를 간편하고 빠르게 맞춤 배송">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/fruitfly.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>빅카인즈 2017 · 04 API</b>
+<nav><a href="#summary">3줄 요약</a><a href="#flow">큰 그림</a><a href="#curation">큐레이션</a><a href="#goodbad">굿/배드</a><a href="#demo">직접 해 보기</a><a href="#api">API 명세</a><a href="#run">실행</a><a href="../">← 목차</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">04 · M-Robo News Bot API service</span>
+  <h1>기자를 위한 API<br>기사 재료를 맞춤 배송하고, 좋은 소식인지 가려 주다</h1>
+  <p class="lead">로봇기자가 쌓은 데이터를 이제 사람 기자에게 돌려줍니다. 기능 1은 기사 작성용 데이터 큐레이션, 기능 2는 공시 뒤 주가 움직임으로 굿 뉴스와 배드 뉴스를 가리는 판별입니다.</p>
+  <div class="crewrow"><img data-crew="doctor:explain" alt="박사"><img data-crew="haru:think" alt="조수 하루"><img data-crew="fruitfly:explain" alt="초파리 연구원"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="sia:happy" alt="인턴 시아"><img data-crew="moa:explain" alt="인턴 모아"></div>
+  <p class="note-origin">이 서비스는 (주)M-Robo가 2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업에서 설계한 기자용 API를 소개합니다. <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>이며, 공시·시세는 가상 기업의 예시 값입니다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>처음 오신 분께 — 이 페이지를 3줄로</b>
+    <ol>
+      <li><b>무엇을:</b> 공시 번호 하나를 보내면 ① 분류 ② 핵심 숫자와 증감 ③ 비교 대상 ④ 주가 반응 ⑤ 굿/배드 판정 ⑥ 추천 제목을 한 묶음으로 돌려줍니다.</li>
+      <li><b>왜 중요한가:</b> 기자가 공시 원문, 지난해 숫자, 시세 창을 오가며 맞춰 보는 시간을 줄여 줍니다. 중소형주 기사를 쓸 여력이 생깁니다.</li>
+      <li><b>업무에서는:</b> 「이 공시가 시장에서 좋은 소식으로 받아들여졌나」를 숫자 하나(판정 점수)로 먼저 보고, 기사의 방향을 정합니다.</li>
+    </ol>
+    <p style="margin:10px 0 0">코드와 수식을 몰라도 끝까지 읽을 수 있습니다.</p>
+    <details><summary>영어 약어 풀이</summary>
+      <p>API = 프로그램끼리 데이터를 주고받는 창구 · AR = 비정상 수익률(평소 기대보다 더 움직인 몫) · CAR = 누적 비정상 수익률 · α(알파) = 시장과 상관없이 생기는 평소 수익률 · β(베타) = 시장이 1% 움직일 때 종목이 움직이는 정도 · σ(시그마) = 평소 흔들림의 크기(표준편차)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">등장인물</p>
+  <h2>오늘 연구실 식구들</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>박사</b><span>안내하는 선생님. 「평소와 비교한다」는 생각부터 말합니다.</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>조수 하루</b><span>그리스 문자를 보면 멈칫하지만 끝까지 물어봅니다.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>주판봇</b><span>주가가 오르면 무조건 좋은 소식이라고 믿는 성급한 분석가.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>초파리 연구원</b><span>「그날 시장 전체가 올랐던 건 아니고?」를 꼭 묻는 담당.</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>인턴 시아</b><span>공시와 시세를 찾아 묶음에 담는 큐레이션 담당.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>인턴 모아</b><span>판정 결과를 표로 모아 두는 기록 담당.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">왜 API였나</p>
+  <h2>로봇기자가 쌓은 것을 사람 기자에게</h2>
+  <div class="talk" data-talk='[["doctor","explain","로봇기자는 공시를 읽고, 지난해와 비교하고, 시세를 붙이는 일을 매일 해 왔어요. 그 중간 결과물이 기자에게도 쓸모가 있지 않을까요?"],["haru","think","기사를 대신 쓰는 게 아니라, 기사 쓸 재료를 챙겨 주는 거네요?"],["sia","happy","택배처럼요! 필요한 데이터를 간편하고 빠르게, 맞춤으로 배송해 드리는 거예요."]]'></div>
+  <div class="daily">
+    <div><b>일상으로 치면</b>요리할 재료를 손질까지 해서 한 상자에 담아 오는 밀키트 배송</div>
+    <div><b>언론 현장에서는</b>실적 시즌에 수십 개 회사 공시가 한꺼번에 나올 때 회사별 재료 묶음을 바로 받아 보는 일</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">큰 그림</p>
+  <h2>두 가지 기능</h2>
+  <p class="desc">기능 1이 재료를 모으고, 기능 2가 그 재료에 「시장은 어떻게 받아들였나」라는 판단을 더합니다.</p>
+  <div class="flow">
+    <a href="#curation"><b>기능 1 · 데이터 큐레이션</b>공시를 다섯 묶음으로 분류하고 재료를 담는다</a>
+    <a href="#goodbad"><b>기능 2 · 굿/배드 뉴스 판별</b>공시 뒤 주가가 평소보다 얼마나 더 움직였나</a>
+    <a href="#demo"><b>직접 해 보기</b>공시를 골라 두 기능을 함께 부른다</a>
+  </div>
+  <p class="src">앞 개념 → <a href="../03_newsbot/">03 증권뉴스 봇 1·2·3차</a> → 이 페이지 → 다음 <a href="../05_mrobo/">05 성과와 그 뒤 이야기</a></p>
+</section>
+
+<section class="step" id="curation">
+  <h3 class="t">기능 1 · 증권 기사 작성을 위한 데이터 큐레이션</h3><span class="chip">방법: 공시 분류 → 재료 묶음</span>
+  <div class="talk" data-talk='[["doctor","explain","공시 종류는 수십 가지예요. 당시에는 기자가 찾기 쉽게 다섯 묶음으로 나눴어요."],["jupanbot","cheer","그냥 공시 제목으로 검색하면 되지 않아요?"],["moa","explain","같은 일도 공시 제목이 여러 가지예요. 「최대주주등소유주식변동신고서」와 「주식등의대량보유상황보고서」는 제목은 달라도 둘 다 지분 이야기거든요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 다섯 묶음인가</h3>
+      <p>① 실적발표(사업 실적) ② 지배·소유구조(지분율 변동, 계열회사, 합병·분할) ③ 투자·자본의 변동(채권 발행, 자본 변동) ④ 중요 사건(배당·자사주, 소송, 계약 등) ⑤ 경영활동(사업·투자 결정).</p>
+      <p>기자가 「오늘 지분 변동 소식 다 보여 줘」처럼 주제로 찾을 수 있게 하려는 구조입니다. 다시 구현한 서버는 ①과 ②의 재료 묶음을 실제로 만듭니다.</p>
+      <p class="easy">쉽게 말하면: 마트 진열대를 「채소·정육·수산」으로 나눠 두는 것</p></div>
+    <div class="box"><h3>묶음에 들어가는 것</h3>
+      <p>공시 기본 정보 · 회사(시장·규모·업종) · 핵심 숫자와 증감 낱말 · 같은 기간 다른 회사와 비교(영업이익률) · 공시 당일 주가와 거래량 · 굿/배드 판정 · 3차 봇이 뽑은 추천 제목 · 출처 목록</p>
+      <div class="kpi" style="margin-top:10px"><div><b>5</b><span>공시 묶음</span></div><div><b>8</b><span>예시 공시</span></div><div><b>1번</b><span>호출로 받는 재료</span></div></div></div>
+  </div>
+  <p class="limit">이 단계의 한계: 재료는 모였지만, 이 공시가 좋은 소식인지 나쁜 소식인지는 기자가 판단해야 합니다. → 기능 2</p>
+</section>
+
+<section class="step" id="goodbad">
+  <h3 class="t">기능 2 · 굿 뉴스/배드 뉴스 판별</h3><span class="chip">방법: 공시 발표 때 주가 변화로 판단 (시장 모형)</span>
+  <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 이 방법을 쓰나</h3>
+      <p>① 공시 전 평소 기간(70~11거래일 전)에 「시장이 1% 움직이면 이 종목은 얼마나 움직였나」를 직선으로 구합니다. ② 공시 뒤 실제 수익률에서 그 직선이 예상한 몫을 뺍니다. 남은 것이 공시 때문에 더 움직인 몫(비정상 수익률)입니다. ③ 공시 당일부터 이틀 뒤까지 더하고, 평소 흔들림과 견줘 충분히 크면 굿 또는 배드로 판정합니다.</p>
+      <p>여기서는 단순하게 봤습니다. 같은 날 다른 소식이 겹치면 그 영향도 함께 잡힙니다.</p>
+      <p class="easy">쉽게 말하면: 모두가 비를 맞은 날 혼자 흠뻑 젖은 사람만 「특별한 일이 있었다」고 보는 것</p></div>
+    <div class="box math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>α, β, σ… 그리스 문자가 셋이나 나와요. 하나씩 알려 주세요.</div></div>
+      <span class="f">기대 수익률 = α + β × 시장 수익률<br>비정상 수익률 AR = 실제 − 기대<br>CAR = 당일·다음 날·이틀 뒤 AR의 합<br>판정 점수 t = CAR ÷ (σ × √3)</span>
+      <table><tr><th>조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>α</td><td>「알파」. 시장이 가만있어도 생기는 평소 수익률(직선의 y절편)</td></tr>
+        <tr><td>β</td><td>「베타」. 시장이 1% 움직일 때 이 종목이 움직이는 정도(직선의 기울기)</td></tr>
+        <tr><td>σ</td><td>「시그마」. 평소 기간에 직선에서 벗어난 정도(표준편차)</td></tr>
+        <tr><td>√3</td><td>「루트 3」. 사흘을 더했으니 흔들림도 √3배로 커진다</td></tr>
+        <tr><td>±1.96</td><td>평소라면 100번 중 5번 정도만 이보다 크게 벗어난다는 기준</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 새벽게임즈(가상): CAR = +9.74%, σ = 1.229%. t = 9.74 ÷ (1.229 × 1.732) = 9.74 ÷ 2.129 ≈ <b>4.57</b>. 1.96보다 크니 굿 뉴스입니다.</p>
+      <p class="easy">학교 수학으로 보면: 일차함수 y = ax + b(α가 b, β가 a), 그리고 평균과 표준편차</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>직선이 「평소」, 직선에서 벗어난 만큼이 「공시 효과」군요!</div></div>
+    </div>
+  </div>
+  <p>판정 점수 4.57은 업무에서 「평소 흔들림으로는 거의 설명되지 않을 만큼, 시장이 이 실적을 좋게 받아들였다」는 뜻입니다.</p>
+  <p class="limit">이 단계의 한계: 판정은 공시 뒤 이틀이 지나야 확정됩니다. 공시 직후 속보에는 3차 봇의 당일 주가 문단을 씁니다.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">직접 해 보기</p>
+  <h2>공시를 고르면 재료 묶음과 판정이 함께 옵니다</h2>
+  <p class="desc">화면은 서버가 만든 응답을 굳힌 사본(<code>api/v1/</code>)을 읽습니다.</p>
+  <div class="talk" data-talk='[["fruitfly","think","한결전자(가상)를 골라 봐. 주가는 올랐는데 판정은 뭐가 나와?"],["moa","explain","맨 아래 표에 여덟 건 판정을 모아 뒀어요. 실적과 판정이 늘 같은 방향인지 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>공시 <select id="dsel"></select></label></div>
+    <div class="grid2">
+      <div><b>기능 1 · 재료 묶음</b><div class="out" id="cur" style="margin-top:6px">불러오는 중…</div></div>
+      <div><b>기능 2 · 판정</b><div class="out" id="gb" style="margin-top:6px"></div><div id="arc" style="margin-top:8px"></div></div>
+    </div>
+    <details><summary>이 화면이 부른 API와 응답 보기</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="tbl" id="alltbl"><tr><th>공시일</th><th>회사</th><th>종류</th><th>3차 제목의 낱말</th><th>CAR</th><th>점수 t</th><th>판정</th></tr></table></div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI 판단 코너</p>
+    <h2 style="margin-top:0">「적자전환」인데 왜 중립일까요?</h2>
+    <p>표에서 미르소재(가상)를 보세요. 3차 봇의 제목은 「당기순이익 적자전환」이었지만 판정은 중립(t = −1.39)입니다. 누리바이오(가상) 실적은 굿 뉴스지만 점수 2.15로 기준선 1.96을 겨우 넘었습니다.</p>
+    <div class="talk" data-talk='[["jupanbot","think","적자전환이면 무조건 배드 뉴스 아니었어요? 판별기가 고장 난 것 같은데요."],["fruitfly","explain","순손실은 0.9억원뿐이고 매출·영업이익은 늘었지. 시장은 제목의 낱말보다 내용을 봤을 수 있어."],["doctor","explain","두 가지를 함께 확인하는 습관이 중요해요. 기사 낱말이 주는 인상과 시장 반응이 다르면 둘 중 하나를 다시 봐야 해요. 그리고 2.15처럼 기준선 바로 위의 값은 「굿」이라고 단정하기보다 「약한 굿」으로 읽는 편이 안전합니다."]]'></div>
+    <p>판정 점수는 「평소 흔들림에 비해 얼마나 컸나」일 뿐, 회사가 좋은지 나쁜지를 말해 주지는 않습니다.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API 명세</p>
+  <h2>엔드포인트</h2>
+  <p class="desc">모든 <code>/api/</code> 요청에는 헤더 <code>X-API-Key</code> 또는 쿼리 <code>key</code>가 필요합니다(시연 키 <code>demo-key-bigkinds</code>). 키가 없으면 401을 돌려줍니다.</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>요청</th><th>돌려주는 것</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>가상 기업 6곳(시장·규모·업종)</td></tr>
+    <tr><td>GET /api/v1/disclosures?code=</td><td>예시 공시 목록</td></tr>
+    <tr><td>GET /api/v1/learn?n=</td><td>예시 기사 n편으로 배운 결과(항목 순위·단위·낱말 경계·제목 틀)</td></tr>
+    <tr><td>GET /api/v1/articles/{id}?version=1|2|3</td><td>그 버전의 봇이 쓴 기사와 그래프·오류 목록</td></tr>
+    <tr><td>GET /api/v1/articles/{id}/versions</td><td>세 버전을 한 번에</td></tr>
+    <tr><td>GET /api/v1/curation/groups</td><td>공시 다섯 묶음</td></tr>
+    <tr><td>GET /api/v1/curation/{id}</td><td>기능 1 · 기사 작성용 재료 묶음</td></tr>
+    <tr><td>GET /api/v1/goodbad · /api/v1/goodbad/{id}</td><td>기능 2 · 굿/배드 판정(전체 · 한 건과 날짜별 비정상 수익률)</td></tr>
+    <tr><td>GET /api/v1/prices/{code}?days=</td><td>일봉 시세</td></tr>
+  </table></div>
+  <details><summary>응답 예시 (기능 1)</summary><pre class="code">{
+ "group": "실적발표", "item": "사업 실적",
+ "facts": [{"field": "영업이익", "cur_text": "23.1억원", "word": "흑자전환"}, …],
+ "compare": {"what": "영업이익률(영업이익 ÷ 매출액)", "mine": 12.5, "peer_avg": 9.5},
+ "market": {"close": 27025, "change_pct": 5.58, "volume_x5d": 4.87},
+ "goodbad": {"label": "GOOD", "car": 4.941, "t": 2.15},
+ "suggested_headline": "누리바이오(가상), 3분기 영업이익 흑자전환… 23.1억원"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">확인 퀴즈</p>
+  <h2>세 문제로 정리하기</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 공시 뒤 종목이 3% 올랐고, 같은 기간 시장 모형이 예상한 몫이 2%라면 비정상 수익률은?</p>
+      <button>3%</button><button>1%</button><button>5%</button>
+      <p class="ex" hidden>실제 3% − 기대 2% = 1%가 공시 때문에 더 움직인 몫입니다.</p></div>
+    <div class="q" data-answer="2"><p>2. β = 1.2인 종목은 시장이 1% 오를 때 평소 얼마나 오를까요?</p>
+      <button>0.2%</button><button>1%</button><button>1.2%</button>
+      <p class="ex" hidden>β는 직선의 기울기입니다. 1.2 × 1% = 1.2%.</p></div>
+    <div class="q" data-answer="0"><p>3. 판정 점수 t가 −1.39라면?</p>
+      <button>중립 — 평소 흔들림 안에 있다</button><button>배드 뉴스</button><button>굿 뉴스</button>
+      <p class="ex" hidden>−1.96보다 크고 +1.96보다 작으니 중립입니다.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">당시 기록</p>
+  <h2>로봇기자, 「이제」 기자를 돕다</h2>
+  <p class="desc">2017년 빅카인즈 활용 사례 발표 자료에서 공개해도 되는 내용만 옮겼습니다.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>항목</th><th>당시 기록</th></tr>
+    <tr><td>서비스 방향</td><td>축적된 데이터를 바탕으로 기자를 위한 API 서비스 제공. 기사 작성용 각종 데이터를 간편하고 빠르게 맞춤 배송</td></tr>
+    <tr><td>데이터 원천</td><td>코스콤 OpenAPI, 금융감독원 전자공시(DART), 거래소 공시(KIND), 벤처 정보, 뉴스</td></tr>
+    <tr><td>기능 1</td><td>증권기사 작성을 위한 데이터 큐레이션: 실적발표 · 지배·소유구조 · 투자·자본의 변동 · 중요 사건 · 경영활동</td></tr>
+    <tr><td>기능 2</td><td>굿 뉴스/배드 뉴스 판별: 기업공시 발표 때 주가 변화로 판단</td></tr>
+  </table></div>
+  <p class="src">당시 판별 규칙의 세부 수치는 공개 자료에 남아 있지 않아, 다시 구현하며 널리 쓰이는 시장 모형과 ±1.96 기준을 썼습니다.</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">직접 실행</p>
+  <h2>내 컴퓨터에서 API 서버 띄우기</h2>
+  <p class="desc">파이썬 3.9 이상만 있으면 됩니다. 추가 설치는 없습니다.</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot goodbad              # 여덟 건 판정 표
+python -m newsbot serve --port 8170    # API 서버
+curl -H "X-API-Key: demo-key-bigkinds" http://localhost:8170/api/v1/curation/D20171101001
+python -m unittest discover -s tests   # 시험</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">지식 색인</p>
+  <div class="kg"><span>#데이터큐레이션</span><span>#공시분류</span><span>#사건연구</span><span>#시장모형</span><span>#비정상수익률</span><span>#누적비정상수익률</span><span>#베타</span><span>#표준편차</span><span>#굿뉴스배드뉴스</span><span>#기자용API</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","재료 묶음 여덟 개, 배송 완료!"],["doctor","happy","여기까지가 2017년 사업의 결과물이에요. 마지막 편에서 그 뒤 이야기와 M-Robo를 소개할게요."]]'></div>
+<p><a href="../05_mrobo/">→ 05 · 성과와 그 뒤 이야기, 그리고 M-Robo</a></p>
+</main>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (주)M-Robo<br>
+2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업 결과물을 당시 소스코드를 바탕으로 다시 구현해 소개합니다. 기업명에 (가상)이 붙은 데이터는 모두 예시이며 투자 권유가 아닙니다.</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),cur=document.getElementById('cur'),gb=document.getElementById('gb'),arc=document.getElementById('arc'),raw=document.getElementById('raw');
+  var WORD={};
+  Promise.all([Lab.getJSON('../api/v1/disclosures.json'),Lab.getJSON('../api/v1/goodbad.json')]).then(function(r){
+    r[0].items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'지분 변동':'3분기 실적')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];sel.value=h||'D20171030001';
+    var tb=document.getElementById('alltbl');
+    Promise.all(r[1].items.map(function(j){return Lab.getJSON('../api/v1/curation/'+j.id+'.json');})).then(function(bs){
+      r[1].items.forEach(function(j,i){var b=bs[i],w=b.suggested_headline.match(/(급증|증가|소폭 증가|소폭 감소|감소|급감|흑자전환|적자전환|지속|늘려|줄여)/);
+        var tr=document.createElement('tr');[j.date,j.name,j.type==='STAKE'?'지분':'실적',w?w[1]:'',(j.car>0?'+':'')+j.car.toFixed(2)+'%',j.t.toFixed(2)].forEach(function(t){tr.appendChild(Lab.el('td','',t));});
+        var td=document.createElement('td');td.appendChild(Lab.el('span','pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':''),j.label_ko));tr.appendChild(td);tb.appendChild(tr);});
+    });
+    sel.addEventListener('change',show);show();
+  }).catch(function(e){cur.textContent='데이터를 읽지 못했습니다: '+e.message;});
+  function show(){
+    var id=sel.value;
+    Promise.all([Lab.getJSON('../api/v1/curation/'+id+'.json'),Lab.getJSON('../api/v1/goodbad/'+id+'.json')]).then(function(r){
+      var b=r[0],j=r[1],h='';
+      h+='<p><span class="pill ok">'+Lab.esc(b.group)+'</span> '+Lab.esc(b.item)+' · '+Lab.esc(b.company.market+' '+b.company.size+' · '+b.company.sector)+'</p>';
+      h+='<p><b>추천 제목</b><br>'+Lab.esc(b.suggested_headline)+'</p><table class="tbl">';
+      b.facts.forEach(function(f){h+=f.field==='지분율'?'<tr><td>'+Lab.esc(f.holder+' ('+f.role+')')+'</td><td>'+f.before+'% → '+f.after+'% ('+(f.diff_pp>0?'+':'')+f.diff_pp+'%p, '+Lab.esc(f.reason)+')</td></tr>'
+        :'<tr><td>'+Lab.esc(f.field)+'</td><td>'+Lab.esc(f.cur_text)+' · '+(f.rate==null?'':Math.abs(f.rate)+'% ')+Lab.esc(f.word)+'</td></tr>';});
+      h+='</table>';
+      if(b.compare)h+='<p style="font-size:14px">'+Lab.esc(b.compare.what)+': 이 회사 '+b.compare.mine+'% · 다른 '+b.compare.peers+'곳 평균 '+b.compare.peer_avg+'%</p>';
+      h+='<p style="font-size:14px">공시 당일 종가 '+b.market.close.toLocaleString('ko-KR')+'원 ('+(b.market.change_pct>0?'+':'')+b.market.change_pct+'%), 거래량 5일 평균의 '+b.market.volume_x5d+'배</p>';
+      cur.innerHTML=h;
+      gb.innerHTML='<p style="font-size:20px;margin:0"><span class="pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':'')+'" style="font-size:16px">'+j.label_ko+'</span> 점수 t = '+j.t.toFixed(2)+'</p><p style="font-size:14px;margin:6px 0 0">CAR '+(j.car>0?'+':'')+j.car.toFixed(2)+'% · β '+j.beta+' · σ '+j.sigma+'% · 기준 '+Lab.esc(j.rule)+'</p>';
+      arc.innerHTML=Lab.barChart(j.path.map(function(p){return p.k===0?'당일':(p.k>0?'+':'')+p.k;}),j.path.map(function(p){return p.ar;}),{label:'날짜별 비정상 수익률(%)',colors:j.path.map(function(p){return p.k>=0&&p.k<=2?(p.ar>=0?'#1f8a4c':'#c0392b'):'#b8c2d6';})})+'<p style="font-size:13px;color:var(--sub);margin:4px 0 0">날짜별 비정상 수익률(%). 진한 막대(당일~+2일)를 더한 값이 CAR</p>';
+      raw.textContent='GET /api/v1/curation/'+id+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(b,null,1);
+    }).catch(function(e){cur.textContent='데이터를 읽지 못했습니다: '+e.message;});
+  }
+})();
+</script>
+</body>
+</html>

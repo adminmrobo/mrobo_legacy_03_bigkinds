@@ -1,0 +1,64 @@
+{
+ "id": "D20171101001",
+ "date": "2017-11-01",
+ "title": "분기보고서 (2017.09)",
+ "company": {
+  "code": "900120",
+  "name": "누리바이오(가상)",
+  "market": "KOSDAQ",
+  "size": "중형",
+  "sector": "바이오"
+ },
+ "group": "실적발표",
+ "item": "사업 실적",
+ "sources": [
+  "전자공시 D20171101001 (예시)",
+  "거래소 일봉 (시뮬레이션)",
+  "학습 기사 묶음 18편"
+ ],
+ "facts": [
+  {
+   "field": "매출액",
+   "cur": 18420,
+   "prev": 12050,
+   "cur_text": "184억원",
+   "rate": 52.9,
+   "word": "급증"
+  },
+  {
+   "field": "영업이익",
+   "cur": 2310,
+   "prev": -840,
+   "cur_text": "23.1억원",
+   "rate": null,
+   "word": "흑자전환"
+  },
+  {
+   "field": "당기순이익",
+   "cur": 1880,
+   "prev": -1120,
+   "cur_text": "18.8억원",
+   "rate": null,
+   "word": "흑자전환"
+  }
+ ],
+ "compare": {
+  "what": "영업이익률(영업이익 ÷ 매출액)",
+  "mine": 12.5,
+  "peer_avg": 9.5,
+  "peers": 5,
+  "note": "같은 기간 실적을 낸 다른 예시 기업 평균과 비교"
+ },
+ "market": {
+  "close": 27025,
+  "change_pct": 5.58,
+  "volume_x5d": 4.87
+ },
+ "goodbad": {
+  "label": "GOOD",
+  "label_ko": "굿 뉴스",
+  "car": 4.941,
+  "t": 2.15
+ },
+ "suggested_headline": "누리바이오(가상), 3분기 영업이익 흑자전환… 23.1억원"
+}

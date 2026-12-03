@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뉴스 빅데이터로 배운 로봇기자 · 빅카인즈 2017</title>
+<meta name="description" content="(주)M-Robo가 2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업에서 빅카인즈로 가르친 증권뉴스 봇과 기자용 API를, 당시 소스코드를 바탕으로 다시 구현해 소개하는 다섯 편의 문서">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="뉴스 빅데이터로 배운 로봇기자 (빅카인즈 2017)">
+<meta property="og:description" content="정보 딜레마 → 빅카인즈 학습 → 뉴스봇 1·2·3차 → 기자용 API → M-Robo">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/labpair.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>빅카인즈 2017</b>
+<nav><a href="#summary">3줄 요약</a><a href="#docs">문서 다섯 편</a><a href="#service">서비스 실행</a><a href="#privacy">원자료 처리</a><a href="../">← M-Robo 레거시</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">M-Robo Legacy 03 · 뉴스 빅데이터 스타트업 지원사업 2017</span>
+  <h1>뉴스 빅데이터로 배운 로봇기자<br>빅카인즈가 가르친 증권뉴스 봇</h1>
+  <p class="lead">(주)M-Robo는 2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업에서 빅카인즈의 증권 기사로 로봇기자를 가르쳤습니다. 그 과정과 결과물을 다섯 편의 문서와 실제로 돌아가는 서비스로 소개합니다.</p>
+  <div class="crewrow"><img data-crew="doctor:happy" alt="박사"><img data-crew="haru:cheer" alt="조수 하루"><img data-crew="sia:happy" alt="인턴 시아"><img data-crew="moa:happy" alt="인턴 모아"><img data-crew="jupanbot:happy" alt="주판봇"><img data-crew="fruitfly:explain" alt="초파리 연구원"></div>
+  <p class="note-origin">이 시리즈는 서비스를 소개하는 문서입니다. 화면의 서비스는 <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>이며, 공시·시세는 이름 끝에 (가상)을 붙인 가상 기업의 예시 값, 학습용 기사는 연구실이 직접 쓴 예시 기사입니다.</p>
+</div></div>
+
+<main class="wrap">
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>처음 오신 분께 — 이 시리즈를 3줄로</b>
+    <ol>
+      <li><b>무엇을:</b> 공시를 증권 기사로 바꾸는 로봇기자가, 뉴스 빅데이터의 기사를 읽고 기사 쓰는 법을 배워 가는 과정을 보여 줍니다.</li>
+      <li><b>왜 중요한가:</b> 사람 기자가 다 다루지 못하는 중소형주 소식을 개인 투자자에게 빠르고 정확하게 전하려는 시도였습니다.</li>
+      <li><b>업무에서는:</b> 「좋은 예시로 가르치고 → 버전을 나눠 고치고 → API로 나눠 쓰는」 흐름은 지금의 자동 글쓰기·AI 서비스에도 그대로 통합니다.</li>
+    </ol>
+    <p style="margin:10px 0 0">코드와 수식을 몰라도 끝까지 읽을 수 있습니다. 01편부터 차례로 읽기를 권합니다.</p>
+  </div>
+</section>
+
+<section class="blk" id="docs">
+  <p class="kicker">문서 다섯 편</p>
+  <h2>앞 편의 한계가 다음 편의 이유가 됩니다</h2>
+  <div class="doclist" style="margin-top:14px">
+    <a href="01_dilemma/"><span class="no">01 · 문제</span><h3>개인 투자자의 정보 딜레마</h3><p>데이터·정보·지식, 믿음과 이해 사이의 딜레마, 대형주와 중소형주의 미스매칭. 사람 기자 계산기.</p></a>
+    <a href="02_teacher/"><span class="no">02 · 학습</span><h3>로봇기자의 선생님, 빅카인즈</h3><p>예시 기사에서 항목·단위·낱말 경계·제목 틀을 배우기. 읽힌 기사 수에 따라 달라지는 로봇기자.</p></a>
+    <a href="03_newsbot/"><span class="no">03 · 서비스</span><h3>증권뉴스 봇 1·2·3차</h3><p>같은 공시를 학습 전·중반·후 봇이 어떻게 쓰는지 나란히 비교. 지분율 공시 기사까지.</p></a>
+    <a href="04_api/"><span class="no">04 · API</span><h3>기자를 위한 API</h3><p>기능 1 데이터 큐레이션, 기능 2 굿/배드 뉴스 판별(시장 모형). 엔드포인트 명세.</p></a>
+    <a href="05_mrobo/"><span class="no">05 · 그 뒤</span><h3>성과와 그 뒤 이야기, 그리고 M-Robo</h3><p>2017 성과와 챗봇 계획, 스톡봇·Money-Robo로 이어진 길. 출처를 밝힌 회사 소개와 M-Robo 사이트 이동.</p></a>
+  </div>
+  <div class="talk" data-talk='[["doctor","explain","01편에서 문제를 정하고, 02편에서 배우고, 03편에서 고치고, 04편에서 나눠 쓰고, 05편에서 그 뒤를 봅니다."],["haru","cheer","그럼 저는 01편부터요!"]]'></div>
+</section>
+
+<section class="blk" id="service">
+  <p class="kicker">실제로 돌아가는 서비스</p>
+  <h2>파이썬 하나로 서버까지</h2>
+  <p class="desc">파이썬 3.9 이상, 추가 설치 없음(표준 라이브러리만 사용). 문서 속 「직접 해 보기」는 이 서버의 응답을 굳힌 사본을 읽습니다.</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot learn                 # 예시 기사 18편에서 배운 것
+python -m newsbot write D20171108001    # 3차 봇 기사
+python -m newsbot goodbad               # 굿/배드 뉴스 판별
+python -m newsbot serve --port 8170     # API 서버 (X-API-Key: demo-key-bigkinds)
+python -m unittest discover -s tests    # 시험</pre>
+</section>
+
+<section class="blk" id="privacy">
+  <p class="kicker">원자료 처리</p>
+  <h2>무엇을 옮기고 무엇을 뺐나</h2>
+  <div class="grid2">
+    <div class="box"><b>옮긴 것</b><p>문제 정의, 빅카인즈 활용 방식, 뉴스봇 버전별 상태, API 기능 두 가지, 공개된 성과와 계획.</p></div>
+    <div class="box"><b>뺀 것</b><p>발표자 이메일, 팀 구성원 이름과 경력, 투자 조건, 실제 회사의 공시 화면. 실제 회사 이름 대신 가상 기업을 씁니다.</p></div>
+  </div>
+  <p class="src">회사 소개는 <a href="https://money-robo.com/home/money-robo-intro/">Money-Robo 소개 페이지</a>를 출처로 05편에 요약했습니다. 마지막에는 <a href="https://www.m-robo.com/">www.m-robo.com</a>으로 이어집니다.</p>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">지식 색인</p>
+  <div class="kg"><span>#빅카인즈</span><span>#뉴스빅데이터</span><span>#로봇저널리즘</span><span>#증권뉴스봇</span><span>#기업공시</span><span>#데이터큐레이션</span><span>#사건연구</span><span>#한국언론진흥재단</span><span>#M-Robo</span></div>
+</section>
+<p style="margin-top:30px"><a class="gobtn" href="https://www.m-robo.com/">M-Robo 사이트로 이동 → www.m-robo.com</a></p>
+</main>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (주)M-Robo · <a href="https://github.com/adminmrobo/mrobo_legacy_03_bigkinds">GitHub</a><br>
+2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업 결과물을 당시 소스코드를 바탕으로 다시 구현해 소개합니다. 데이터는 모두 예시이며 투자 권유가 아닙니다.</div></footer>
+</body>
+</html>

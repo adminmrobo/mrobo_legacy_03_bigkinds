@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017</title>
+<meta name="description" content="로봇기자가 뉴스 빅데이터(빅카인즈)의 증권 기사로 「어떤 데이터로」「어떻게」 쓰는지 배우는 과정을 직접 움직여 보는 서비스 소개. 당시 소스코드를 바탕으로 다시 구현했습니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="로봇기자의 선생님, 빅카인즈">
+<meta property="og:description" content="기사 예시가 늘수록 로봇기자의 낱말 선택이 어떻게 바뀌는지">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/interns.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>빅카인즈 2017 · 02 선생님</b>
+<nav><a href="#summary">3줄 요약</a><a href="#flow">큰 그림</a><a href="#step-1">단계</a><a href="#demo">직접 해 보기</a><a href="#ai-check">AI 판단</a><a href="#quiz">퀴즈</a><a href="../">← 목차</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">02 · M-Robo use BigKinds</span>
+  <h1>로봇기자의 선생님, 빅카인즈<br>기사를 읽혀서 기사 쓰는 법을 가르치다</h1>
+  <p class="lead">증권 기사를 쓰려면 두 질문에 답해야 합니다. 「어떤 데이터로 쓰는 거야?」 「기사를 어떻게 쓰는 거야?」 로봇기자는 뉴스 빅데이터의 증권 기사에서 그 답을 배웠습니다.</p>
+  <div class="crewrow"><img data-crew="doctor:happy" alt="박사"><img data-crew="haru:think" alt="조수 하루"><img data-crew="sia:explain" alt="인턴 시아"><img data-crew="moa:happy" alt="인턴 모아"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="fruitfly:think" alt="초파리 연구원"></div>
+  <p class="note-origin">이 서비스는 (주)M-Robo가 2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업에서 빅카인즈(BIG KINDS, 한국언론진흥재단의 뉴스 빅데이터 분석 서비스)를 활용해 만든 학습 과정을 소개합니다. <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>입니다. 언론사 기사 원문은 저작권이 있어 싣지 않고, 연구실이 직접 쓴 예시 기사 18편으로 같은 학습을 재현합니다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>처음 오신 분께 — 이 페이지를 3줄로</b>
+    <ol>
+      <li><b>무엇을:</b> 기사 예시를 읽혀 로봇기자가 ① 어떤 항목을 쓰는지 ② 어떤 단위로 쓰는지 ③ 어떤 낱말을 고르는지 ④ 제목을 어떤 틀로 뽑는지 배우게 합니다.</li>
+      <li><b>왜 중요한가:</b> 규칙을 사람이 하나하나 적으면 끝이 없습니다. 이미 잘 쓴 기사가 가장 좋은 교과서입니다.</li>
+      <li><b>업무에서는:</b> 회사의 보고서·공지 문체를 자동 글쓰기에 맞출 때도 같은 방법(좋은 예시 모으기 → 패턴 뽑기)을 씁니다.</li>
+    </ol>
+    <p style="margin:10px 0 0">코드와 수식을 몰라도 끝까지 읽을 수 있습니다.</p>
+    <details><summary>영어 약어 풀이</summary>
+      <p>BIG KINDS(빅카인즈) = 한국언론진흥재단의 뉴스 빅데이터 분석 서비스 · 코퍼스 = 학습용으로 모은 글 묶음 · 템플릿 = 빈자리가 있는 문장 틀</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">등장인물</p>
+  <h2>오늘 연구실 식구들</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>박사</b><span>안내하는 선생님. 「왜 예시에서 배우는지」부터 말합니다.</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>조수 하루</b><span>수식을 어려워하지만 끝까지 물어봅니다.</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>인턴 시아</b><span>기사 예시를 찾아 모으는 담당. 오늘은 18편을 가져왔습니다.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>인턴 모아</b><span>배운 결과를 표로 모아 두는 기록 담당.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>주판봇</b><span>몇 편만 읽고 「다 배웠다」고 말하는 성급한 학생.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>초파리 연구원</b><span>「몇 편 보고 배운 거야?」를 꼭 묻는 의심 담당.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">왜 선생님이 필요했나</p>
+  <h2>공시는 숫자표, 기사는 문장</h2>
+  <div class="talk" data-talk='[["doctor","explain","공시에는 숫자가 수십 개 있어요. 그중 기자는 무엇을 골라 제목에 올릴까요? 영업이익이 24% 늘면 「증가」일까요, 「급증」일까요?"],["haru","think","그건… 기자마다 느낌으로 정하는 거 아니에요?"],["sia","explain","그래서 기사를 많이 모아 봤어요. 모아 놓고 보니 기자들 사이에 꽤 일정한 습관이 있었어요."],["doctor","calm","그 습관을 기계가 찾아내게 하는 게 이 단계예요. 당시 빅카인즈는 증권 기사를 체계적으로 모아 볼 수 있어서 최고의 선생님이었어요."]]'></div>
+  <div class="daily">
+    <div><b>일상으로 치면</b>새로 온 직원이 선배들의 보고서 묶음을 읽고 회사 문체를 익히는 것</div>
+    <div><b>언론 현장에서는</b>수습기자가 지난 기사 스크랩을 보며 「실적 기사는 이렇게 쓴다」를 몸에 익히는 것</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">큰 그림</p>
+  <h2>예시 기사에서 네 가지를 뽑는다</h2>
+  <p class="desc">앞 단계에서 배운 것이 다음 단계의 재료가 됩니다. 배운 결과는 03편 뉴스봇 2차·3차에 그대로 들어갑니다.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① 무엇을</b>자주 쓰는 항목 순위</a>
+    <a href="#step-2"><b>② 어떤 단위로</b>억원·%포인트</a>
+    <a href="#step-3"><b>③ 어떤 낱말로</b>급증·증가·소폭 증가의 경계</a>
+    <a href="#step-4"><b>④ 어떤 틀로</b>제목 틀과 빈도</a>
+  </div>
+  <p class="src">앞 개념 → <a href="../01_dilemma/">01 투자 정보 딜레마</a> → 이 페이지 → 다음 개념 <a href="../03_newsbot/">03 증권뉴스 봇 1·2·3차</a></p>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① 무엇을 쓰나 — 항목 순위 세기</h3><span class="chip">방법: 기사마다 쓰인 항목을 세어 순위 매기기</span>
+  <div class="talk" data-talk='[["doctor","explain","공시표에는 매출액, 영업이익, 당기순이익, 자산, 부채… 많아요. 기사에는 무엇이 가장 많이 나왔을까요?"],["jupanbot","cheer","매출액이요! 회사는 많이 팔아야 하니까요!"],["moa","explain","세어 보니 영업이익 16편, 매출액 14편, 당기순이익 4편이었어요. 1등은 영업이익이에요."]]'></div>
+  <div class="box why"><h3>왜 세어 보나</h3>
+    <p>기자가 가장 자주 쓰는 항목이 독자가 가장 궁금해하는 항목이라고 봤습니다. 그래서 3차 봇은 제목에 영업이익을 먼저 올립니다(부호가 바뀐 항목이 있으면 그것이 먼저).</p>
+    <p class="easy">쉽게 말하면: 손님이 가장 많이 찾는 메뉴를 메뉴판 맨 위에 올리는 것</p>
+  </div>
+  <p class="limit">이 단계의 한계: 무엇을 쓸지는 알았지만 숫자를 어떤 모양으로 써야 하는지는 아직 모릅니다. → ② 단위</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② 어떤 단위로 — 억원과 %포인트</h3><span class="chip">방법: 단위 낱말이 나온 횟수 비교</span>
+  <div class="talk" data-talk='[["doctor","explain","공시는 금액을 백만 원 단위로 적어요. 기사도 그럴까요?"],["sia","think","18편에서 「억원」은 39번, 「백만원」은 한 번도 안 나왔어요."],["fruitfly","explain","지분 기사 두 편은 %가 아니라 %p, %포인트를 썼어. 비율끼리 뺀 값이니까."]]'></div>
+  <div class="box why"><h3>왜 단위를 따라 하나</h3>
+    <p>독자는 기사에서 익숙한 단위를 기대합니다. 「412,000백만원」보다 「4,120억원」이 한눈에 들어옵니다. 봇은 가장 많이 쓰인 단위를 골라 2차 버전부터 씁니다.</p>
+    <p class="easy">쉽게 말하면: 키를 「1,720밀리미터」 대신 「172센티미터」로 말하는 것</p>
+  </div>
+  <p class="limit">이 단계의 한계: 숫자 모양은 맞췄지만, 24.7%와 108.1%를 같은 「증가」로 쓰면 차이가 안 느껴집니다. → ③ 낱말</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ 어떤 낱말로 — 증감률에 따라 낱말 고르기</h3><span class="chip">방법: 낱말마다 쓰인 증감률 범위를 보고 경계 정하기</span>
+  <div class="talk" data-talk='[["doctor","explain","기사들은 「급증」 「증가」 「소폭 증가」를 섞어 써요. 어디서부터 급증일까요?"],["jupanbot","cheer","딱 50%부터 급증이죠! 반올림하기 좋잖아요."],["fruitfly","think","그건 네가 정한 거잖아. 예시에서는 34.5%까지 「증가」, 61.0%부터 「급증」이었어. 둘 사이 어딘가야."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 이 방법을 쓰나</h3>
+      <p>① 낱말마다 그 낱말이 쓰인 기사들의 증감률을 모읍니다. ② 「증가」로 쓴 가장 큰 값과 「급증」으로 쓴 가장 작은 값을 찾습니다. ③ 그 둘의 한가운데를 경계로 삼습니다.</p>
+      <p>예시와 가장 덜 어긋나는 경계를 찾는 가장 단순한 방법입니다. 여기서는 단순하게 봤고, 예시가 많아지면 경계가 더 정확해집니다.</p>
+      <p class="easy">쉽게 말하면: 「따뜻하다」와 「덥다」를 사람들이 몇 도에서 바꿔 말하는지 모아 보고 그 사이를 경계로 정하는 것</p></div>
+    <div class="box math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>「한가운데」를 식으로 쓰면 어떻게 돼요?</div></div>
+      <span class="f">경계 = (아래 낱말의 가장 큰 값 + 위 낱말의 가장 작은 값) ÷ 2</span>
+      <table><tr><th>조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>아래 낱말의 가장 큰 값</td><td>「증가」로 쓴 기사 중 가장 큰 증감률</td></tr>
+        <tr><td>위 낱말의 가장 작은 값</td><td>「급증」으로 쓴 기사 중 가장 작은 증감률</td></tr>
+        <tr><td>÷ 2</td><td>두 값을 더해 반으로 나누면 수직선 위 두 점의 가운데</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> (34.5 + 61.0) ÷ 2 = 95.5 ÷ 2 = <b>47.75%</b>. 이 값 이상이면 「급증」입니다. 같은 방법으로 「소폭 증가」와 「증가」의 경계는 (8.1 + 23.1) ÷ 2 = 15.6%입니다.</p>
+      <p class="easy">학교 수학으로 보면: 수직선 위 두 점의 중점, 그리고 평균</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>중점 구하기였네요! 50%가 아니라 47.75%인 이유가 예시에 있었어요.</div></div>
+    </div>
+  </div>
+  <p>이 경계값은 업무에서 「우리 회사 기사 문체가 숫자를 얼마나 세게 표현하는가」를 나타내는 기준입니다. 보수적인 매체라면 예시를 바꿔 경계를 높일 수 있습니다.</p>
+  <p class="limit">이 단계의 한계: 낱말은 골랐지만 제목 전체를 어떤 순서로 짤지는 아직입니다. → ④ 제목 틀</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ 어떤 틀로 — 회사 이름과 숫자를 빈자리로</h3><span class="chip">방법: 제목에서 고유한 값을 지우고 남은 틀 세기</span>
+  <div class="talk" data-talk='[["doctor","explain","「새벽게임즈(가상), 3분기 영업이익 108.1% 급증… 41.2억원」에서 회사 이름과 숫자를 지우면 무엇이 남을까요?"],["haru","think","「{회사}, {N}분기 영업이익 {N}% 급증… {N}억원」! 다른 회사에도 그대로 쓸 수 있는 틀이네요."],["moa","happy","틀마다 몇 번 나왔는지 세어 표로 모았어요. 아래 실험에서 볼 수 있어요."]]'></div>
+  <div class="box why"><h3>왜 틀을 뽑나</h3>
+    <p>사람이 쓴 제목의 순서(회사 → 시기 → 항목 → 변화 → 금액)를 그대로 빌려 오면 독자에게 익숙한 기사가 됩니다. 3차 봇은 이 틀에 ①~③에서 배운 항목·단위·낱말을 끼웁니다.</p>
+    <p class="easy">쉽게 말하면: 잘 쓴 편지에서 이름과 날짜만 비운 양식</p>
+  </div>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+<pre class="code">NUM.sub("{N}", NAME.sub("{회사}", headline))   # 회사 이름과 숫자를 빈자리로
+(spans[lower][1] + spans[upper][0]) / 2        # 두 낱말 사이 경계(중점)</pre>
+  <p>첫 줄은 제목 틀 뽑기, 둘째 줄은 낱말 경계 구하기입니다. 전체는 <code>newsbot/learner.py</code>에 있습니다.</p></details>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">직접 해 보기</p>
+  <h2>예시 기사를 몇 편 읽혔나에 따라 달라지는 로봇기자</h2>
+  <p class="desc">읽힐 기사 수를 고르면 그만큼만 보고 배운 결과가 나옵니다. 아래 상자에 증감률을 넣으면 그 모델이 고르는 낱말을 보여 줍니다.</p>
+  <div class="talk" data-talk='[["fruitfly","think","3편만 읽혔을 때 −58.2%를 넣어 봐. 어떤 낱말이 나오는지."],["jupanbot","cheer","3편이면 충분하지 않나요? 저는 3편 보고 다 알았는데!"]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>읽힌 기사 <select id="nsel"><option value="3">3편</option><option value="6">6편</option><option value="9">9편</option><option value="12">12편</option><option value="15">15편</option><option value="all" selected>18편(전체)</option></select></label>
+      <label>증감률 <input id="rate" type="number" step="0.1" value="24.7" style="width:110px">%</label>
+      <b id="word" style="font-size:20px;color:var(--c)"></b>
+    </div>
+    <div id="line"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><b>① 자주 쓰는 항목</b><div id="rank" class="out" style="margin-top:6px"></div></div>
+      <div><b>④ 제목 틀 (많이 나온 순)</b><div id="tmpl" class="out" style="margin-top:6px;font-size:14px"></div></div>
+    </div>
+    <details><summary>읽힌 예시 기사 보기</summary><div id="corpus" style="font-size:14px"></div></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI 판단 코너</p>
+    <h2 style="margin-top:0">3편만 읽은 로봇기자의 이상한 답</h2>
+    <p>위 실험에서 3편만 읽히고 −58.2%를 넣으면, 로봇기자는 「소폭 증가」라고 답합니다. 영업이익이 반 넘게 줄었는데 말이죠.</p>
+    <div class="talk" data-talk='[["jupanbot","think","어… 제가 배운 낱말이 급증, 증가, 소폭 증가뿐이라서 그중 제일 작은 걸 고른 건데요."],["fruitfly","explain","그게 문제야. 배운 적 없는 상황에서도 아는 낱말 중 하나를 자신 있게 골라 버려."],["doctor","explain","AI가 낸 답이 그럴듯해 보여도 「이 답을 낼 만큼 예시를 봤나?」를 먼저 물어야 해요. 줄어든 경우의 예시가 하나도 없었으니 이 답은 믿을 수 없어요."]]'></div>
+    <p>그래서 당시에도 다양한 증권 기사를 체계적으로 모을 수 있는 빅카인즈가 중요했습니다. 예시가 고르게 모여야 낱말도 고르게 배웁니다.</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">확인 퀴즈</p>
+  <h2>세 문제로 정리하기</h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p>1. 「감소」로 쓴 가장 작은 값이 −41.2%, 「급감」으로 쓴 가장 큰 값이 −54.9%라면 두 낱말의 경계는?</p>
+      <button>−41.2%</button><button>−50.0%</button><button>−48.05%</button>
+      <p class="ex" hidden>(−41.2 + (−54.9)) ÷ 2 = −96.1 ÷ 2 = −48.05%입니다. 이보다 더 줄면 「급감」입니다.</p></div>
+    <div class="q" data-answer="0"><p>2. 예시 기사에서 「억원」이 39번, 「백만원」이 0번 나왔다면 봇이 고르는 금액 단위는?</p>
+      <button>억원</button><button>백만원</button><button>원</button>
+      <p class="ex" hidden>가장 많이 쓰인 단위를 따릅니다.</p></div>
+    <div class="q" data-answer="1"><p>3. 예시를 적게 읽힌 로봇기자에게 생기기 쉬운 문제는?</p>
+      <button>너무 느려진다</button><button>본 적 없는 경우에도 아는 낱말 중 하나를 자신 있게 고른다</button><button>조사를 틀린다</button>
+      <p class="ex" hidden>배운 범위 밖에서도 답을 내기 때문에, 예시가 고르게 있는지 사람이 확인해야 합니다.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">당시 기록</p>
+  <h2>2017년, 뉴스 데이터로 로봇기자를 가르치다</h2>
+  <div class="tl">
+    <p><b>2017년 5~12월</b> 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업 선정(뉴스 데이터 활용)</p>
+    <p><b>같은 해</b> 다양한 증권 기사를 빅카인즈로 체계적으로 모아 로봇기자의 기사 작성법 학습에 사용</p>
+    <p><b>그 결과</b> 1차(학습 전) → 2차(학습 중반) → 3차(학습 뒤) 증권뉴스 봇으로 개선. 자세한 과정은 03편</p>
+  </div>
+  <p class="src">일정 출처: (주)M-Robo 빅카인즈 활용 사례 발표 자료(2017), Money-Robo 소개 페이지의 「R&amp;D 및 지원사업」 목록(<a href="https://money-robo.com/home/money-robo-intro/">money-robo.com</a>)</p>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">지식 색인</p>
+  <div class="kg"><span>#빅카인즈</span><span>#뉴스빅데이터</span><span>#코퍼스</span><span>#패턴학습</span><span>#템플릿</span><span>#중점</span><span>#낱말경계</span><span>#학습데이터편향</span><span>#로봇저널리즘</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","18편을 다 읽히니 줄어든 경우도 제대로 골라요!"],["doctor","happy","배운 것을 어디에 썼는지, 다음 편에서 세 버전의 뉴스봇으로 확인해 봐요."]]'></div>
+<p><a href="../03_newsbot/">→ 03 · 증권뉴스 봇 1·2·3차</a></p>
+</main>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (주)M-Robo<br>
+2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업 결과물을 당시 소스코드를 바탕으로 다시 구현해 소개합니다. 예시 기사는 연구실이 직접 쓴 가상 기사이며 투자 권유가 아닙니다.</div></footer>
+
+<script>
+(function(){
+  var nsel=document.getElementById('nsel'),rate=document.getElementById('rate'),word=document.getElementById('word'),M=null;
+  function load(){var n=nsel.value;Lab.getJSON('../api/v1/'+(n==='all'?'learn.json':'learn/n'+n+'.json')).then(function(m){M=m;render();}).catch(function(e){word.textContent='읽기 실패: '+e.message;});}
+  function pick(r){if(!M.cuts.length)return M.words[0]||'?';var w=M.cuts[0].below;M.cuts.forEach(function(c){if(r>=c.at)w=c.above;});return w;}
+  function render(){
+    var r=parseFloat(rate.value);word.textContent=isNaN(r)?'':'→ 「'+pick(r)+'」';
+    var W=720,H=110,lo=-80,hi=120;function X(v){return 30+(W-60)*(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo);}
+    var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="증감률 수직선과 낱말 경계"><line x1="30" x2="'+(W-30)+'" y1="60" y2="60" stroke="#566078"/>';
+    [-80,-40,0,40,80,120].forEach(function(t){s+='<text x="'+X(t)+'" y="80" font-size="11" text-anchor="middle" fill="#566078">'+t+'%</text>';});
+    var pal=['#c0392b','#e07b39','#a07d12','#4d7a2a','#2f5f9e','#7a5fb0'];
+    Object.keys(M.spans).forEach(function(w,i){var sp=M.spans[w];s+='<rect x="'+X(sp.min)+'" y="44" width="'+Math.max(4,X(sp.max)-X(sp.min))+'" height="10" fill="'+pal[i%6]+'" rx="3"/><text x="'+X((sp.min+sp.max)/2)+'" y="'+(i%2?100:38)+'" font-size="12" text-anchor="middle" fill="'+pal[i%6]+'">'+w+'</text>';});
+    M.cuts.forEach(function(c){s+='<line x1="'+X(c.at)+'" x2="'+X(c.at)+'" y1="20" y2="66" stroke="#1d2433" stroke-dasharray="3 3"/><text x="'+X(c.at)+'" y="16" font-size="10" text-anchor="middle">'+c.at+'</text>';});
+    if(!isNaN(r))s+='<circle cx="'+X(r)+'" cy="60" r="6" fill="#1d2433"/>';
+    document.getElementById('line').innerHTML=s+'</svg>';
+    document.getElementById('rank').innerHTML=M.field_rank.map(function(f){return Lab.esc(f.name)+' <b>'+f.count+'</b>';}).join(' · ')+'<br><small>금액 단위: '+M.unit+' (억원 '+M.units['억원']+'회 · 백만원 '+M.units['백만원']+'회)</small>';
+    document.getElementById('tmpl').innerHTML=M.templates.slice(0,6).map(function(t){return '<div>'+Lab.esc(t.template)+' <b>×'+t.count+'</b></div>';}).join('');
+    document.getElementById('corpus').innerHTML=M.corpus.map(function(a,i){return '<p><b>'+(i+1)+'. '+Lab.esc(a.headline)+'</b><br>'+Lab.esc(a.body)+'</p>';}).join('');
+  }
+  nsel.addEventListener('change',load);rate.addEventListener('input',function(){if(M)render();});load();
+})();
+</script>
+</body>
+</html>

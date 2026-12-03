@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개인 투자자의 정보 딜레마 — 왜 로봇기자였나 · 빅카인즈 2017</title>
+<meta name="description" content="개인 투자자에게 부족한 것은 데이터가 아니라 정보와 지식이었다. 대형주에 몰린 기사와 중소형주가 필요한 독자 사이의 빈틈을 로봇저널리즘으로 메우려 한 이유를 계산기로 직접 확인합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="개인 투자자의 정보 딜레마 — 왜 로봇기자였나">
+<meta property="og:description" content="믿을 수 있으면 어렵고, 쉬우면 믿을 수 없다">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/labpair.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>빅카인즈 2017 · 01 딜레마</b>
+<nav><a href="#summary">3줄 요약</a><a href="#flow">큰 그림</a><a href="#layers">데이터·정보·지식</a><a href="#dilemma">딜레마</a><a href="#mismatch">미스매칭</a><a href="#demo">계산해 보기</a><a href="#quiz">퀴즈</a><a href="../">← 목차</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">01 · Customers Problem</span>
+  <h1>개인 투자자의 정보 딜레마<br>데이터는 넘치는데 읽을 기사가 없다</h1>
+  <p class="lead">M-Robo는 개인 투자자의 투자 실패 문제에 주목했습니다. 부족한 것은 데이터가 아니라 정보와 지식이었고, 그 빈틈은 기사가 대형주에만 몰리는 데서 생겼습니다.</p>
+  <div class="crewrow"><img data-crew="doctor:explain" alt="박사"><img data-crew="haru:think" alt="조수 하루"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="fruitfly:think" alt="초파리 연구원"><img data-crew="sia:explain" alt="인턴 시아"><img data-crew="moa:happy" alt="인턴 모아"></div>
+  <p class="note-origin">(주)M-Robo의 2017년 빅카인즈 활용 사례 발표 자료 앞부분(문제 정의)을 해설합니다. 이 페이지의 계산기는 발표 자료의 주장을 직접 확인해 보도록 <b>당시 소스코드의 설계를 바탕으로 다시 만든 예시 모형</b>이며, 들어가는 숫자는 모두 바꿔 볼 수 있는 예시 값입니다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>처음 오신 분께 — 이 페이지를 3줄로</b>
+    <ol>
+      <li><b>무엇을:</b> 개인 투자자가 왜 정보 때문에 손해를 보는지, 세 가지 개념(데이터·정보·지식, 정보 딜레마, 미스매칭)으로 풉니다.</li>
+      <li><b>왜 중요한가:</b> 문제를 정확히 정해야 해법이 맞습니다. M-Robo의 답은 「사람 기자가 못 다루는 중소형주를 로봇기자가 다룬다」였습니다.</li>
+      <li><b>업무에서는:</b> 「우리 고객에게 부족한 것이 데이터인가, 해석인가」를 먼저 묻는 습관이 서비스 기획의 출발점입니다.</li>
+    </ol>
+    <p style="margin:10px 0 0">코드와 수식을 몰라도 끝까지 읽을 수 있습니다.</p>
+    <details><summary>영어 약어 풀이</summary>
+      <p>Open Data(공공데이터) = 정부·기관이 누구나 쓰도록 공개한 데이터 · Pain-Point = 고객이 가장 아파하는 지점 · 대형주·중소형주 = 시가총액(회사 전체 주식의 값)이 큰 회사·작은 회사의 주식</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">등장인물</p>
+  <h2>오늘 연구실 식구들</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>박사</b><span>안내하는 선생님. 오늘은 「문제부터 정확히」를 말합니다.</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>조수 하루</b><span>주식은 처음이라 여러분 대신 질문합니다.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>주판봇</b><span>「데이터만 많으면 다 된다」고 믿는 성급한 친구.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>초파리 연구원</b><span>「그래서 그 숫자가 무슨 뜻인데?」를 묻는 의심 담당.</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>인턴 시아</b><span>공시와 기사를 찾아오는 자료 담당.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>인턴 모아</b><span>계산 결과를 모아 표로 남기는 기록 담당.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">출발점</p>
+  <h2>「무덤이 된 증시, 개미 투자를 접다」</h2>
+  <div class="talk" data-talk='[["doctor","explain","2017년 2월, 한 경제신문 1면에 개인 투자자들이 손실 끝에 증시를 떠난다는 기사가 실렸어요. 발표 자료는 이 장면에서 시작합니다."],["haru","think","개인 투자자들은 왜 계속 손해를 봤을까요? 정보가 공개돼 있다면서요."],["doctor","calm","좋은 질문이에요. 정보가 공개돼 있다는 것과, 그걸 읽고 판단할 수 있다는 건 다른 이야기예요. 오늘은 그 차이를 세 단계로 볼게요."]]'></div>
+  <div class="daily">
+    <div><b>일상으로 치면</b>약 설명서가 집에 다 있는데 깨알 같은 글씨라 아무도 안 읽는 상황</div>
+    <div><b>증권 현장에서는</b>공시가 무료로 다 올라오는데도, 개인 투자자가 소문과 사설 정보에 기대는 상황</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">큰 그림</p>
+  <h2>세 개념이 하나의 문제로 이어진다</h2>
+  <div class="flow">
+    <a href="#layers"><b>① 데이터·정보·지식</b>부족한 건 데이터가 아니다</a>
+    <a href="#dilemma"><b>② 정보 딜레마</b>믿을 만하면 어렵고, 쉬우면 못 믿는다</a>
+    <a href="#mismatch"><b>③ 미스매칭</b>기사는 대형주에, 독자는 중소형주에</a>
+    <a href="#demo"><b>④ 계산해 보기</b>사람 기자만으로 몇 곳을 다룰 수 있나</a>
+  </div>
+  <p class="src">이 페이지 → 다음 개념 <a href="../02_teacher/">02 로봇기자의 선생님, 빅카인즈</a></p>
+</section>
+
+<section class="step" id="layers">
+  <h3 class="t">① 데이터 · 정보 · 지식 — 세 층의 차이</h3><span class="chip">일상: 「숫자 → 평가 → 판단」</span>
+  <div class="talk" data-talk='[["doctor","explain","세 문장을 비교해 볼게요. 「S전자 2017년도 매출액이 10조원입니다」, 「S전자 2017년 실적은 양호한 편입니다」, 「주가가 오를 가능성이 높으니 지금 사는 것이 유리하다」."],["jupanbot","cheer","첫 문장이 제일 정확하니까 제일 좋은 거 아니에요?"],["fruitfly","think","정확하긴 한데, 10조원이 많은 건지 적은 건지는 첫 문장만으론 몰라. 비교 기준이 붙어야 「양호하다」가 돼."]]'></div>
+  <div class="box why"><h3>왜 이렇게 나눠 보나</h3>
+    <p>① <b>데이터</b>는 공시처럼 숫자 그 자체입니다(공공데이터로 누구나 받을 수 있음). ② <b>정보</b>는 비교 기준을 붙여 평가한 것입니다(뉴스·애널리스트 보고서). ③ <b>지식</b>은 그 평가로 무엇을 할지 판단한 것입니다.</p>
+    <p>개인 투자자에게 부족한 것은 ①이 아니라 ②와 ③이었습니다. 위로 갈수록 만드는 데 사람 손이 더 들고, 더 큰 부가가치를 냅니다.</p>
+    <p class="easy">쉽게 말하면: 체온계 숫자(데이터) → 「열이 있다」(정보) → 「오늘은 쉬어야겠다」(지식)</p>
+  </div>
+  <p>로봇기자는 ①을 ②로 바꾸는 일을 맡습니다. ③ 판단은 끝까지 독자의 몫으로 남깁니다.</p>
+  <p class="limit">이 단계의 한계: 정보(②)를 구하려 해도 개인 투자자 앞에는 두 가지 나쁜 선택지만 있었습니다. → ② 정보 딜레마</p>
+</section>
+
+<section class="step" id="dilemma">
+  <h3 class="t">② 정보 딜레마 — 믿음과 이해 사이</h3><span class="chip">일상: 「두 가지를 다 가진 선택지가 없다」</span>
+  <div class="talk" data-talk='[["sia","explain","개인 투자자가 찾는 곳은 크게 두 곳이에요. 전문 서적과 보고서, 그리고 사설 투자정보."],["haru","think","전문 서적은 믿을 수 있지만 너무 어렵고… 사설 정보는 쉽지만 믿기 어렵고요."],["doctor","calm","맞아요. 그 두 가지를 다 갖춘 자리, 「믿을 수 있으면서 이해하기 쉬운 정보」가 비어 있었어요. 기사가 그 자리를 채워야 하는데…"]]'></div>
+  <div class="scroll"><table class="tbl">
+    <tr><th></th><th>이해하기 쉽다</th><th>이해하기 어렵다</th></tr>
+    <tr><th>믿을 수 있다</th><td><b>비어 있음</b> — 로봇기자가 채우려 한 자리</td><td>전문 서적·보고서</td></tr>
+    <tr><th>믿기 어렵다</th><td>사설 투자정보</td><td>(아무도 찾지 않음)</td></tr>
+  </table></div>
+  <p class="limit">이 단계의 한계: 「믿을 수 있고 쉬운」 정보는 뉴스인데, 뉴스가 왜 그 자리를 채우지 못했을까요? → ③ 미스매칭</p>
+</section>
+
+<section class="step" id="mismatch">
+  <h3 class="t">③ 미스매칭 — 기사는 대형주에, 독자는 중소형주에</h3><span class="chip">방법: 다룰 수 있는 회사 수 = 기자 시간 ÷ 기사 한 편의 시간</span>
+  <div class="talk" data-talk='[["doctor","explain","뉴스와 미디어는 보도 가치가 큰 대형주를 주로 다뤄요. 그런데 개인 투자자는 중소형주 정보가 필요한 경우가 많아요."],["jupanbot","cheer","그럼 기자를 더 뽑으면 되죠!"],["fruitfly","explain","상장사가 2천 곳이 넘어. 매일 다 쓰려면 기자도, 돈도, 시간도 엄청 들어. 아래 계산기에서 직접 넣어 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 사람만으로는 어려운가</h3>
+      <p>중소형주 기사 한 편도 대형주 기사만큼 시간이 듭니다. 공시를 읽고, 지난해와 비교하고, 시세를 확인해야 하니까요. 그런데 읽는 사람 수는 적습니다. 언론사로서는 같은 시간을 대형주에 쓰는 편이 합리적입니다.</p>
+      <p>그래서 「많은 기자, 많은 자금, 많은 시간」 없이 중소형주를 다루려면, 기사 한 편에 드는 시간을 거의 0으로 줄이는 방법이 필요했습니다. 그것이 로봇저널리즘입니다.</p>
+      <p class="easy">쉽게 말하면: 큰 길은 제설차가 먼저 치우지만 골목길은 늘 뒤로 밀리는 것</p></div>
+    <div class="box math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>하루에 몇 곳까지 기사를 쓸 수 있는지 식으로 쓰면요?</div></div>
+      <span class="f">다룰 수 있는 회사 수 = 기자 수 × 하루 작업 시간(분) ÷ 기사 한 편에 드는 시간(분)</span>
+      <table><tr><th>조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>×</td><td>기자 한 명의 시간을 모두 합친다</td></tr>
+        <tr><td>÷</td><td>그 시간에 기사 몇 편이 들어가는지 나눈다</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 증권 담당 기자 5명, 하루 기사 작성에 쓰는 시간 4시간(240분), 한 편에 30분이면 5 × 240 ÷ 30 = <b>40곳</b>. 상장사 2,000곳의 2%입니다. (예시 값)</p>
+      <p class="easy">학교 수학으로 보면: 곱셈과 나눗셈으로 푸는 일과 시간 문제, 그리고 비율</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>40곳이면 대형주만 다뤄도 벌써 꽉 차겠네요.</div></div>
+    </div>
+  </div>
+  <p class="limit">이 문제를 푸는 방법이 로봇기자였고, 로봇기자에게 기사 쓰는 법을 가르친 선생님이 빅카인즈였습니다. → <a href="../02_teacher/">02편</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">직접 계산해 보기</p>
+  <h2>사람 기자만으로 몇 곳을 다룰 수 있을까</h2>
+  <p class="desc">모든 값은 예시입니다. 직접 바꿔 보세요. 로봇기자의 한 편 작성 시간은 다시 구현한 서버가 기사 한 편을 만드는 실제 시간 수준(1초 미만)을 넣었습니다.</p>
+  <div class="talk" data-talk='[["fruitfly","think","기자를 20명으로 늘려 봐. 그래도 상장사의 몇 %야?"],["moa","explain","계산 식은 결과 아래 줄에 그대로 적어 둘게요."]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>상장사 <input id="n" type="number" value="2000" min="100" step="100" style="width:100px">곳</label>
+      <label>기자 <input id="r" type="range" min="1" max="30" value="5"> <b id="rv">5</b>명</label>
+      <label>하루 작성 시간 <input id="h" type="range" min="1" max="8" value="4"> <b id="hv">4</b>시간</label>
+      <label>한 편에 <input id="m" type="range" min="10" max="90" step="5" value="30"> <b id="mv">30</b>분</label>
+    </div>
+    <div class="kpi"><div><b id="o1">—</b><span>사람 기자가 다룰 수 있는 곳</span></div><div><b id="o2">—</b><span>상장사 중 비율</span></div><div><b id="o3">—</b><span>전부 다루려면 필요한 기자</span></div><div><b id="o4">—</b><span>로봇기자로 전부 쓰는 시간</span></div></div>
+    <div id="bar" style="margin-top:12px"></div>
+    <p id="say" style="margin:10px 0 0"></p>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI 판단 코너</p>
+    <h2 style="margin-top:0">「로봇이 1초에 한 편이면 기자는 필요 없다」?</h2>
+    <p>계산기만 보면 로봇기자는 2,000곳을 몇십 분 안에 다 씁니다. 그러면 사람 기자는 필요 없을까요?</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","계산이 증명하잖아요! 로봇이 2천 배 빨라요!"],["fruitfly","think","계산은 「쓰는 시간」만 셌어. 공시 숫자가 틀렸는지, 제목이 상황에 맞는지 확인하는 시간은 빠졌지."],["doctor","explain","좋은 지적이에요. 계산기는 우리가 넣은 가정만큼만 맞아요. 로봇기자는 숫자를 문장으로 바꾸는 일을 빠르게 하고, 의미를 판단하는 일은 여전히 사람이 맡아요. 03편의 AI 판단 코너에서 그 예를 볼 수 있어요."]]'></div>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">확인 퀴즈</p>
+  <h2>세 문제로 정리하기</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 「S전자 2017년 실적은 양호한 편입니다」는 세 층 중 어디일까요?</p>
+      <button>데이터</button><button>정보</button><button>지식</button>
+      <p class="ex" hidden>숫자에 비교 기준을 붙여 평가했으므로 정보입니다.</p></div>
+    <div class="q" data-answer="2"><p>2. 기자 10명, 하루 3시간, 한 편에 45분이면 하루에 다룰 수 있는 곳은?</p>
+      <button>30곳</button><button>45곳</button><button>40곳</button>
+      <p class="ex" hidden>10 × 180 ÷ 45 = 40곳입니다.</p></div>
+    <div class="q" data-answer="0"><p>3. 발표 자료가 말한 「미스매칭」은?</p>
+      <button>뉴스는 대형주를, 개인 투자자는 중소형주 정보를 원한다</button><button>데이터가 부족하다</button><button>기사가 너무 길다</button>
+      <p class="ex" hidden>보도 가치가 큰 대형주에 기사가 몰려, 중소형주 정보가 비어 있었습니다.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">지식 색인</p>
+  <div class="kg"><span>#개인투자자</span><span>#데이터정보지식</span><span>#정보딜레마</span><span>#정보비대칭</span><span>#중소형주</span><span>#미스매칭</span><span>#로봇저널리즘</span><span>#공공데이터</span></div>
+</section>
+
+<div class="talk" data-talk='[["haru","happy","문제가 분명해지니까 해법도 보여요. 로봇기자!"],["doctor","happy","그런데 로봇기자는 기사를 어떻게 쓰는지 어디서 배웠을까요? 다음 편에서 선생님을 만나 봐요."]]'></div>
+<p><a href="../02_teacher/">→ 02 · 로봇기자의 선생님, 빅카인즈</a></p>
+</main>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (주)M-Robo<br>
+(주)M-Robo의 2017년 빅카인즈 활용 사례 발표 자료를 바탕으로 해설했습니다. 계산기의 숫자는 예시 값이며 투자 권유가 아닙니다.</div></footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  function calc(){
+    var n=+$('n').value||2000,r=+$('r').value,h=+$('h').value,m=+$('m').value;
+    $('rv').textContent=r;$('hv').textContent=h;$('mv').textContent=m;
+    var cover=Math.min(n,Math.floor(r*h*60/m)),need=Math.ceil(n*m/(h*60)),robot=n*0.6;
+    $('o1').textContent=cover.toLocaleString('ko-KR')+'곳';$('o2').textContent=(cover/n*100).toFixed(1)+'%';
+    $('o3').textContent=need.toLocaleString('ko-KR')+'명';$('o4').textContent=(robot/60).toFixed(0)+'분';
+    $('bar').innerHTML='<div class="bar" style="height:22px"><i style="width:'+(cover/n*100)+'%"></i></div><p style="font-size:13px;color:var(--sub);margin:4px 0 0">파란 부분 = 사람 기자가 오늘 다룰 수 있는 상장사, 나머지 = 기사가 나오지 않는 회사</p>';
+    $('say').textContent='계산: '+r+'명 × '+(h*60)+'분 ÷ '+m+'분 = '+Math.floor(r*h*60/m)+'편. 로봇기자는 한 편에 약 0.6초로 잡았습니다(예시).';
+  }
+  ['n','r','h','m'].forEach(function(i){$(i).addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>

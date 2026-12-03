@@ -1,0 +1,64 @@
+{
+ "id": "D20171110001",
+ "date": "2017-11-10",
+ "title": "분기보고서 (2017.09)",
+ "company": {
+  "code": "900160",
+  "name": "바른기계(가상)",
+  "market": "KOSPI",
+  "size": "중형",
+  "sector": "기계"
+ },
+ "group": "실적발표",
+ "item": "사업 실적",
+ "sources": [
+  "전자공시 D20171110001 (예시)",
+  "거래소 일봉 (시뮬레이션)",
+  "학습 기사 묶음 18편"
+ ],
+ "facts": [
+  {
+   "field": "매출액",
+   "cur": 27500,
+   "prev": 29900,
+   "cur_text": "275억원",
+   "rate": -8.0,
+   "word": "소폭 감소"
+  },
+  {
+   "field": "영업이익",
+   "cur": -1250,
+   "prev": -2100,
+   "cur_text": "-12.5억원",
+   "rate": null,
+   "word": "적자지속"
+  },
+  {
+   "field": "당기순이익",
+   "cur": -1900,
+   "prev": -2600,
+   "cur_text": "-19억원",
+   "rate": null,
+   "word": "적자지속"
+  }
+ ],
+ "compare": {
+  "what": "영업이익률(영업이익 ÷ 매출액)",
+  "mine": -4.5,
+  "peer_avg": 13.0,
+  "peers": 5,
+  "note": "같은 기간 실적을 낸 다른 예시 기업 평균과 비교"
+ },
+ "market": {
+  "close": 12165,
+  "change_pct": -1.64,
+  "volume_x5d": 1.21
+ },
+ "goodbad": {
+  "label": "NEUTRAL",
+  "label_ko": "중립",
+  "car": -2.82,
+  "t": -1.23
+ },
+ "suggested_headline": "바른기계(가상), 3분기 영업손실 지속… 적자 폭은 줄어"
+}
