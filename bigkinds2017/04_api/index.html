@@ -8,7 +8,7 @@
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="기자를 위한 API — 큐레이션과 굿/배드 뉴스 판별">
 <meta property="og:description" content="기사 작성용 데이터를 간편하고 빠르게 맞춤 배송">
-<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/fruitfly.webp">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_04.webp">
 <link rel="stylesheet" href="../../assets/lab.css">
 <script src="../../assets/lab.js"></script>
 </head>
@@ -20,6 +20,7 @@
   <span class="tag">04 · M-Robo News Bot API service</span>
   <h1>기자를 위한 API<br>기사 재료를 맞춤 배송하고, 좋은 소식인지 가려 주다</h1>
   <p class="lead">로봇기자가 쌓은 데이터를 이제 사람 기자에게 돌려줍니다. 기능 1은 기사 작성용 데이터 큐레이션, 기능 2는 공시 뒤 주가 움직임으로 굿 뉴스와 배드 뉴스를 가리는 판별입니다.</p>
+  <img class="cover" src="img/cover_04.webp" alt="기자에게 데이터 택배 상자를 건네는 인턴 시아와 주가 그래프를 가리키는 초파리 연구원" width="1600" height="900" onerror="this.remove()">
   <div class="crewrow"><img data-crew="doctor:explain" alt="박사"><img data-crew="haru:think" alt="조수 하루"><img data-crew="fruitfly:explain" alt="초파리 연구원"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="sia:happy" alt="인턴 시아"><img data-crew="moa:explain" alt="인턴 모아"></div>
   <p class="note-origin">이 서비스는 (주)M-Robo가 2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업에서 설계한 기자용 API를 소개합니다. <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>이며, 공시·시세는 가상 기업의 예시 값입니다.</p>
 </div></div>
@@ -94,6 +95,7 @@
 <section class="step" id="goodbad">
   <h3 class="t">기능 2 · 굿 뉴스/배드 뉴스 판별</h3><span class="chip">방법: 공시 발표 때 주가 변화로 판단 (시장 모형)</span>
   <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
+  <figure class="scene"><img src="img/scene_goodbad_rain.webp" alt="모두가 비를 조금 맞은 날 혼자 흠뻑 젖은 사람 — 비정상 수익률 비유" width="1200" height="800" loading="lazy" onerror="this.parentNode.remove()"><figcaption>모두가 비를 조금 맞은 날 혼자 흠뻑 젖은 사람 — 비정상 수익률 비유</figcaption></figure>
   <div class="grid2">
     <div class="box why"><h3>왜 이 방법을 쓰나</h3>
       <p>① 공시 전 평소 기간(70~11거래일 전)에 「시장이 1% 움직이면 이 종목은 얼마나 움직였나」를 직선으로 구합니다. ② 공시 뒤 실제 수익률에서 그 직선이 예상한 몫을 뺍니다. 남은 것이 공시 때문에 더 움직인 몫(비정상 수익률)입니다. ③ 공시 당일부터 이틀 뒤까지 더하고, 평소 흔들림과 견줘 충분히 크면 굿 또는 배드로 판정합니다.</p>

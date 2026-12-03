@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.db
 .DS_Store
+
+# 그림 원본(API가 준 PNG)
+bigkinds2017/tools/raw/

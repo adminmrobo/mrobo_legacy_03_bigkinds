@@ -8,7 +8,7 @@
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="증권뉴스 봇 1·2·3차 — 기사를 배우며 자란 로봇기자">
 <meta property="og:description" content="문법 오류·그래프 오류에서 실제 증권 기사 형식까지">
-<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/jupanbot.webp">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_03.webp">
 <link rel="stylesheet" href="../../assets/lab.css">
 <script src="../../assets/lab.js"></script>
 </head>
@@ -20,6 +20,7 @@
   <span class="tag">03 · M-Robo News Bot</span>
   <h1>증권뉴스 봇 1·2·3차<br>틀리던 로봇기자가 기사를 쓰기까지</h1>
   <p class="lead">같은 공시 한 건을 세 버전의 봇에게 맡겨 봅니다. 학습 전에는 조사와 그래프가 엉망이었고, 학습 뒤에는 실제 증권 기사 모양을 갖췄습니다.</p>
+  <img class="cover" src="img/cover_03.webp" alt="1차의 낡은 몸체에서 3차의 말끔한 몸체로 나아지는 로봇기자 세 대" width="1600" height="900" onerror="this.remove()">
   <div class="crewrow"><img data-crew="doctor:explain" alt="박사"><img data-crew="haru:think" alt="조수 하루"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="fruitfly:think" alt="초파리 연구원"><img data-crew="sia:happy" alt="인턴 시아"><img data-crew="moa:explain" alt="인턴 모아"></div>
   <p class="note-origin">이 서비스는 (주)M-Robo가 2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업에서 만든 증권뉴스 봇을 소개합니다. <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>이며, 공시와 시세는 이름 끝에 (가상)을 붙인 가상 기업의 예시 값입니다.</p>
 </div></div>
@@ -80,6 +81,7 @@
 <section class="step" id="v1">
   <h3 class="t">① 1차 버전 — 숫자를 그대로 이어 붙인 트위터 뉴스봇</h3><span class="chip">방법: 정해 둔 문장에 숫자 끼우기</span>
   <div class="talk" data-talk='[["doctor","explain","1차 봇은 공시 표에서 숫자를 꺼내 정해 둔 문장에 그대로 끼웠어요. 다온식품(가상) 공시를 넣으면 이렇게 나옵니다."],["haru","think","「다온식품(가상)은(는) … 순이익은 전년대비 -540백만원을 감소하였고」… 줄었다는 건지 늘었다는 건지 모르겠어요."],["moa","explain","오류를 모아 보면 다섯 종류예요. 조사 두 개 적기, 어색한 서술어, 백만 원 단위, 부호 두 번 뒤집기, 그리고 그래프."]]'></div>
+  <figure class="scene"><img src="img/scene_v1_errors.webp" alt="1차 봇이 쓴 글에서 오류를 찾아 노트에 모으는 인턴 모아와 초파리 연구원" width="1200" height="800" loading="lazy" onerror="this.parentNode.remove()"><figcaption>1차 봇이 쓴 글에서 오류를 찾아 노트에 모으는 인턴 모아와 초파리 연구원</figcaption></figure>
   <div class="grid2">
     <div class="box why"><h3>왜 이렇게 틀렸나</h3>
       <p>1차 봇은 기사를 한 편도 읽어 보지 않은 상태였습니다. 받침을 모르니 「은(는)」을 둘 다 적었고, 숫자를 계산한 그대로(음수 포함) 문장에 넣었습니다.</p>

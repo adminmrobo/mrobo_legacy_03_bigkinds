@@ -1,0 +1,51 @@
+name: 그림 받기 (OpenAI 이미지 API)
+
+# 저장소 Settings → Secrets and variables → Actions 에 OPENAI_API_KEY 를 넣은 뒤
+# Actions 탭 → 「그림 받기」 → Run workflow 로 실행한다. 받은 그림은 이 워크플로가 커밋한다.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "받을 그림 id (비워 두면 아직 없는 그림 모두, 여러 개는 띄어쓰기). 예: cover_hub"
+        required: false
+        default: "cover_hub"
+      force:
+        description: "이미 있는 그림도 다시 받기"
+        type: boolean
+        default: false
+      model:
+        description: "이미지 모델"
+        required: false
+        default: "gpt-image-1"
+      quality:
+        description: "품질 (low · medium · high)"
+        required: false
+        default: "high"
+
+permissions:
+  contents: write
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install openai pillow
+      - name: 그림 받기
+        working-directory: bigkinds2017
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          ARGS="--model ${{ inputs.model }} --quality ${{ inputs.quality }}"
+          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python tools/gen_images.py $ARGS
+      - name: 그림 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bigkinds2017
+          git diff --cached --quiet && echo "새 그림 없음" || (git commit -m "그림 받기: ${{ inputs.only || '모두' }}" && git push)
