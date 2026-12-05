@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人投资者的信息困境 — 为什么需要机器人记者 · BigKinds 2017</title>
+<meta name="description" content="个人投资者缺的不是数据，而是信息与知识。本页用计算器直接验证：为什么要用机器人新闻来填补大型股新闻与中小型股读者需求之间的空白。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="个人投资者的信息困境 — 为什么需要机器人记者">
+<meta property="og:description" content="可靠就难懂，易懂就不可信">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_01.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 01 困境</b>
+<nav><a href="#summary">三句话总结</a><a href="#flow">大图景</a><a href="#layers">数据·信息·知识</a><a href="#dilemma">困境</a><a href="#mismatch">错配</a><a href="#demo">计算一下</a><a href="#quiz">测验</a><a href="../">← 目录</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">01 · Customers Problem</span>
+  <h1>个人投资者的信息困境<br>数据很多，却没有可读的新闻</h1>
+  <p class="lead">M-Robo关注个人投资者的投资失败问题。缺的不是数据，而是信息与知识；这块空白源于新闻只集中在大型股上。</p>
+  <img class="cover" src="img/cover_01.webp" alt="大楼前挤满记者，而一排排小店却无人光顾的街道" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="博士"><img data-crew="haru:think" alt="助手 Haru"><img data-crew="jupanbot:cheer" alt="算盘宝"><img data-crew="fruitfly:think" alt="果蝇研究员"><img data-crew="sia:explain" alt="实习生西娅"><img data-crew="moa:happy" alt="实习生茉雅"></div>
+  <p class="note-origin">本页依据（株）M-Robo 2017年 BigKinds 应用案例发表材料前半部分（问题定义）进行讲解。页面中的计算器是<b>依据当时源代码设计重新制作的示例模型</b>，用于让你亲自验证发表材料的论点；所有输入数字都是可更改的示例值。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初次到访者 — 三句话看懂本页</b>
+    <ol>
+      <li><b>内容：</b>用三个概念（数据·信息·知识、信息困境、错配）说明个人投资者为何因信息而吃亏。</li>
+      <li><b>为什么重要：</b>问题定义得准，解法才对。M-Robo的答案是“人类记者处理不了的中小型股，由机器人记者来处理”。</li>
+      <li><b>在工作中：</b>先问“我们的客户缺的是数据，还是解读”，这是服务策划的起点。</li>
+    </ol>
+    <p style="margin:10px 0 0">不懂代码和公式也能读完。</p>
+    <details><summary>英文缩写解释</summary>
+      <p>Open Data（公共数据）= 政府·机构公开、任何人都可使用的数据 · Pain-Point = 客户最痛的环节 · 大型股·中小型股 = 市值（公司全部股票的价值）大或小的公司的股票</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">登场人物</p>
+  <h2>今天研究室的成员们</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>博士</b><span>负责讲解的老师。今天强调“先把问题定准确”。</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>助手 Haru</b><span>第一次接触股票，替大家发问。</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>算盘宝</b><span>一位急性子，认为“数据多就什么都能做”。</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>果蝇研究员</b><span>负责追问“那个数字到底是什么意思？”的怀疑派。</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>实习生西娅</b><span>负责找来公告和新闻的资料员。</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>实习生茉雅</b><span>负责把计算结果整理成表格的记录员。</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">出发点</p>
+  <h2>「坟场般的股市，散户退出投资」</h2>
+  <div class="talk" data-talk='[["doctor","explain","2017년 2월, 한 경제신문 1면에 개인 투자자들이 손실 끝에 증시를 떠난다는 기사가 실렸어요. 발표 자료는 이 장면에서 시작합니다."],["haru","think","개인 투자자들은 왜 계속 손해를 봤을까요? 정보가 공개돼 있다면서요."],["doctor","calm","좋은 질문이에요. 정보가 공개돼 있다는 것과, 그걸 읽고 판단할 수 있다는 건 다른 이야기예요. 오늘은 그 차이를 세 단계로 볼게요."]]'></div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>药说明书全在家里，但字太小没人读的情形</div>
+    <div><b>在证券现场</b>公告都免费公开，但个人投资者却依赖传闻和私人信息的情形</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">大图景</p>
+  <h2>三个概念连成同一个问题</h2>
+  <div class="flow">
+    <a href="#layers"><b>① 数据·信息·知识</b>缺的不是数据</a>
+    <a href="#dilemma"><b>② 信息困境</b>可靠就难懂，易懂就不可信</a>
+    <a href="#mismatch"><b>③ 错配</b>新闻在大型股，读者在中小型股</a>
+    <a href="#demo"><b>④ 计算一下</b>人类记者单独能覆盖多少家公司？</a>
+  </div>
+  <p class="src">本页 → 下一概念 <a href="../02_teacher/">02 机器人记者的老师，BigKinds</a></p>
+</section>
+
+<section class="step" id="layers">
+  <h3 class="t">① 数据 · 信息 · 知识 — 三层的区别</h3><span class="chip">日常：「数字 → 评价 → 判断」</span>
+  <div class="talk" data-talk='[["doctor","explain","세 문장을 비교해 볼게요. 「S전자 2017년도 매출액이 10조원입니다」, 「S전자 2017년 실적은 양호한 편입니다」, 「주가가 오를 가능성이 높으니 지금 사는 것이 유리하다」."],["jupanbot","cheer","첫 문장이 제일 정확하니까 제일 좋은 거 아니에요?"],["fruitfly","think","정확하긴 한데, 10조원이 많은 건지 적은 건지는 첫 문장만으론 몰라. 비교 기준이 붙어야 「양호하다」가 돼."]]'></div>
+  <figure class="scene"><img src="img/s01_layers.webp" alt="体温计读数（数据）→ 发烧了（信息）→ 今天休息吧（知识）" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>体温计读数（数据）→ 发烧了（信息）→ 今天休息吧（知识）</figcaption></figure>
+  <div class="box why"><h3>为什么这样区分</h3>
+    <p>① <b>数据</b>就是像公告那样的数字本身（可通过公共数据获取）。② <b>信息</b>是加上比较基准后的评价（新闻·分析师报告）。③ <b>知识</b>是根据评价决定做什么的判断。</p>
+    <p>个人投资者缺的不是①，而是②和③。越往上，制作所需的人力越多，产生的附加价值也越大。</p>
+    <p class="easy">简单说：体温计读数（数据）→「发烧了」（信息）→「今天应该休息」（知识）</p>
+  </div>
+  <p>机器人记者负责把①变成②。③的判断始终留给读者。</p>
+  <p class="limit">这一阶段的局限：即便想获取信息（②），个人投资者面前只有两个糟糕的选择。→ ② 信息困境</p>
+</section>
+
+<section class="step" id="dilemma">
+  <h3 class="t">② 信息困境 — 可信与易懂之间</h3><span class="chip">日常：「没有同时拥有两者的选择」</span>
+  <div class="talk" data-talk='[["sia","explain","개인 투자자가 찾는 곳은 크게 두 곳이에요. 전문 서적과 보고서, 그리고 사설 투자정보."],["haru","think","전문 서적은 믿을 수 있지만 너무 어렵고… 사설 정보는 쉽지만 믿기 어렵고요."],["doctor","calm","맞아요. 그 두 가지를 다 갖춘 자리, 「믿을 수 있으면서 이해하기 쉬운 정보」가 비어 있었어요. 기사가 그 자리를 채워야 하는데…"]]'></div>
+  <figure class="scene"><img src="img/s01_dilemma.webp" alt="可靠但难懂的书，易懂但不可信的小摊，以及两者之间空着的位置" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>可靠但难懂的书，易懂但不可信的小摊，以及两者之间空着的位置</figcaption></figure>
+  <div class="scroll"><table class="tbl">
+    <tr><th></th><th>易于理解</th><th>难以理解</th></tr>
+    <tr><th>可以相信</th><td><b>空缺</b> — 机器人记者想要填补的位置</td><td>专业书籍·报告</td></tr>
+    <tr><th>难以相信</th><td>私人投资信息</td><td>（无人查找）</td></tr>
+  </table></div>
+  <p class="limit">这一阶段的局限：「可信又易懂」的信息应该是新闻，那新闻为什么没能填补那个位置呢？→ ③ 错配</p>
+</section>
+
+<section class="step" id="mismatch">
+  <h3 class="t">③ 错配 — 新闻在大型股，读者在中小型股</h3><span class="chip">方法：能覆盖的公司数 = 记者时间 ÷ 一篇新闻的耗时</span>
+  <div class="talk" data-talk='[["doctor","explain","뉴스와 미디어는 보도 가치가 큰 대형주를 주로 다뤄요. 그런데 개인 투자자는 중소형주 정보가 필요한 경우가 많아요."],["jupanbot","cheer","그럼 기자를 더 뽑으면 되죠!"],["fruitfly","explain","상장사가 2천 곳이 넘어. 매일 다 쓰려면 기자도, 돈도, 시간도 엄청 들어. 아래 계산기에서 직접 넣어 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>为什么仅靠人类很难做到</h3>
+      <p>中小型股的一篇新闻和大型股一样耗时：要看公告、和去年比较、确认行情。而读者人数却很少。对媒体来说，把同样的时间用在大型股上更划算。</p>
+      <p>因此，若没有「很多记者、很多资金、很多时间」，要覆盖中小型股，就需要把撰写一篇新闻的时间压缩到接近零的方法。这就是机器人新闻。</p>
+      <p class="easy">简单说：大路由除雪车先清理，而小巷总是被推到后面</p></div>
+    <div class="box math"><h3>不擅长数学公式的助手替大家发问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>一天能写多少家公司的新闻，用算式怎么表示？</div></div>
+      <span class="f">能覆盖的公司数 = 记者人数 × 每天工作时间（分） ÷ 一篇新闻耗时（分）</span>
+      <table><tr><th>片段</th><th>阅读方法与含义</th></tr>
+        <tr><td>×</td><td>把每位记者的时间全部加起来</td></tr>
+        <tr><td>÷</td><td>看那段时间能容纳几篇新闻，进行除法</td></tr></table>
+      <p><b>用数字试算一次</b> 证券记者5名，每天写新闻用时4小时（240分钟），每篇30分钟，则 5 × 240 ÷ 30 = <b>40家</b>。占2,000家上市公司的2%。（示例值）</p>
+      <p class="easy">用学校数学来看：用乘法和除法解的时间问题，以及比例</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>40家的话，光大型股就已经排满了吧。</div></div>
+    </div>
+  </div>
+  <p class="limit">解决这个问题的方法就是机器人记者，而教机器人记者怎么写新闻的老师就是BigKinds。→ <a href="../02_teacher/">02篇</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">亲自计算一下</p>
+  <h2>只靠人类记者能覆盖多少家？</h2>
+  <p class="desc">所有数值都是示例，可以自行更改。机器人记者单篇撰写时间采用了重新实现的服务器生成一篇新闻的实际耗时水平（不到1秒）。</p>
+  <div class="talk" data-talk='[["fruitfly","think","기자를 20명으로 늘려 봐. 그래도 상장사의 몇 %야?"],["moa","explain","계산 식은 결과 아래 줄에 그대로 적어 둘게요."]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>上市公司 <input id="n" type="number" value="2000" min="100" step="100" style="width:100px">家</label>
+      <label>记者 <input id="r" type="range" min="1" max="30" value="5"> <b id="rv">5</b>名</label>
+      <label>每天写作时间 <input id="h" type="range" min="1" max="8" value="4"> <b id="hv">4</b>小时</label>
+      <label>每篇 <input id="m" type="range" min="10" max="90" step="5" value="30"> <b id="mv">30</b>分钟</label>
+    </div>
+    <div class="kpi"><div><b id="o1">—</b><span>人类记者能覆盖的公司数</span></div><div><b id="o2">—</b><span>占上市公司的比例</span></div><div><b id="o3">—</b><span>全部覆盖所需的记者人数</span></div><div><b id="o4">—</b><span>机器人记者写完全部所需时间</span></div></div>
+    <div id="bar" style="margin-top:12px"></div>
+    <p id="say" style="margin:10px 0 0"></p>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI判断角</p>
+    <h2 style="margin-top:0">「如果机器人一秒写一篇，就不需要记者了吧？」</h2>
+    <p>只看计算器，机器人记者几分钟内就能写完2,000家。那么人类记者就不需要了吗？</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","계산이 증명하잖아요! 로봇이 2천 배 빨라요!"],["fruitfly","think","계산은 「쓰는 시간」만 셌어. 공시 숫자가 틀렸는지, 제목이 상황에 맞는지 확인하는 시간은 빠졌지."],["doctor","explain","좋은 지적이에요. 계산기는 우리가 넣은 가정만큼만 맞아요. 로봇기자는 숫자를 문장으로 바꾸는 일을 빠르게 하고, 의미를 판단하는 일은 여전히 사람이 맡아요. 03편의 AI 판단 코너에서 그 예를 볼 수 있어요."]]'></div>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">测验</p>
+  <h2>用三个问题做总结</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 「S电子2017年业绩尚可」属于三层中的哪一层？</p>
+      <button>数据</button><button>信息</button><button>知识</button>
+      <p class="ex" hidden>因为给数字加上了比较基准进行评价，所以是信息。</p></div>
+    <div class="q" data-answer="2"><p>2. 10名记者，每天3小时，每篇45分钟，一天能覆盖多少家？</p>
+      <button>30家</button><button>45家</button><button>40家</button>
+      <p class="ex" hidden>10 × 180 ÷ 45 = 40家。</p></div>
+    <div class="q" data-answer="0"><p>3. 发表材料所说的「错配」是指？</p>
+      <button>新闻关注大型股，而个人投资者想要的是中小型股信息</button><button>数据不足</button><button>新闻太长</button>
+      <p class="ex" hidden>新闻集中在报道价值高的大型股，中小型股的信息一直空缺。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知识索引</p>
+  <div class="kg"><span>#个人投资者</span><span>#数据信息知识</span><span>#信息困境</span><span>#信息不对称</span><span>#中小型股</span><span>#错配</span><span>#机器人新闻</span><span>#公共数据</span></div>
+</section>
+
+<div class="talk" data-talk='[["haru","happy","문제가 분명해지니까 해법도 보여요. 로봇기자!"],["doctor","happy","그런데 로봇기자는 기사를 어떻게 쓰는지 어디서 배웠을까요? 다음 편에서 선생님을 만나 봐요."]]'></div>
+<p><a href="../02_teacher/">→ 02 · 机器人记者的老师，BigKinds</a></p>
+</main>
+
+<footer><div class="wrap">撰文 · 安尚善 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (株)M-Robo<br>依据（株）M-Robo 2017年 BigKinds 应用案例发表材料进行讲解。计算器中的数字为示例值，不构成投资建议。</div></footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  function calc(){
+    var n=+$('n').value||2000,r=+$('r').value,h=+$('h').value,m=+$('m').value;
+    $('rv').textContent=r;$('hv').textContent=h;$('mv').textContent=m;
+    var cover=Math.min(n,Math.floor(r*h*60/m)),need=Math.ceil(n*m/(h*60)),robot=n*0.6;
+    $('o1').textContent=cover.toLocaleString('ko-KR')+'家';$('o2').textContent=(cover/n*100).toFixed(1)+'%';
+    $('o3').textContent=need.toLocaleString('ko-KR')+'名';$('o4').textContent=(robot/60).toFixed(0)+'分钟';
+    $('bar').innerHTML='<div class="bar" style="height:22px"><i style="width:'+(cover/n*100)+'%"></i></div><p style="font-size:13px;color:var(--sub);margin:4px 0 0">蓝色部分 = 人类记者今天能覆盖的上市公司，其余 = 没有新闻报道的公司</p>';
+    $('say').textContent='计算：'+r+'名 ×'+(h*60)+'分钟 ÷'+m+'分钟 ='+Math.floor(r*h*60/m)+'篇。机器人记者按每篇约0.6秒计算（示例）。';
+  }
+  ['n','r','h','m'].forEach(function(i){$(i).addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>

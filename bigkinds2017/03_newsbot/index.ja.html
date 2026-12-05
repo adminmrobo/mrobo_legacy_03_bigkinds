@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>証券ニュースボット 1・2・3次 — 記事で学びながら育ったロボット記者 · ビッグカインズ 2017</title>
+<meta name="description" content="同じ開示資料を1次・2次・3次の証券ニュースボットがどのように違って書いたかを、実際に比べてみるサービス紹介。2017年当時のソースコードをもとに再実装しました。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="証券ニュースボット 1・2・3次 — 記事で学びながら育ったロボット記者">
+<meta property="og:description" content="文法の誤りやグラフの誤りから、実際の証券記事の形式まで">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_03.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>ビッグカインズ 2017 · 03 ニュースボット</b>
+<nav><a href="#summary">3行要約</a><a href="#flow">全体像</a><a href="#v1">1次</a><a href="#v2">2次</a><a href="#v3">3次</a><a href="#stake">持分の記事</a><a href="#demo">直接比較</a><a href="#quiz">クイズ</a><a href="../">← 目次</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">03 · M-Robo News Bot</span>
+  <h1>証券ニュースボット 1・2・3次<br>間違えていたロボット記者が、記事を書けるようになるまで</h1>
+  <p class="lead">同じ開示資料1件を、3つのバージョンのボットに任せてみます。学習前は助詞もグラフもめちゃくちゃでしたが、学習後は実際の証券記事らしい姿になりました。</p>
+  <img class="cover" src="img/cover_03.webp" alt="1次の古びた体から3次の洗練された体へ、よくなっていくロボット記者3台" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="博士"><img data-crew="haru:think" alt="助手ハル"><img data-crew="jupanbot:cheer" alt="アバボット"><img data-crew="fruitfly:think" alt="ショウジョウバエ研究員"><img data-crew="sia:happy" alt="インターンのシア"><img data-crew="moa:explain" alt="インターンのモア"></div>
+  <p class="note-origin">このサービスは、(株)M-Roboが2017年に韓国言論振興財団のニュースのビッグデータ・スタートアップ支援事業で作った証券ニュースボットを紹介するものです。<b>当時作られたソースコードをもとに、今あらためて再実装したもの</b>で、開示資料と株価は名前の末尾に（仮想）を付けた架空の企業の例示値です。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初めての方へ — このページを3行で</b>
+    <ol>
+      <li><b>何を:</b> 会社の決算開示をニュース記事に変えるロボット記者が、1次 → 2次 → 3次でどう改善されたかを示します。</li>
+      <li><b>なぜ大事か:</b> 数字が合っていても、文章やグラフが間違っていれば読者は記事を信じません。「正しい計算」と「正しい表現」は別の問題です。</li>
+      <li><b>仕事では:</b> 自動で作った文章を出す前に何を確認すべきか、バージョンごとの誤りの一覧がそのままチェックリストになります。</li>
+    </ol>
+    <p style="margin:10px 0 0">コードや数式を知らなくても、最後まで読めます。</p>
+    <details><summary>英略語の解説</summary>
+      <p>DART = 金融監督院の電子開示システム · API = プログラム同士がデータをやり取りする窓口 · %p（パーセントポイント） = パーセント同士の差 · CAR = 累積異常収益率（04編で扱う）</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">登場人物</p>
+  <h2>今日の研究室のメンバー</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>博士</b><span>研究室の責任者であり、案内役の先生。「なぜこう直したのか」から話します。</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>助手のハル</b><span>数式は苦手だけど、最後まで質問してくれます。皆さんに代わって質問します。</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>アバボット</b><span>昔の株式ニュースボットの後輩。計算は速いけど、結論を急ぎがち。</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>ショウジョウバエ研究員</b><span>数字を疑う担当。「これ、一回押してみて」が口ぐせです。</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>インターンのシア</b><span>開示の原文を探して横に広げておく担当。ボットが書いた数字を原文と照らし合わせます。</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>インターンのモア</b><span>バージョンごとに出たミスを集めておく記録担当。ミスの一覧がモアのノートです。</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">なぜバージョンを分けたのか</p>
+  <h2>一度に完成したロボット記者はいなかった</h2>
+  <div class="talk" data-talk='[["doctor","explain","회사 실적이 공시되면 기자는 몇 분 안에 기사를 써야 해요. 로봇에게 맡기면 무엇부터 틀릴까요?"],["jupanbot","cheer","계산은 제가 틀릴 리 없죠! 숫자만 맞으면 기사도 맞는 거 아닌가요?"],["sia","think","원문을 옆에 펴 두고 비교해 볼게요. 숫자는 맞는데 문장이 이상한 경우가 꽤 있어요."],["doctor","calm","그래서 당시에도 한 번에 완성하지 않았어요. 학습 전·중반·후로 나눠 고쳤고, 그 과정이 이 페이지의 세 단계입니다."]]'></div>
+  <div class="daily">
+    <div><b>日常でいえば</b>料理を覚え始めた人が、材料の量はきちんと量れるのに、手順と盛り付けがめちゃくちゃな状態です。</div>
+    <div><b>증권 현장에서는</b>「순이익 -540백만원 감소」 같은 문장 하나 때문에 독자가 회사가 좋아졌는지 나빠졌는지 헷갈리는 일</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">全体像</p>
+  <h2>三回直して、一回広げた</h2>
+  <p class="desc">前のバージョンの限界が次のバージョンの理由になります。02編で「ビッグカインズの記事」から学んだ内容が2次・3次に入りました。</p>
+  <div class="flow">
+    <a href="#v1"><b>① 1次・学習前</b>トゥイッターのニュースボット、文法・グラフのミス</a>
+    <a href="#v2"><b>② 2次・学習中盤</b>助詞・単位・符号・軸の修正</a>
+    <a href="#v3"><b>③ 3次・学習後</b>実際の証券記事の形式</a>
+    <a href="#stake"><b>④ 3次を広げる</b>持株比率の開示記事</a>
+  </div>
+  <p class="src">前の概念 → <a href="../02_teacher/">02 ビッグカインズで記事の書き方を学ぶ</a> → このページ → 次の概念 <a href="../04_api/">04 記者のためのAPI</a></p>
+</section>
+
+<section class="step" id="v1">
+  <h3 class="t">① 1次バージョン — 数字をそのまま貼り付けたトゥイッターのニュースボット</h3><span class="chip">方法: 決めた文に数字をはめ込む</span>
+  <div class="talk" data-talk='[["doctor","explain","1차 봇은 공시 표에서 숫자를 꺼내 정해 둔 문장에 그대로 끼웠어요. 다온식품(가상) 공시를 넣으면 이렇게 나옵니다."],["haru","think","「다온식품(가상)은(는) … 순이익은 전년대비 -540백만원을 감소하였고」… 줄었다는 건지 늘었다는 건지 모르겠어요."],["moa","explain","오류를 모아 보면 다섯 종류예요. 조사 두 개 적기, 어색한 서술어, 백만 원 단위, 부호 두 번 뒤집기, 그리고 그래프."]]'></div>
+  <figure class="scene"><img src="img/s03_v1errors.webp" alt="1次ニュースボットが書いた記事のミスをノートに集めるモアとショウジョウバエ研究員" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>1次ニュースボットが書いた記事のミスをノートに集めるモアとショウジョウバエ研究員</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>なぜこんなに間違えたのか</h3>
+      <p>The first bot had not read a single article. Not knowing the final-consonant rules, it wrote both 「は」 and 「が」 forms, and put the computed number, negative sign included, straight into the sentence.</p>
+      <p>グラフにも問題がありました。棒グラフの縦軸が0でない所から始まり、小さな差を大きく見せていました。また、売上と利益のように分け合う割合ではない値を円グラフにしていました。</p>
+      <p class="easy">簡単にいえば: 書き取りは正確だけど、分かち書きと綴りをまだ習っていない状態</p></div>
+    <div class="box math"><h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>「-540백만원을 감소」가 왜 틀린 거예요? 계산은 맞다면서요.</div></div>
+      <span class="f">差 = 今回の値 − 前回の値 = 220 − 760 = −540（百万円）</span>
+      <table><tr><th>かけら</th><th>読み方と意味</th></tr>
+        <tr><td>−540</td><td>「마이너스 540」. 지난해보다 540백만 원 줄었다는 뜻이 이미 들어 있다</td></tr>
+        <tr><td>減少</td><td>「減った」。方向をもう一度言っている</td></tr>
+        <tr><td>−(−)</td><td>マイナスに「減少」を付けると「減ったものが減った」、つまり増えたように読めてしまう</td></tr></table>
+      <p><b>数字で一度やってみる</b> 大きさは |−540| = 540、方向は「減った」。分けて書くと「純利益が5.4億円減った」になります。</p>
+      <p class="easy">学校の数学で見ると: 負の数と絶対値。大きさ（絶対値）と方向（符号）を分けて考える</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手のハル</b>数字に符号を残すか、言葉で方向を言うか、どちらか一回だけにすればいいんですね！</div></div>
+    </div>
+  </div>
+  <p>この文は仕事の上では「読者が会社の状況を逆に理解しかねない誤報のリスク」を意味します。だから2次で真っ先に直しました。</p>
+  <p class="limit">この段階の限界: 文の規則（助詞・単位・符号）とグラフの規則をまだ知らない。→ ② 2次バージョン</p>
+</section>
+
+<section class="step" id="v2">
+  <h3 class="t">② 2次バージョン — 助詞・単位・符号とグラフの軸を正す</h3><span class="chip">設定: パッチムの規則 · 億円単位 · 0から始まる軸</span>
+  <div class="talk" data-talk='[["doctor","explain","빅카인즈 기사를 읽혀 보니 기자들은 금액을 거의 다 「억원」으로 쓰더군요. 2차는 그걸 먼저 따랐어요."],["jupanbot","happy","그럼 이제 완성이죠? 문법 오류가 하나도 없는데요!"],["fruitfly","think","제목이 「2017년 3분기 보고서 발표」뿐이야. 영업이익이 두 배가 됐는데 제목만 보면 몰라. 아래 비교에서 2차를 눌러 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>どう直したのか</h3>
+      <p>① Particles are chosen by the final sound of the preceding word (with a final consonant: 「は」「が」「を」 variants used accordingly; without: the other forms). The parenthetical (virtual) is not read, so match the word before it.</p>
+      <p>② 金額は百万円から億円に換算します。③ 方向は言葉だけで言い、数字は大きさだけを書きます。④ 棒は縦軸を0から始め、円グラフは使いません。</p>
+      <p class="easy">簡単にいえば: 綴り検査機と単位変換機をつけた状態</p></div>
+    <div class="box math"><h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手のハル</b>百万円を億円に直すとき、なぜ100で割るんですか？</div></div>
+      <span class="f">億円 = 百万円 ÷ 100</span>
+      <table><tr><th>かけら</th><th>読み方と意味</th></tr>
+        <tr><td>1億</td><td>100,000,000 = 百万（1,000,000）の100倍</td></tr>
+        <tr><td>÷ 100</td><td>百万円の束が100個で1億円の束1つ</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 한결전자(가상) 매출 412,000백만 원 ÷ 100 = <b>4,120억원</b>. 영업이익 2,310백만 원이면 23.1억원입니다.</p>
+      <p class="easy">학교 수학으로 보면: 단위 환산과 비례식(1억 : 1백만 = 100 : 1)</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>412,000백만보다 4,120억이 훨씬 눈에 잘 들어와요.</div></div>
+    </div>
+  </div>
+  <p class="limit">この段階の限界: 文は正しくなったけど、何が重要なニュースか（見出し）、どれくらい変わったか（急増・小幅）、市場の反応はどうだったかが抜けています。→ ③ 3次バージョン</p>
+</section>
+
+<section class="step" id="v3">
+  <h3 class="t">③ 3次バージョン — 実際の証券記事の形式で</h3><span class="chip">方法: 学習した項目の順位 · 学習した語の区切り · 株価の反応の段落</span>
+  <div class="talk" data-talk='[["doctor","explain","3차는 배운 것을 세 가지 넣었어요. 기사들이 제일 자주 다루는 항목을 제목에 올리고, 증감 폭에 맞는 낱말을 고르고, 마지막에 주가 반응을 붙입니다."],["haru","think","새벽게임즈(가상)는 영업이익이 108.1% 늘어서 「급증」이고, 한결전자(가상)는 24.7%라서 그냥 「증가」인 거죠?"],["doctor","calm","맞아요. 그 경계값은 사람이 정한 게 아니라 기사 예시에서 배운 값이에요. 02편에서 직접 움직여 볼 수 있어요."]]'></div>
+  <figure class="scene"><img src="img/s03_v3article.webp" alt="すっきりした3次ニュースボットが、記事の形式を整えた原稿を差し出す" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>すっきりした3次ニュースボットが、記事の形式を整えた原稿を差し出す</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>なぜこの順番で書くのか</h3>
+      <p>証券記事は ① 見出しに最も重要な数字、② 第一段落（リード）にその数字と比較の基準、③ 第二段落に残りの項目、④ 最後に市場の反応を置きます。読者が見出しだけ読んでも要点が分かるようにする構成です。</p>
+      <p>符号が変わった項目（黒字転換・赤字転換）があれば、増減率よりその事実を先に書きます。符号が変わると増減率は意味を失うからです。</p>
+      <p class="easy">簡単にいえば: 結論を先に言い、根拠を後ろにつける報告書の書き方</p></div>
+    <div class="box math"><h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手のハル</b>赤字から黒字に変わったら、なぜ増減率を書かないんですか？</div></div>
+      <span class="f">増減率(%) = (今回の値 − 前回の値) ÷ |前回の値| × 100</span>
+      <table><tr><th>かけら</th><th>読み方と意味</th></tr>
+        <tr><td>| |</td><td>「絶対値」。前回の値が負の数でも大きさだけを見る</td></tr>
+        <tr><td>× 100</td><td>比率をパーセントに</td></tr></table>
+      <p><b>数字で一度やってみる</b> ヌリバイオ（仮想）の営業利益：前年 −840、今年 2,310（百万円）。(2,310 − (−840)) ÷ 840 × 100 = 3,150 ÷ 840 × 100 = <b>375%</b>。計算はできるけど「375%増加」は赤字だった事実を隠します。だから「黒字転換」と書きます。</p>
+      <p class="easy">学校の数学で見ると: 比率と百分率、そして基準値が負のときの比率の解釈の落とし穴</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手のハル</b>計算できるからといって何でも書いてはだめなんですね。基準が負なら言葉に直す！</div></div>
+    </div>
+  </div>
+  <p>3次記事の最後の段落の「出来高は直近5取引日の平均の4.9倍」は、仕事の上では「この開示が普段よりずっと大きな注目を集めた」という意味です。</p>
+  <p class="limit">この段階の限界: 業績の開示しか書けません。株式の持ち分が変わる開示も投資家にとって重要です。→ ④ 持株比率の開示記事</p>
+</section>
+
+<section class="step" id="stake">
+  <h3 class="t">④ 3次を広げる — 持株比率変動の開示記事</h3><span class="chip">日常: 「大口が株を買い増した／売った」</span>
+  <div class="talk" data-talk='[["doctor","explain","최대주주가 주식을 더 샀다는 공시는 「회사를 잘 아는 사람이 자신 있다」는 신호로 읽히기도 해요."],["jupanbot","cheer","3.65% 늘었다고 쓰면 되겠네요!"],["fruitfly","explain","잠깐, 31.20%에서 34.85%로 간 건 퍼센트끼리의 차이야. 「3.65%포인트」라고 써야 해. 「3.65% 늘었다」면 31.20의 3.65%, 곧 1.14%포인트만 늘었다는 뜻이 돼."]]'></div>
+  <div class="box math"><h3>数式が苦手な助手が代わりに質問します</h3>
+    <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手のハル</b>%と%pは何が違うんですか？</div></div>
+    <span class="f">%p の差 = 34.85 − 31.20 = 3.65 · 比率の変化 = (34.85 − 31.20) ÷ 31.20 × 100 ≈ 11.7%</span>
+    <table><tr><th>かけら</th><th>読み方と意味</th></tr>
+      <tr><td>%p</td><td>「パーセントポイント」。二つの比率をそのまま引いた値</td></tr>
+      <tr><td>%</td><td>元の比率に比べた変化率</td></tr></table>
+    <p><b>数字で一度やってみる</b> 持株比率は3.65%ポイント増え、元の持株に比べると約11.7%増えました。同じ事実を二つの数字で言えるので、単位を必ず付けます。</p>
+    <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手のハル</b>引き算なら%p、割り算なら%。これでもう迷いません。</div></div>
+  </div>
+  <p class="limit">ここまでが2017年の3次バージョンです。たまったデータと記事は次の編で、記者のためのAPIにつながります。→ <a href="../04_api/">04 APIサービス</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">やってみる</p>
+  <h2>同じ開示を、三つのバージョンの記事で並べて見る</h2>
+  <p class="desc">開示を選び、1次・2次・3次を押してみてください。画面はサーバーが作った応答を固めたコピー（<code>api/v1/</code>）を読みます。自分でサーバーを立ち上げれば、同じ応答がリアルタイムで出ます。</p>
+  <div class="talk" data-talk='[["fruitfly","think","다온식품(가상)을 고르고 1차를 눌러 봐. 원그래프에서 무엇이 사라지는지도 봐."],["sia","explain","미르소재(가상)는 순이익이 적자로 바뀐 경우예요. 2차와 3차 제목이 어떻게 다른지 비교해 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>開示 <select id="dsel"></select></label></div>
+    <div class="tabs" role="tablist" id="vtabs"><button role="tab" data-v="0">1次・学習前</button><button role="tab" data-v="1">2次・学習中盤</button><button role="tab" data-v="2" aria-selected="true">3次・学習後</button></div>
+    <div class="out article" id="art">読み込み中…</div>
+    <div class="figs" id="figs"></div>
+    <ul class="issues" id="iss"></ul>
+    <details><summary>この画面が呼んだAPIと応答を見る</summary><pre class="code" id="raw"></pre></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI判断コーナー</p>
+    <h2 style="margin-top:0">3次の記事も、そのまま信じてよいのでしょうか？</h2>
+    <p>3次ボットはミルソザイ（仮想）の見出しを「第3四半期 純利益 赤字転換」として出しました。ところが売上は39.7%、営業利益は42.6%増えていました。</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","적자전환이면 나쁜 소식이죠! 제목 완벽해요!"],["fruitfly","think","순손실이 0.9억원이야. 본업인 영업이익은 늘었는데 제목만 보면 회사가 크게 나빠진 것처럼 읽혀."],["doctor","explain","좋은 의심이에요. 규칙은 「부호가 바뀐 항목을 제목에」였는데, 그 항목이 아주 작은 금액일 때도 맞는지 사람이 한 번 더 봐야 해요. 실제로 시장 반응도 중립이었어요. 04편 굿/배드 판별에서 확인해 보세요."]]'></div>
+    <p>自動の記事はルールを正確に守ります。そのルールがこの場合にも当てはまるかを判断する仕事は、人に残されています。</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">確認クイズ</p>
+  <h2>3問でまとめる</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 「バルンキカイ（仮想）」の後ろに付ける助詞として正しいのは？（括弧の中は読みません）</p>
+      <button>バルン機械（仮想）は</button><button>バルキカイ(仮想)は</button><button>バルキカイ(仮想)は(は)</button>
+      <p class="ex" hidden>Preceding word 「バルキカイ」 ends in 「イ」, which has no final consonant, so 「は」.</p></div>
+    <div class="q" data-answer="2"><p>2. 매출 27,500백만 원을 억 원으로 바꾸면?</p>
+      <button>2.75億円</button><button>2,750億円</button><button>275億円</button>
+      <p class="ex" hidden>27,500 ÷ 100 = 275億円です。</p></div>
+    <div class="q" data-answer="0"><p>3. 持株比率が12.40%から7.10%になったときの正しい表現は？</p>
+      <button>5.30%ポイント減った</button><button>5.30%減った</button><button>42.7%ポイント減った</button>
+      <p class="ex" hidden>比率同士を引いた差は%ポイントです。変化率では約42.7%減りました。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">当時の記録</p>
+  <h2>発表資料に残る三つのバージョン</h2>
+  <p class="desc">2017年ビッグカインズ活用事例の発表資料で公開しても良い内容だけを移しました。</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>バージョン</th><th>元データ（入力）</th><th>当時記録された状態</th></tr>
+    <tr><td>1次</td><td>企業開示（業績）</td><td>記事学習前：文法の誤り、グラフの誤りが発生。初期のバージョンはトゥイッターのニュースボット</td></tr>
+    <tr><td>2次</td><td>企業開示（業績）</td><td>記事学習中盤：文法の誤りを修正、グラフの誤りを修正</td></tr>
+    <tr><td>3次</td><td>企業開示（業績）</td><td>記事学習後：実際の証券記事フォーマットにアップグレード</td></tr>
+    <tr><td>3次</td><td>持株比率の変動</td><td>記事の種類の多様化（持株比率の開示）</td></tr>
+  </table></div>
+  <p class="src">発表資料にある1次の例は2015年第3四半期の実際の開示でした。このページでは実在の会社名を使わないよう、仮想の企業の2017年第3四半期の値に置き換えています。</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">自分で実行</p>
+  <h2>自分のパソコンで三つのバージョンを動かしてみる</h2>
+  <details><summary>コマンドを見る（知らなくてもOKです）</summary>
+<pre class="code">cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot write D20171102001 --version 1   # 1次：ミスの一覧と一緒に
+python -m newsbot write D20171102001 --version 3   # 3次の記事
+python -m newsbot serve --port 8170                 # APIサーバー
+curl -H "X-API-Key: demo-key-bigkinds" "http://localhost:8170/api/v1/articles/D20171102001/versions"</pre>
+  <p>三つのバージョンを一度に返すアドレスが <code>/versions</code> です。</p></details>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知識索引</p>
+  <div class="kg"><span>#ロボットジャーナリズム</span><span>#証券ニュースボット</span><span>#企業開示</span><span>#助詞の規則</span><span>#単位換算</span><span>#増減率</span><span>#黒字転換</span><span>#パーセントポイント</span><span>#グラフの誤り</span><span>#ビッグカインズ</span></div>
+</section>
+
+<div class="talk" data-talk='[["moa","happy","1차 오류 다섯 가지, 2차 남은 점 세 가지, 모두 노트에 모아 뒀어요!"],["doctor","happy","끝까지 따라오셨어요. 다음 편은 이렇게 쌓인 데이터를 기자에게 배달하는 API입니다."]]'></div>
+<p><a href="../04_api/">→ 04 · 記者のためのAPI — データのキュレーションと良いニュース・悪いニュースの判定</a></p>
+</main>
+
+<footer><div class="wrap">文・アン・サンソン（<a href="https://ahnboat.xyz/">ahnboat.xyz</a>）· (株)M-Robo<br>
+2017年韓国言論振興財団のニュースビッグデータ・スタートアップ支援事業の成果を、当時のソースコードをもとに再実装して紹介します。企業名に（仮想）が付くデータはすべて例示であり、投資の勧誘ではありません。</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),art=document.getElementById('art'),figs=document.getElementById('figs'),iss=document.getElementById('iss'),raw=document.getElementById('raw');
+  var tabs=[].slice.call(document.querySelectorAll('#vtabs button')),cur=2,cache={};
+  Lab.getJSON('../api/v1/disclosures.json').then(function(d){
+    d.items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'持株の変動':'第3四半期の業績')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];if(h)sel.value=h; else sel.value='D20171102001';
+    sel.addEventListener('change',load);load();
+  }).catch(function(e){art.textContent='データを読み込めませんでした：'+e.message;});
+  tabs.forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.v;tabs.forEach(function(t){t.setAttribute('aria-selected',t===b);});show();});});
+  function load(){var id=sel.value;if(cache[id])return show();Lab.getJSON('../api/v1/articles/'+id+'/versions.json').then(function(r){cache[id]=r.versions;show();});}
+  function show(){
+    var a=cache[sel.value];if(!a)return;a=a[cur];art.textContent='';figs.innerHTML='';iss.innerHTML='';
+    if(!a.supported){art.appendChild(Lab.el('p','',a.text));}
+    else if(a.version===1){var t=Lab.el('div','tweet');t.appendChild(Lab.el('div','who','証券ニュースボット（1次）· トゥイッター'));t.appendChild(Lab.el('p','',a.tweet));art.appendChild(t);}
+    else{art.appendChild(Lab.el('h4','',a.headline));a.paragraphs.forEach(function(p){art.appendChild(Lab.el('p','',p));});if(a.byline)art.appendChild(Lab.el('small','',a.byline+' · '+a.source));}
+    figs.innerHTML=Lab.drawCharts(a.charts||[]);
+    (a.issues||[]).forEach(function(i){var li=Lab.el('li',a.version===1?'':'rest');li.appendChild(Lab.el('b','',i.kind));li.appendChild(document.createTextNode(i.what+' → '+i.fix));iss.appendChild(li);});
+    raw.textContent='GET /api/v1/articles/'+sel.value+'?version='+(cur+1)+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(a,null,1).slice(0,1800);
+  }
+})();
+</script>
+</body>
+</html>

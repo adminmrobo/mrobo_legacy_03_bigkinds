@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An API for reporters — data curation and good/bad news judgment · BigKinds 2017</title>
+<meta name="description" content="An introduction to a curation API that delivers, as one bundle per disclosure, the material for writing an article, and a feature for judging good or bad news from the stock movement after the disclosure. Reimplemented from the source code of the time.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="An API for reporters — curation and good/bad news judgment">
+<meta property="og:description" content="Easy, fast delivery of article-writing data">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_04.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 04 API</b>
+<nav><a href="#summary">Summary in 3 lines</a><a href="#flow">Big picture</a><a href="#curation">Curation</a><a href="#goodbad">Good/bad</a><a href="#demo">Try it</a><a href="#api">API spec</a><a href="#run">Run</a><a href="../">← Index</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">04 · M-Robo News Bot API service</span>
+  <h1>An API for reporters<br>Delivers article material and helps tell good news from bad</h1>
+  <p class="lead">The data the robot reporter accumulated now goes back to human reporters. Feature 1 is data curation for article writing; feature 2 judges good and bad news from the stock movement after a disclosure.</p>
+  <img class="cover" src="img/cover_04.webp" alt="Intern Sia handing a reporter a data delivery box, and the Fruit Fly Researcher pointing at a stock chart" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Doctor"><img data-crew="haru:think" alt="Assistant Haru"><img data-crew="fruitfly:explain" alt="Fruit Fly Researcher"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="sia:happy" alt="Intern Sia"><img data-crew="moa:explain" alt="Intern Moa"></div>
+  <p class="note-origin">This service introduces the reporter-facing API that M-Robo Inc. designed in 2017 for the Korea Press Foundation's news big-data startup program. It is <b>re-implemented now from the original source code</b>, and the disclosure and price data are example values for fictional companies.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>New here? This page in 3 lines</b>
+    <ol>
+      <li><b>What:</b> Send one disclosure number and it returns, as one bundle, ① classification ② key numbers and changes ③ comparison targets ④ the share-price reaction ⑤ the good/bad verdict ⑥ a suggested headline.</li>
+      <li><b>Why it matters:</b> It cuts the time reporters spend cross-checking the original disclosure, last year's figures, and price charts, freeing up capacity to write about small and mid-cap stocks.</li>
+      <li><b>At work:</b> Judge first, with one number (the verdict score), whether the market took the disclosure as good news, and set the article's direction from that.</li>
+    </ol>
+    <p style="margin:10px 0 0">You can read to the end without knowing code or formulas.</p>
+    <details><summary>English abbreviations explained</summary>
+      <p>API = a window for programs to exchange data · AR = abnormal return (how much it moved beyond what was expected) · CAR = cumulative abnormal return · α (alpha) = the usual return that arises regardless of the market · β (beta) = how much the stock moves when the market moves 1% · σ (sigma) = the size of normal fluctuation (standard deviation)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Cast</p>
+  <h2>Today's lab members</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Doctor</b><span>The teacher who guides. Starts from the idea of "comparing against normal."</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Assistant Haru</b><span>Hesitates at Greek letters, but keeps asking until it's clear.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>A hasty analyst who believes any rise in share price is automatically good news.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Fruit Fly Researcher</b><span>The one who always asks, "Didn't the whole market rise that day too?"</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Intern Sia</b><span>Curation staff who finds the disclosures and prices and packs them into bundles.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Intern Moa</b><span>The record keeper who gathers the verdicts into a table.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Why an API?</p>
+  <h2>What the robot reporter accumulated, handed to human reporters</h2>
+  <div class="talk" data-talk='[["doctor","explain","로봇기자는 공시를 읽고, 지난해와 비교하고, 시세를 붙이는 일을 매일 해 왔어요. 그 중간 결과물이 기자에게도 쓸모가 있지 않을까요?"],["haru","think","기사를 대신 쓰는 게 아니라, 기사 쓸 재료를 챙겨 주는 거네요?"],["sia","happy","택배처럼요! 필요한 데이터를 간편하고 빠르게, 맞춤으로 배송해 드리는 거예요."]]'></div>
+  <div class="daily">
+    <div><b>In everyday terms</b>A meal kit: the ingredients you'd cook with, already prepped and packed in one box for delivery</div>
+    <div><b>In newsrooms</b>During earnings season, when dozens of companies' disclosures arrive at once, getting each company's bundle of material right away</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Big picture</p>
+  <h2>Two features</h2>
+  <p class="desc">Feature 1 gathers the material, and feature 2 adds a judgment on it: "how did the market take it?"</p>
+  <div class="flow">
+    <a href="#curation"><b>Feature 1 · Data curation</b>Sorts disclosures into five groups and packs in the material</a>
+    <a href="#goodbad"><b>Feature 2 · Good/bad news judgment</b>How much more the share price moved than usual after the disclosure</a>
+    <a href="#demo"><b>Try it</b>Pick a disclosure and call both features together</a>
+  </div>
+  <p class="src">Previous concept → <a href="../03_newsbot/">03 Stock news bot, versions 1–3</a> → this page → next <a href="../05_mrobo/">05 Results and what came after</a></p>
+</section>
+
+<section class="step" id="curation">
+  <h3 class="t">Feature 1 · Data curation for writing stock articles</h3><span class="chip">Method: sort disclosures → bundle the material</span>
+  <div class="talk" data-talk='[["doctor","explain","공시 종류는 수십 가지예요. 당시에는 기자가 찾기 쉽게 다섯 묶음으로 나눴어요."],["jupanbot","cheer","그냥 공시 제목으로 검색하면 되지 않아요?"],["moa","explain","같은 일도 공시 제목이 여러 가지예요. 「최대주주등소유주식변동신고서」와 「주식등의대량보유상황보고서」는 제목은 달라도 둘 다 지분 이야기거든요."]]'></div>
+  <figure class="scene"><img src="img/s04_parcel.webp" alt="Intern Sia packs one disclosure's material into the divided delivery boxes, and Moa ticks the checklist" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Intern Sia packs one disclosure's material into the divided delivery boxes, and Moa ticks the checklist</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Why five groups?</h3>
+      <p>① Earnings release (business results) ② Ownership and control structure (changes in stake, affiliates, mergers and spin-offs) ③ Changes in investment and capital (bond issuance, capital changes) ④ Major events (dividends and treasury stock, litigation, contracts) ⑤ Business activity (business and investment decisions).</p>
+      <p>The aim is to let reporters find items by topic, for example "show me all today's ownership-change news". The reimplemented server actually builds the material bundles for ① and ②.</p>
+      <p class="easy">Put simply: sorting a grocery shelf into "vegetables, meat, seafood"</p></div>
+    <div class="box"><h3>What goes into a bundle</h3>
+      <p>Basic disclosure info · the company (market, size, industry) · key numbers and their changes · comparison with other companies in the same period (operating margin) · the share price and volume on the disclosure day · the good/bad verdict · the suggested headline from the version 3 bot · list of sources</p>
+      <div class="kpi" style="margin-top:10px"><div><b>5</b><span>disclosure groups</span></div><div><b>8</b><span>example disclosures</span></div><div><b>1 call</b><span>returns the material</span></div></div></div>
+  </div>
+  <p class="limit">Limit of this stage: the material is gathered, but reporters still have to judge whether a given disclosure is good or bad news. → Feature 2</p>
+</section>
+
+<section class="step" id="goodbad">
+  <h3 class="t">Feature 2 · Good news / bad news judgment</h3><span class="chip">Method: judge by the share-price change at disclosure (market model)</span>
+  <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
+  <figure class="scene"><img src="img/s04_rain.webp" alt="On a day when everyone gets a little wet, only one person is soaked — an analogy for the disclosure effect (abnormal return)" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>On a day when everyone gets a little wet, only one person is soaked — an analogy for the disclosure effect (abnormal return)</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Why this method?</h3>
+      <p>① Over the normal period before the disclosure (70 to 11 trading days earlier), fit a straight line for "how much this stock moved per 1% move in the market". ② From the actual return after the disclosure, subtract what that line predicted. What remains is the extra movement caused by the disclosure (the abnormal return). ③ Add these from the disclosure day through two days after; if the total is large enough relative to normal fluctuation, call it good or bad.</p>
+      <p>This is simplified. If other news lands on the same days, its effect is accounted for as well.</p>
+      <p class="easy">Put simply: when everyone is caught in the rain, only the one who gets soaked is seen as having had something special happen</p></div>
+    <div class="box math"><h3>The assistant, who finds math formulas hard, asks on your behalf</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Assistant Haru</b>α, β, σ… three Greek letters at once. Please tell me each one.</div></div>
+      <span class="f">Expected return = α + β × market return<br>Abnormal return AR = actual − expected<br>CAR = sum of AR on the disclosure day, the next day, and two days later<br>Verdict score t = CAR ÷ (σ × √3)</span>
+      <table><tr><th>piece</th><th>How to read it and what it means</th></tr>
+        <tr><td>α</td><td>"Alpha". The usual return even when the market is flat (the line's intercept)</td></tr>
+        <tr><td>β</td><td>"Beta". How much this stock moves when the market moves 1% (the line's slope)</td></tr>
+        <tr><td>σ</td><td>"Sigma". How far it strayed from the line during the normal period (standard deviation)</td></tr>
+        <tr><td>√3</td><td>"Root 3". We added three days, so the fluctuation grows by √3</td></tr>
+        <tr><td>±1.96</td><td>The threshold where, normally, only about 5 in 100 cases stray further than this</td></tr></table>
+      <p><b>Try it with numbers</b> Saebyeok Games (fictional): CAR = +9.74%, σ = 1.229%. t = 9.74 ÷ (1.229 × 1.732) = 9.74 ÷ 2.129 ≈ <b>4.57</b>. Above 1.96, so it's good news.</p>
+      <p class="easy">Schoolbook math: the linear function y = ax + b (α is b, β is a), and the mean and standard deviation</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Assistant Haru</b>The line is "normal", and the distance off the line is the "disclosure effect"!</div></div>
+    </div>
+  </div>
+  <p>A verdict score of 4.57 means, in this work, "the market took this result well by a margin that normal fluctuation barely explains".</p>
+  <p class="limit">Limit of this stage: the verdict is confirmed only two days after the disclosure. For a flash report right at disclosure, the version 3 bot's same-day share-price paragraph is used instead.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Try it yourself</p>
+  <h2>Pick a disclosure and the material bundle and verdict come together</h2>
+  <p class="desc">The screen reads a frozen copy of the server's responses (<code>api/v1/</code>).</p>
+  <div class="talk" data-talk='[["fruitfly","think","한결전자(가상)를 골라 봐. 주가는 올랐는데 판정은 뭐가 나와?"],["moa","explain","맨 아래 표에 여덟 건 판정을 모아 뒀어요. 실적과 판정이 늘 같은 방향인지 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>Disclosure <select id="dsel"></select></label></div>
+    <div class="grid2">
+      <div><b>Feature 1 · Material bundle</b><div class="out" id="cur" style="margin-top:6px">Loading…</div></div>
+      <div><b>Feature 2 · Verdict</b><div class="out" id="gb" style="margin-top:6px"></div><div id="arc" style="margin-top:8px"></div></div>
+    </div>
+    <details><summary>The API calls and responses this screen uses</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="tbl" id="alltbl"><tr><th>Disclosure date</th><th>Company</th><th>Type</th><th>Words in the version 3 headline</th><th>CAR</th><th>Score t</th><th>Verdict</th></tr></table></div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI judgment corner</p>
+    <h2 style="margin-top:0">Why is it neutral when the headline says "swung to a net loss"?</h2>
+    <p>Look at MirSomaterial (fictional) in the table. The version 3 bot's headline was "net income swung to a loss", but the verdict is neutral (t = −1.39). Nuribio (fictional)'s results are good news, but its score of 2.15 only just clears the 1.96 threshold.</p>
+    <div class="talk" data-talk='[["jupanbot","think","적자전환이면 무조건 배드 뉴스 아니었어요? 판별기가 고장 난 것 같은데요."],["fruitfly","explain","순손실은 0.9억원뿐이고 매출·영업이익은 늘었지. 시장은 제목의 낱말보다 내용을 봤을 수 있어."],["doctor","explain","두 가지를 함께 확인하는 습관이 중요해요. 기사 낱말이 주는 인상과 시장 반응이 다르면 둘 중 하나를 다시 봐야 해요. 그리고 2.15처럼 기준선 바로 위의 값은 「굿」이라고 단정하기보다 「약한 굿」으로 읽는 편이 안전합니다."]]'></div>
+    <p>The verdict score only says "how large the move was compared with normal fluctuation"; it doesn't tell you whether the company is doing well or badly.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API spec</p>
+  <h2>Endpoints</h2>
+  <p class="desc">Every <code>/api/</code> request requires the header <code>X-API-Key</code> or the query <code>key</code> (demo key <code>demo-key-bigkinds</code>). Without a key it returns 401.</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>Request</th><th>Returns</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>Six fictional companies (market, size, industry)</td></tr>
+    <tr><td>GET /api/v1/disclosures?code=</td><td>List of example disclosures</td></tr>
+    <tr><td>GET /api/v1/learn?n=</td><td>What was learned from n example articles (item ranking, units, word boundaries, headline templates)</td></tr>
+    <tr><td>GET /api/v1/articles/{id}?version=1|2|3</td><td>The articles, graphs, and error list written by that version's bot</td></tr>
+    <tr><td>GET /api/v1/articles/{id}/versions</td><td>All three versions at once</td></tr>
+    <tr><td>GET /api/v1/curation/groups</td><td>Five disclosure groups</td></tr>
+    <tr><td>GET /api/v1/curation/{id}</td><td>Feature 1 · Material bundle for article writing</td></tr>
+    <tr><td>GET /api/v1/goodbad · /api/v1/goodbad/{id}</td><td>Feature 2 · Good/bad verdict (overall · one disclosure and daily abnormal returns)</td></tr>
+    <tr><td>GET /api/v1/prices/{code}?days=</td><td>Daily price data</td></tr>
+  </table></div>
+  <details><summary>Example response (feature 1)</summary><pre class="code">{
+ "group": "Earnings release", "item": "Business results",
+ "facts": [{"field": "Operating profit", "cur_text": "2.31 billion won", "word": "turned profitable"}, …],
+ "compare": {"what": "Operating margin (operating profit ÷ revenue)", "mine": 12.5, "peer_avg": 9.5},
+ "market": {"close": 27025, "change_pct": 5.58, "volume_x5d": 4.87},
+ "goodbad": {"label": "GOOD", "car": 4.941, "t": 2.15},
+ "suggested_headline": "Nuri Bio (fictional) turns to operating profit in Q3… 2.31 billion won"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Check quiz</p>
+  <h2>Summary in three questions</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. After a disclosure the stock rose 3%, and the market model predicted 2% over the same period. What is the abnormal return?</p>
+      <button>3%</button><button>1%</button><button>5%</button>
+      <p class="ex" hidden>Actual 3% − expected 2% = 1%, the extra movement caused by the disclosure.</p></div>
+    <div class="q" data-answer="2"><p>2. If β = 1.2, how much would the stock normally rise when the market rises 1%?</p>
+      <button>0.2%</button><button>1%</button><button>1.2%</button>
+      <p class="ex" hidden>β is the slope of the line. 1.2 × 1% = 1.2%.</p></div>
+    <div class="q" data-answer="0"><p>3. If the verdict score t is −1.39, what is it?</p>
+      <button>Neutral — within normal fluctuation</button><button>Bad news</button><button>Good news</button>
+      <p class="ex" hidden>It is greater than −1.96 and less than +1.96, so it is neutral.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Historical record</p>
+  <h2>Robot reporters now help human reporters</h2>
+  <p class="desc">Only the content that may be released from the 2017 BigKinds case presentation was carried over.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Item</th><th>Historical record</th></tr>
+    <tr><td>Service direction</td><td>Provides an API service for reporters based on accumulated data. Delivers all kinds of article-writing data quickly and conveniently, tailored to each request.</td></tr>
+    <tr><td>Data sources</td><td>KOSCOM OpenAPI, the FSS electronic disclosure system (DART), the exchange disclosure system (KIND), venture information, news</td></tr>
+    <tr><td>Feature 1</td><td>Data curation for stock article writing: earnings releases · ownership and control structure · changes in investment and capital · major events · business activity</td></tr>
+    <tr><td>Feature 2</td><td>Good/bad news judgment: judged by share-price changes when corporate disclosures are released</td></tr>
+  </table></div>
+  <p class="src">The detailed figures of the original judgment rules aren't preserved in public materials, so this reimplementation uses the widely used market model and the ±1.96 threshold.</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Run it yourself</p>
+  <h2>Run the API server on your own computer</h2>
+  <p class="desc">You only need Python 3.9 or later. No additional installation.</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot goodbad              # verdict table for eight disclosures
+python -m newsbot serve --port 8170    # API server
+curl -H "X-API-Key: demo-key-bigkinds" http://localhost:8170/api/v1/curation/D20171101001
+python -m unittest discover -s tests   # tests</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Knowledge index</p>
+  <div class="kg"><span>#DataCuration</span><span>#DisclosureClassification</span><span>#EventStudy</span><span>#MarketModel</span><span>#AbnormalReturn</span><span>#CumulativeAbnormalReturn</span><span>#Beta</span><span>#StandardDeviation</span><span>#GoodBadNews</span><span>#APIForReporters</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","재료 묶음 여덟 개, 배송 완료!"],["doctor","happy","여기까지가 2017년 사업의 결과물이에요. 마지막 편에서 그 뒤 이야기와 M-Robo를 소개할게요."]]'></div>
+<p><a href="../05_mrobo/">→ 05 · Results, what came after, and M-Robo</a></p>
+</main>
+
+<footer><div class="wrap">Written by Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo Inc.<br>
+This reimplements, from the source code of the time, the outputs of the 2017 Korea Press Foundation news big-data startup support program. Every company name marked (fictional) is an example and not investment advice.</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),cur=document.getElementById('cur'),gb=document.getElementById('gb'),arc=document.getElementById('arc'),raw=document.getElementById('raw');
+  var WORD={};
+  Promise.all([Lab.getJSON('../api/v1/disclosures.json'),Lab.getJSON('../api/v1/goodbad.json')]).then(function(r){
+    r[0].items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'Ownership change':'Q3 earnings')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];sel.value=h||'D20171030001';
+    var tb=document.getElementById('alltbl');
+    Promise.all(r[1].items.map(function(j){return Lab.getJSON('../api/v1/curation/'+j.id+'.json');})).then(function(bs){
+      r[1].items.forEach(function(j,i){var b=bs[i],w=b.suggested_headline.match(/(급증|증가|소폭 증가|소폭 감소|감소|급감|흑자전환|적자전환|지속|늘려|줄여)/);
+        var tr=document.createElement('tr');[j.date,j.name,j.type==='STAKE'?'Ownership':'Results',w?w[1]:'',(j.car>0?'+':'')+j.car.toFixed(2)+'%',j.t.toFixed(2)].forEach(function(t){tr.appendChild(Lab.el('td','',t));});
+        var td=document.createElement('td');td.appendChild(Lab.el('span','pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':''),j.label_ko));tr.appendChild(td);tb.appendChild(tr);});
+    });
+    sel.addEventListener('change',show);show();
+  }).catch(function(e){cur.textContent='Could not read the data: '+e.message;});
+  function show(){
+    var id=sel.value;
+    Promise.all([Lab.getJSON('../api/v1/curation/'+id+'.json'),Lab.getJSON('../api/v1/goodbad/'+id+'.json')]).then(function(r){
+      var b=r[0],j=r[1],h='';
+      h+='<p><span class="pill ok">'+Lab.esc(b.group)+'</span> '+Lab.esc(b.item)+' · '+Lab.esc(b.company.market+' '+b.company.size+' · '+b.company.sector)+'</p>';
+      h+='<p><b>Suggested headline</b><br>'+Lab.esc(b.suggested_headline)+'</p><table class="tbl">';
+      b.facts.forEach(function(f){h+=f.field==='Ownership stake'?'<tr><td>'+Lab.esc(f.holder+' ('+f.role+')')+'</td><td>'+f.before+'% → '+f.after+'% ('+(f.diff_pp>0?'+':'')+f.diff_pp+'%p, '+Lab.esc(f.reason)+')</td></tr>'
+        :'<tr><td>'+Lab.esc(f.field)+'</td><td>'+Lab.esc(f.cur_text)+' · '+(f.rate==null?'':Math.abs(f.rate)+'% ')+Lab.esc(f.word)+'</td></tr>';});
+      h+='</table>';
+      if(b.compare)h+='<p style="font-size:14px">'+Lab.esc(b.compare.what)+': this company '+b.compare.mine+'% · others '+b.compare.peers+'companies\' average '+b.compare.peer_avg+'%</p>';
+      h+='<p style="font-size:14px">Closing price on disclosure day '+b.market.close.toLocaleString('ko-KR')+'won ('+(b.market.change_pct>0?'+':'')+b.market.change_pct+'%), trading volume '+b.market.volume_x5d+'times the 5-day average</p>';
+      cur.innerHTML=h;
+      gb.innerHTML='<p style="font-size:20px;margin:0"><span class="pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':'')+'" style="font-size:16px">'+j.label_ko+'</span> Score t = '+j.t.toFixed(2)+'</p><p style="font-size:14px;margin:6px 0 0">CAR '+(j.car>0?'+':'')+j.car.toFixed(2)+'% · β '+j.beta+' · σ '+j.sigma+'% · threshold '+Lab.esc(j.rule)+'</p>';
+      arc.innerHTML=Lab.barChart(j.path.map(function(p){return p.k===0?'Day':(p.k>0?'+':'')+p.k;}),j.path.map(function(p){return p.ar;}),{label:'Daily abnormal returns (%)',colors:j.path.map(function(p){return p.k>=0&&p.k<=2?(p.ar>=0?'#1f8a4c':'#c0392b'):'#b8c2d6';})})+'<p style="font-size:13px;color:var(--sub);margin:4px 0 0">Daily abnormal returns (%). The sum of the bold bars (day 0 to +2) is CAR</p>';
+      raw.textContent='GET /api/v1/curation/'+id+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(b,null,1);
+    }).catch(function(e){cur.textContent='Could not read the data: '+e.message;});
+  }
+})();
+</script>
+</body>
+</html>

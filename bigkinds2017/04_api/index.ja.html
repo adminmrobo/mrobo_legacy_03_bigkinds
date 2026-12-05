@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>記者のためのAPI — データのキュレーションと良いニュース・悪いニュースの判定 · ビッグカインズ 2017</title>
+<meta name="description" content="開示一件で記事の材料をまとめて届けるキュレーションAPIと、開示後の株価の動きで良いニュース・悪いニュースを見分ける機能を、実際に使ってみる紹介ページ。当時のソースコードをもとに再実装しました。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="記者のためのAPI — キュレーションと良いニュース・悪いニュースの判定">
+<meta property="og:description" content="記事作成用のデータを手軽に、すばやく届ける">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_04.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>ビッグカインズ 2017 · 04 API</b>
+<nav><a href="#summary">3行要約</a><a href="#flow">全体像</a><a href="#curation">キュレーション</a><a href="#goodbad">良い/悪いニュース</a><a href="#demo">実際にやってみる</a><a href="#api">API仕様</a><a href="#run">実行</a><a href="../">← 目次</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">04 · M-Robo News Bot API service</span>
+  <h1>記者のためのAPI<br>記事の材料を届け、良い知らせかどうかを見分ける</h1>
+  <p class="lead">ロボット記者がためたデータを、今度は人の記者に返します。機能1は記事作成用のデータキュレーション、機能2は開示後の株価の動きで良いニュースと悪いニュースを見分ける判定です。</p>
+  <img class="cover" src="img/cover_04.webp" alt="記者にデータの宅配箱を渡すインターンのシアと、株価のグラフを指すショウジョウバエ研究員" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="博士"><img data-crew="haru:think" alt="助手ハル"><img data-crew="fruitfly:explain" alt="ショウジョウバエ研究員"><img data-crew="jupanbot:cheer" alt="アバボット"><img data-crew="sia:happy" alt="インターンのシア"><img data-crew="moa:explain" alt="インターンのモア"></div>
+  <p class="note-origin">このサービスは、(株)M-Roboが2017年韓国言論振興財団のニュースビッグデータ・スタートアップ支援事業で設計した記者向けAPIを紹介するものです。<b>当時作られたソースコードをもとに、今あらためて再実装したもの</b>で、開示や株価は仮想企業の例示値です。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初めての方へ — このページを3行で</b>
+    <ol>
+      <li><b>何を：</b>開示番号を一つ送ると、① 分類 ② 主要な数字と増減 ③ 比較対象 ④ 株価の反応 ⑤ 良い/悪い判定 ⑥ 推奨見出し を一まとめにして返します。</li>
+      <li><b>なぜ重要か：</b>記者が開示の原文、前年の数字、株価画面を行き来して照らし合わせる時間を減らします。中小型株の記事を書く余力が生まれます。</li>
+      <li><b>仕事では：</b>「この開示は市場で良い知らせとして受け止められたか」を数字一つ（判定スコア）で先に見て、記事の方向を決めます。</li>
+    </ol>
+    <p style="margin:10px 0 0">コードや数式を知らなくても、最後まで読めます。</p>
+    <details><summary>英略語の解説</summary>
+      <p>API = プログラム同士がデータをやり取りする窓口 · AR = 異常収益率（普段の期待より余分に動いた分）· CAR = 累積異常収益率 · α（アルファ）= 市場と関係なく生じる普段の収益率 · β（ベータ）= 市場が1%動いたときに銘柄が動く度合い · σ（シグマ）= 普段の揺れの大きさ（標準偏差）</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">登場人物</p>
+  <h2>今日の研究室のメンバー</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>博士</b><span>案内する先生。「普段と比べる」という考え方から話します。</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>助手のハル</b><span>ギリシャ文字を見ると一瞬止まりますが、最後まで質問します。</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>アバボット</b><span>株価が上がれば必ず良い知らせだと信じる、せっかちなアナリスト。</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>ショウジョウバエ研究員</b><span>「その日、市場全体が上がっていたのでは？」を必ず聞く担当。</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>インターンのシア</b><span>開示と株価を探して、まとめに入れるキュレーション担当。</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>インターンのモア</b><span>判定結果を表にしてまとめておく記録担当。</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">なぜAPIなのか</p>
+  <h2>ロボット記者がためたものを、人の記者へ</h2>
+  <div class="talk" data-talk='[["doctor","explain","로봇기자는 공시를 읽고, 지난해와 비교하고, 시세를 붙이는 일을 매일 해 왔어요. 그 중간 결과물이 기자에게도 쓸모가 있지 않을까요?"],["haru","think","기사를 대신 쓰는 게 아니라, 기사 쓸 재료를 챙겨 주는 거네요?"],["sia","happy","택배처럼요! 필요한 데이터를 간편하고 빠르게, 맞춤으로 배송해 드리는 거예요."]]'></div>
+  <div class="daily">
+    <div><b>日常でいえば</b>料理に使う材料を下ごしらえまでして一箱に入れて届けてくれる、ミールキットの配送</div>
+    <div><b>メディアの現場では</b>決算シーズンに数十社の開示が一度に出たとき、会社ごとの材料のまとまりをすぐ受け取れること</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">全体像</p>
+  <h2>二つの機能</h2>
+  <p class="desc">機能1が材料を集め、機能2がその材料に「市場はどう受け止めたか」という判断を加えます。</p>
+  <div class="flow">
+    <a href="#curation"><b>機能1 · データのキュレーション</b>開示を五つのまとまりに分類し、材料を詰める</a>
+    <a href="#goodbad"><b>機能2 · 良い/悪いニュースの判定</b>開示後、株価が普段よりどれくらい余分に動いたか</a>
+    <a href="#demo"><b>実際にやってみる</b>開示を選んで、二つの機能を一緒に呼び出す</a>
+  </div>
+  <p class="src">前の概念 → <a href="../03_newsbot/">03 証券ニュースボット 1・2・3次</a> → このページ → 次の <a href="../05_mrobo/">05 成果とその後の話</a></p>
+</section>
+
+<section class="step" id="curation">
+  <h3 class="t">機能1 · 証券記事作成のためのデータキュレーション</h3><span class="chip">方法: 開示の分類 → 材料のまとまり</span>
+  <div class="talk" data-talk='[["doctor","explain","공시 종류는 수십 가지예요. 당시에는 기자가 찾기 쉽게 다섯 묶음으로 나눴어요."],["jupanbot","cheer","그냥 공시 제목으로 검색하면 되지 않아요?"],["moa","explain","같은 일도 공시 제목이 여러 가지예요. 「최대주주등소유주식변동신고서」와 「주식등의대량보유상황보고서」는 제목은 달라도 둘 다 지분 이야기거든요."]]'></div>
+  <figure class="scene"><img src="img/s04_parcel.webp" alt="開示一件の材料を仕切りのある宅配箱に詰めるシアと、確認表にチェックを入れるモア" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>開示一件の材料を仕切りのある宅配箱に詰めるシアと、確認表にチェックを入れるモア</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>なぜ五つのまとまりなのか</h3>
+      <p>① 決算発表（事業実績）② 支配・所有構造（持株比率の変動、関係会社、合併・分割）③ 投資・資本の変動（社債発行、資本変動）④ 重要な出来事（配当・自社株、訴訟、契約など）⑤ 経営活動（事業・投資の決定）。</p>
+      <p>記者が「今日の持株変動のニュースをすべて見せて」のように、テーマで探せるようにするための構造です。再実装したサーバーは、①と②の材料のまとまりを実際に作ります。</p>
+      <p class="easy">簡単にいえば: スーパーの陳列棚を「野菜・精肉・水産」に分けておくこと</p></div>
+    <div class="box"><h3>まとまりに入るもの</h3>
+      <p>開示の基本情報 · 会社（市場・規模・業種）· 主要な数字と増減の言葉 · 同期間の他社との比較（営業利益率）· 開示当日の株価と出来高 · 良い/悪い判定 · 3次ボットが出した推奨見出し · 出典一覧</p>
+      <div class="kpi" style="margin-top:10px"><div><b>5</b><span>開示のまとまり</span></div><div><b>8</b><span>例示の開示</span></div><div><b>1回の呼び出し</b><span>で受け取れる材料</span></div></div></div>
+  </div>
+  <p class="limit">この段階の限界: 材料は集まったけど、この開示が良い知らせか悪い知らせかは記者が判断しなければなりません。→ 機能2</p>
+</section>
+
+<section class="step" id="goodbad">
+  <h3 class="t">機能2 · 良いニュース/悪いニュースの判定</h3><span class="chip">方法: 開示発表時の株価の変化で判断（市場モデル）</span>
+  <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
+  <figure class="scene"><img src="img/s04_rain.webp" alt="みんなが少し濡れた日に一人だけずぶ濡れになった人 — 開示の効果（異常収益率）のたとえ" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>みんなが少し濡れた日に一人だけずぶ濡れになった人 — 開示の効果（異常収益率）のたとえ</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>なぜこの方法を使うのか</h3>
+      <p>① 開示前の普段の期間（70〜11取引日前）に「市場が1%動いたとき、この銘柄はどれくらい動いたか」を直線で求めます。② 開示後の実際の収益率から、その直線が予想した分を引きます。残ったものが開示のせいで余分に動いた分（異常収益率）です。③ 開示当日から二日後まで足し合わせ、普段の揺れと比べて十分大きければ良いニュースまたは悪いニュースと判定します。</p>
+      <p>ここでは単純に見ています。同じ日に別の出来事が重なれば、その影響も一緒に見込みます。</p>
+      <p class="easy">簡単にいえば: みんなが雨に打たれた日に、一人だけずぶ濡れになった人だけを「特別なことがあった」と見ること</p></div>
+    <div class="box math"><h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手のハル</b>α、β、σ…ギリシャ文字が三つも出てきました。一つずつ教えてください。</div></div>
+      <span class="f">期待収益率 = α + β × 市場収益率<br>異常収益率 AR = 実際 − 期待<br>CAR = 当日・翌日・二日後の AR の合計<br>判定スコア t = CAR ÷ (σ × √3)</span>
+      <table><tr><th>かけら</th><th>読み方と意味</th></tr>
+        <tr><td>α</td><td>「アルファ」。市場が動かなくても生じる普段の収益率（直線のy切片）</td></tr>
+        <tr><td>β</td><td>「ベータ」。市場が1%動いたときにこの銘柄が動く度合い（直線の傾き）</td></tr>
+        <tr><td>σ</td><td>「シグマ」。普段の期間で直線からどれくらい外れたか（標準偏差）</td></tr>
+        <tr><td>√3</td><td>「ルート3」。三日分を足したので、揺れも√3倍に大きくなる</td></tr>
+        <tr><td>±1.96</td><td>普段なら100回に5回くらいしかこれより大きく外れない、という基準</td></tr></table>
+      <p><b>数字で一度やってみる</b> シンカクゲームズ（仮想）：CAR = +9.74%、σ = 1.229%。t = 9.74 ÷ (1.229 × 1.732) = 9.74 ÷ 2.129 ≈ <b>4.57</b>。1.96より大きいので良いニュースです。</p>
+      <p class="easy">学校の数学で見ると: 一次関数 y = ax + b（αが b、βが a）、そして平均と標準偏差</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手のハル</b>直線が「普段」、直線から外れた分が「開示の効果」なんですね！</div></div>
+    </div>
+  </div>
+  <p>判定スコア4.57は仕事の上では「普段の揺れではほとんど説明できないほど、市場がこの決算を好意的に受け止めた」という意味です。</p>
+  <p class="limit">この段階の限界: 判定は開示の後二日たたないと確定しません。開示直後の速報には、3次ボットの当日の株価の段落を使います。</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">やってみる</p>
+  <h2>開示を選ぶと、材料のまとまりと判定が一緒に届く</h2>
+  <p class="desc">画面はサーバーが作った応答を固めたコピー（<code>api/v1/</code>）を読みます。</p>
+  <div class="talk" data-talk='[["fruitfly","think","한결전자(가상)를 골라 봐. 주가는 올랐는데 판정은 뭐가 나와?"],["moa","explain","맨 아래 표에 여덟 건 판정을 모아 뒀어요. 실적과 판정이 늘 같은 방향인지 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>開示 <select id="dsel"></select></label></div>
+    <div class="grid2">
+      <div><b>機能1 · 材料のまとまり</b><div class="out" id="cur" style="margin-top:6px">読み込み中…</div></div>
+      <div><b>機能2 · 判定</b><div class="out" id="gb" style="margin-top:6px"></div><div id="arc" style="margin-top:8px"></div></div>
+    </div>
+    <details><summary>この画面が呼んだAPIと応答を見る</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="tbl" id="alltbl"><tr><th>開示日</th><th>会社</th><th>種類</th><th>3次見出しの言葉</th><th>CAR</th><th>スコア t</th><th>判定</th></tr></table></div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI判断コーナー</p>
+    <h2 style="margin-top:0">「赤字転換」なのに、なぜ中立なのでしょう？</h2>
+    <p>表のミルソザイ（仮想）を見てください。3次ボットの見出しは「純利益 赤字転換」でしたが、判定は中立（t = −1.39）です。ヌリバイオ（仮想）の業績は良いニュースですが、スコアは2.15で基準線1.96をわずかに超えただけです。</p>
+    <div class="talk" data-talk='[["jupanbot","think","적자전환이면 무조건 배드 뉴스 아니었어요? 판별기가 고장 난 것 같은데요."],["fruitfly","explain","순손실은 0.9억원뿐이고 매출·영업이익은 늘었지. 시장은 제목의 낱말보다 내용을 봤을 수 있어."],["doctor","explain","두 가지를 함께 확인하는 습관이 중요해요. 기사 낱말이 주는 인상과 시장 반응이 다르면 둘 중 하나를 다시 봐야 해요. 그리고 2.15처럼 기준선 바로 위의 값은 「굿」이라고 단정하기보다 「약한 굿」으로 읽는 편이 안전합니다."]]'></div>
+    <p>判定スコアは「普段の揺れに比べて、どれくらい大きかったか」を表すだけで、会社が良いか悪いかまでは教えてくれません。</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API仕様</p>
+  <h2>エンドポイント</h2>
+  <p class="desc">すべての <code>/api/</code> リクエストには、ヘッダー <code>X-API-Key</code> またはクエリ <code>key</code> が必要です（デモ用キー <code>demo-key-bigkinds</code>）。キーがなければ401を返します。</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>リクエスト</th><th>返すもの</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>仮想企業6社（市場・規模・業種）</td></tr>
+    <tr><td>GET /api/v1/disclosures?code=</td><td>例示の開示一覧</td></tr>
+    <tr><td>GET /api/v1/learn?n=</td><td>例示の記事n本で学んだ結果（項目の順位・単位・語の区切り・見出しのひな形）</td></tr>
+    <tr><td>GET /api/v1/articles/{id}?version=1|2|3</td><td>そのバージョンのボットが書いた記事と、グラフ・ミスの一覧</td></tr>
+    <tr><td>GET /api/v1/articles/{id}/versions</td><td>三つのバージョンを一度に</td></tr>
+    <tr><td>GET /api/v1/curation/groups</td><td>開示の五つのまとまり</td></tr>
+    <tr><td>GET /api/v1/curation/{id}</td><td>機能1 · 記事作成用の材料のまとまり</td></tr>
+    <tr><td>GET /api/v1/goodbad · /api/v1/goodbad/{id}</td><td>機能2 · 良い/悪いの判定（全体 · 一件と日別の異常収益率）</td></tr>
+    <tr><td>GET /api/v1/prices/{code}?days=</td><td>日足の株価</td></tr>
+  </table></div>
+  <details><summary>応答の例（機能1）</summary><pre class="code">{
+ "group": "決算発表", "item": "事業実績",
+ "facts": [{"field": "営業利益", "cur_text": "23.1億円", "word": "黒字転換"}, …],
+ "compare": {"what": "営業利益率（営業利益 ÷ 売上高）", "mine": 12.5, "peer_avg": 9.5},
+ "market": {"close": 27025, "change_pct": 5.58, "volume_x5d": 4.87},
+ "goodbad": {"label": "GOOD", "car": 4.941, "t": 2.15},
+ "suggested_headline": "ヌリバイオ（仮想）、第3四半期 営業利益 黒字転換… 23.1億円"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">確認クイズ</p>
+  <h2>3問でまとめる</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 開示後に銘柄が3%上がり、同じ期間に市場モデルが予想した分が2%だったとき、異常収益率は？</p>
+      <button>3%</button><button>1%</button><button>5%</button>
+      <p class="ex" hidden>実際の3% − 期待の2% = 1%が、開示のせいで余分に動いた分です。</p></div>
+    <div class="q" data-answer="2"><p>2. β = 1.2 の銘柄は、市場が1%上がるとき、普段どれくらい上がるでしょうか？</p>
+      <button>0.2%</button><button>1%</button><button>1.2%</button>
+      <p class="ex" hidden>βは直線の傾きです。1.2 × 1% = 1.2%。</p></div>
+    <div class="q" data-answer="0"><p>3. 判定スコア t が −1.39 だったら？</p>
+      <button>中立 — 普段の揺れの範囲内にある</button><button>悪いニュース</button><button>良いニュース</button>
+      <p class="ex" hidden>−1.96より大きく、+1.96より小さいので中立です。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">当時の記録</p>
+  <h2>ロボット記者、今度は記者を助ける</h2>
+  <p class="desc">2017年ビッグカインズ活用事例の発表資料で公開しても良い内容だけを移しました。</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>項目</th><th>当時の記録</th></tr>
+    <tr><td>サービスの方向性</td><td>蓄積されたデータをもとに、記者のためのAPIサービスを提供。記事作成用の各種データを手軽に、すばやく届ける</td></tr>
+    <tr><td>データの出どころ</td><td>コスコムOpenAPI、金融監督院の電子開示（DART）、取引所の開示（KIND）、ベンチャー情報、ニュース</td></tr>
+    <tr><td>機能1</td><td>証券記事作成のためのデータキュレーション：決算発表 · 支配・所有構造 · 投資・資本の変動 · 重要な出来事 · 経営活動</td></tr>
+    <tr><td>機能2</td><td>良いニュース/悪いニュースの判定：企業開示の発表時の株価の変化で判断</td></tr>
+  </table></div>
+  <p class="src">当時の判定規則の詳しい数値は公開資料に残っていないため、再実装では広く使われる市場モデルと±1.96の基準を用いました。</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">自分で実行</p>
+  <h2>自分のパソコンでAPIサーバーを起動する</h2>
+  <p class="desc">Python 3.9以上があれば十分です。追加のインストールは不要です。</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot goodbad              # 8件の判定表
+python -m newsbot serve --port 8170    # APIサーバー
+curl -H "X-API-Key: demo-key-bigkinds" http://localhost:8170/api/v1/curation/D20171101001
+python -m unittest discover -s tests   # テスト</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知識索引</p>
+  <div class="kg"><span>#データキュレーション</span><span>#開示の分類</span><span>#イベントスタディ</span><span>#市場モデル</span><span>#異常収益率</span><span>#累積異常収益率</span><span>#ベータ</span><span>#標準偏差</span><span>#良いニュース悪いニュース</span><span>#記者向けAPI</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","재료 묶음 여덟 개, 배송 완료!"],["doctor","happy","여기까지가 2017년 사업의 결과물이에요. 마지막 편에서 그 뒤 이야기와 M-Robo를 소개할게요."]]'></div>
+<p><a href="../05_mrobo/">→ 05 · 成果とその後の話、そしてM-Robo</a></p>
+</main>
+
+<footer><div class="wrap">文・アン・サンソン（<a href="https://ahnboat.xyz/">ahnboat.xyz</a>）· (株)M-Robo<br>
+2017年韓国言論振興財団のニュースビッグデータ・スタートアップ支援事業の成果を、当時のソースコードをもとに再実装して紹介します。企業名に（仮想）が付くデータはすべて例示であり、投資の勧誘ではありません。</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),cur=document.getElementById('cur'),gb=document.getElementById('gb'),arc=document.getElementById('arc'),raw=document.getElementById('raw');
+  var WORD={};
+  Promise.all([Lab.getJSON('../api/v1/disclosures.json'),Lab.getJSON('../api/v1/goodbad.json')]).then(function(r){
+    r[0].items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'持株の変動':'第3四半期の業績')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];sel.value=h||'D20171030001';
+    var tb=document.getElementById('alltbl');
+    Promise.all(r[1].items.map(function(j){return Lab.getJSON('../api/v1/curation/'+j.id+'.json');})).then(function(bs){
+      r[1].items.forEach(function(j,i){var b=bs[i],w=b.suggested_headline.match(/(급증|증가|소폭 증가|소폭 감소|감소|급감|흑자전환|적자전환|지속|늘려|줄여)/);
+        var tr=document.createElement('tr');[j.date,j.name,j.type==='STAKE'?'持株':'実績',w?w[1]:'',(j.car>0?'+':'')+j.car.toFixed(2)+'%',j.t.toFixed(2)].forEach(function(t){tr.appendChild(Lab.el('td','',t));});
+        var td=document.createElement('td');td.appendChild(Lab.el('span','pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':''),j.label_ko));tr.appendChild(td);tb.appendChild(tr);});
+    });
+    sel.addEventListener('change',show);show();
+  }).catch(function(e){cur.textContent='データを読み込めませんでした：'+e.message;});
+  function show(){
+    var id=sel.value;
+    Promise.all([Lab.getJSON('../api/v1/curation/'+id+'.json'),Lab.getJSON('../api/v1/goodbad/'+id+'.json')]).then(function(r){
+      var b=r[0],j=r[1],h='';
+      h+='<p><span class="pill ok">'+Lab.esc(b.group)+'</span> '+Lab.esc(b.item)+' · '+Lab.esc(b.company.market+' '+b.company.size+' · '+b.company.sector)+'</p>';
+      h+='<p><b>推奨見出し</b><br>'+Lab.esc(b.suggested_headline)+'</p><table class="tbl">';
+      b.facts.forEach(function(f){h+=f.field==='持株比率'?'<tr><td>'+Lab.esc(f.holder+' ('+f.role+')')+'</td><td>'+f.before+'% → '+f.after+'% ('+(f.diff_pp>0?'+':'')+f.diff_pp+'%p, '+Lab.esc(f.reason)+')</td></tr>'
+        :'<tr><td>'+Lab.esc(f.field)+'</td><td>'+Lab.esc(f.cur_text)+' · '+(f.rate==null?'':Math.abs(f.rate)+'% ')+Lab.esc(f.word)+'</td></tr>';});
+      h+='</table>';
+      if(b.compare)h+='<p style="font-size:14px">'+Lab.esc(b.compare.what)+'：この会社 '+b.compare.mine+'% · 他社平均 '+b.compare.peers+'社平均 '+b.compare.peer_avg+'%</p>';
+      h+='<p style="font-size:14px">開示当日の終値 '+b.market.close.toLocaleString('ko-KR')+'円（'+(b.market.change_pct>0?'+':'')+b.market.change_pct+'%）、出来高は5日平均の '+b.market.volume_x5d+'倍</p>';
+      cur.innerHTML=h;
+      gb.innerHTML='<p style="font-size:20px;margin:0"><span class="pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':'')+'" style="font-size:16px">'+j.label_ko+'</span> 判定スコア t = '+j.t.toFixed(2)+'</p><p style="font-size:14px;margin:6px 0 0">CAR '+(j.car>0?'+':'')+j.car.toFixed(2)+'% · β '+j.beta+' · σ '+j.sigma+'% · 基準 '+Lab.esc(j.rule)+'</p>';
+      arc.innerHTML=Lab.barChart(j.path.map(function(p){return p.k===0?'当日':(p.k>0?'+':'')+p.k;}),j.path.map(function(p){return p.ar;}),{label:'日別の異常収益率（%）',colors:j.path.map(function(p){return p.k>=0&&p.k<=2?(p.ar>=0?'#1f8a4c':'#c0392b'):'#b8c2d6';})})+'<p style="font-size:13px;color:var(--sub);margin:4px 0 0">日別の異常収益率（%）。濃い棒（当日〜+2日）を足した値が CAR</p>';
+      raw.textContent='GET /api/v1/curation/'+id+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(b,null,1);
+    }).catch(function(e){cur.textContent='データを読み込めませんでした：'+e.message;});
+  }
+})();
+</script>
+</body>
+</html>

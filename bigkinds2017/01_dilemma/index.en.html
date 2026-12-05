@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investor information dilemma: why it was a robot reporter · BIG KINDS 2017</title>
+<meta name="description" content="Individual investors lacked information and knowledge, not data. Check with a calculator why M-Robo tried to fill the gap between news that clustered on large caps and the small-to-mid caps that readers needed.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="The investor information dilemma: why it was a robot reporter">
+<meta property="og:description" content="If it's trustworthy, it's hard. If it's easy, you can't trust it.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_01.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BIG KINDS 2017 · 01 Dilemma</b>
+<nav><a href="#summary">3-line summary</a><a href="#flow">Big picture</a><a href="#layers">Data, information, knowledge</a><a href="#dilemma">Dilemma</a><a href="#mismatch">Mismatch</a><a href="#demo">Try the calculator</a><a href="#quiz">Quiz</a><a href="../">← Index</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">01 · Customers Problem</span>
+  <h1>The investor information dilemma<br>Data is everywhere, but there is nothing to read</h1>
+  <p class="lead">M-Robo focused on the problem of individual investors losing money. What was missing was information and knowledge, not data, and the gap came from news clustering on large caps.</p>
+  <img class="cover" src="img/cover_01.webp" alt="Reporters crowded around one big building while the small shops along the street sit empty" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Doctor"><img data-crew="haru:think" alt="Assistant Haru"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="fruitfly:think" alt="Fruit Fly Researcher"><img data-crew="sia:explain" alt="Intern Sia"><img data-crew="moa:happy" alt="Intern Moa"></div>
+  <p class="note-origin">This page explains the problem-definition part of M-Robo's 2017 BIG KINDS presentation. The calculator on this page is an <b>example model rebuilt from the source code of that time</b>, so you can check the presentation's claims yourself. All the numbers are example values you can change.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>New here? This page in 3 lines</b>
+    <ol>
+      <li><b>What:</b> Why individual investors lose money because of information, broken down into three concepts: data, information, knowledge; the information dilemma; and mismatch.</li>
+      <li><b>Why it matters:</b> You need to define the problem precisely before the fix can be right. M-Robo's answer was: a robot reporter covers small-to-mid caps that human reporters can't reach.</li>
+      <li><b>At work:</b> The habit of asking first, "does our customer lack data or interpretation?" is where service planning starts.</li>
+    </ol>
+    <p style="margin:10px 0 0">You can read to the end without knowing code or formulas.</p>
+    <details><summary>English abbreviations explained</summary>
+      <p>Open Data = public data that governments and agencies publish for anyone to use · Pain-point = the spot where a customer hurts most · Large caps / small-to-mid caps = stocks of companies with large or small market capitalization (the value of all their shares)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Cast</p>
+  <h2>Today's lab members</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Doctor</b><span>The teacher who guides you. Today the Doctor says "get the problem exactly right first."</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Assistant Haru</b><span>New to stocks, so asks the questions on your behalf.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>A hasty friend who believes "more data solves everything."</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Fruit Fly Researcher</b><span>The skeptic who always asks, "So what does that number actually mean?"</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Intern Sia</b><span>Data hunter who fetches disclosures and articles.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Intern Moa</b><span>Record keeper who collects the results into tables.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Starting point</p>
+  <h2>"The stock market became a graveyard, and retail investors quit"</h2>
+  <div class="talk" data-talk='[["doctor","explain","2017년 2월, 한 경제신문 1면에 개인 투자자들이 손실 끝에 증시를 떠난다는 기사가 실렸어요. 발표 자료는 이 장면에서 시작합니다."],["haru","think","개인 투자자들은 왜 계속 손해를 봤을까요? 정보가 공개돼 있다면서요."],["doctor","calm","좋은 질문이에요. 정보가 공개돼 있다는 것과, 그걸 읽고 판단할 수 있다는 건 다른 이야기예요. 오늘은 그 차이를 세 단계로 볼게요."]]'></div>
+  <div class="daily">
+    <div><b>In everyday terms</b>Like the medicine instructions sitting at home in tiny print that nobody reads.</div>
+    <div><b>On the market floor</b>Disclosures are posted for free, yet individual investors rely on rumors and private tips.</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Big picture</p>
+  <h2>Three concepts that link into one problem</h2>
+  <div class="flow">
+    <a href="#layers"><b>① Data, information, knowledge</b>What's missing isn't data</a>
+    <a href="#dilemma"><b>② Information dilemma</b>The trustworthy is hard, the easy is untrusted</a>
+    <a href="#mismatch"><b>③ Mismatch</b>News goes to large caps, readers want small-to-mid caps</a>
+    <a href="#demo"><b>④ Try the calculation</b>How many companies can human reporters alone cover?</a>
+  </div>
+  <p class="src">This page → Next concept <a href="../02_teacher/">02 The teacher of the robot reporter: BIG KINDS</a></p>
+</section>
+
+<section class="step" id="layers">
+  <h3 class="t">① Data · information · knowledge — the three layers</h3><span class="chip">Everyday: "numbers → assessment → judgment"</span>
+  <div class="talk" data-talk='[["doctor","explain","세 문장을 비교해 볼게요. 「S전자 2017년도 매출액이 10조원입니다」, 「S전자 2017년 실적은 양호한 편입니다」, 「주가가 오를 가능성이 높으니 지금 사는 것이 유리하다」."],["jupanbot","cheer","첫 문장이 제일 정확하니까 제일 좋은 거 아니에요?"],["fruitfly","think","정확하긴 한데, 10조원이 많은 건지 적은 건지는 첫 문장만으론 몰라. 비교 기준이 붙어야 「양호하다」가 돼."]]'></div>
+  <figure class="scene"><img src="img/s01_layers.webp" alt="Thermometer reading (data) → has a fever (information) → rest today (knowledge)" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Thermometer reading (data) → has a fever (information) → rest today (knowledge)</figcaption></figure>
+  <div class="box why"><h3>Why split it this way</h3>
+    <p>① <b>Data</b> is the raw numbers, like disclosures (anyone can get it as open public data). ② <b>Information</b> is data assessed against a benchmark (news, analyst reports). ③ <b>Knowledge</b> is the decision about what to do given that assessment.</p>
+    <p>What individual investors lacked was ② and ③, not ①. The higher you go, the more human labor it takes to produce, and the greater the added value.</p>
+    <p class="easy">Simply put: thermometer reading (data) → "has a fever" (information) → "I should rest today" (knowledge)</p>
+  </div>
+  <p>A robot reporter takes on turning ① into ②. ③ judgment stays with the reader to the end.</p>
+  <p class="limit">Limit of this stage: Even when trying to get information (②), individual investors faced only two bad options. → ② The information dilemma</p>
+</section>
+
+<section class="step" id="dilemma">
+  <h3 class="t">② The information dilemma — between trust and understanding</h3><span class="chip">Everyday: "no option gives you both"</span>
+  <div class="talk" data-talk='[["sia","explain","개인 투자자가 찾는 곳은 크게 두 곳이에요. 전문 서적과 보고서, 그리고 사설 투자정보."],["haru","think","전문 서적은 믿을 수 있지만 너무 어렵고… 사설 정보는 쉽지만 믿기 어렵고요."],["doctor","calm","맞아요. 그 두 가지를 다 갖춘 자리, 「믿을 수 있으면서 이해하기 쉬운 정보」가 비어 있었어요. 기사가 그 자리를 채워야 하는데…"]]'></div>
+  <figure class="scene"><img src="img/s01_dilemma.webp" alt="A trustworthy but hard book, an easy but untrustworthy street stall, and the empty space between them" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>A trustworthy but hard book, an easy but untrustworthy street stall, and the empty space between them</figcaption></figure>
+  <div class="scroll"><table class="tbl">
+    <tr><th></th><th>Easy to understand</th><th>Hard to understand</th></tr>
+    <tr><th>Trustworthy</th><td><b>Empty</b> — the space the robot reporter tried to fill</td><td>Professional books and reports</td></tr>
+    <tr><th>Hard to trust</th><td>Private investment tips</td><td>(no one looks for them)</td></tr>
+  </table></div>
+  <p class="limit">Limit of this stage: "trustworthy and easy" information is news, so why did news fail to fill that space? → ③ Mismatch</p>
+</section>
+
+<section class="step" id="mismatch">
+  <h3 class="t">③ Mismatch — news goes to large caps, readers want small-to-mid caps</h3><span class="chip">Method: number of companies you can cover = reporter time ÷ time per article</span>
+  <div class="talk" data-talk='[["doctor","explain","뉴스와 미디어는 보도 가치가 큰 대형주를 주로 다뤄요. 그런데 개인 투자자는 중소형주 정보가 필요한 경우가 많아요."],["jupanbot","cheer","그럼 기자를 더 뽑으면 되죠!"],["fruitfly","explain","상장사가 2천 곳이 넘어. 매일 다 쓰려면 기자도, 돈도, 시간도 엄청 들어. 아래 계산기에서 직접 넣어 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Why it's hard with humans alone</h3>
+      <p>A small-to-mid cap article takes as much time as a large-cap one: you have to read the disclosure, compare with last year, and check the price. Yet few people read them. For a news outlet, spending the same time on large caps is the rational choice.</p>
+      <p>So to cover small-to-mid caps without "many reporters, lots of money, lots of time," you need a way to cut the time per article close to zero. That is robot journalism.</p>
+      <p class="easy">Simply put: the snowplow clears the main road first, while the alleys are always pushed back</p></div>
+    <div class="box math"><h3>The assistant, who finds math formulas hard, asks on your behalf</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Assistant Haru</b>How many articles can you write per day, written as a formula?</div></div>
+      <span class="f">Companies covered = number of reporters × daily work time (min) ÷ time per article (min)</span>
+      <table><tr><th>piece</th><th>How to read it and what it means</th></tr>
+        <tr><td>×</td><td>Add up the time of all reporters</td></tr>
+        <tr><td>÷</td><td>Divide by how many articles fit into that time</td></tr></table>
+      <p><b>Try the numbers</b> 5 stock reporters, 4 hours (240 min) a day spent writing, 30 min per article: 5 × 240 ÷ 30 = <b>40 companies</b>. That's 2% of 2,000 listed companies. (Example values)</p>
+      <p class="easy">In school math: multiplication and division for a time problem, plus percentages</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Assistant Haru</b>40 companies, and that already fills up if you cover only large caps.</div></div>
+    </div>
+  </div>
+  <p class="limit">The way to solve this problem was the robot reporter, and the teacher who taught the robot reporter how to write articles was BIG KINDS. → <a href="../02_teacher/">Part 02</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Calculate it yourself</p>
+  <h2>How many companies could human reporters alone cover?</h2>
+  <p class="desc">All values are examples. Change them yourself. For the robot reporter's time per article, we used the real time (under 1 second) that the reimplemented server takes to produce one article.</p>
+  <div class="talk" data-talk='[["fruitfly","think","기자를 20명으로 늘려 봐. 그래도 상장사의 몇 %야?"],["moa","explain","계산 식은 결과 아래 줄에 그대로 적어 둘게요."]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>Listed companies <input id="n" type="number" value="2000" min="100" step="100" style="width:100px">companies</label>
+      <label>Reporters <input id="r" type="range" min="1" max="30" value="5"> <b id="rv">5</b> people</label>
+      <label>Daily writing time <input id="h" type="range" min="1" max="8" value="4"> <b id="hv">4</b> hours</label>
+      <label>Per article <input id="m" type="range" min="10" max="90" step="5" value="30"> <b id="mv">30</b> min</label>
+    </div>
+    <div class="kpi"><div><b id="o1">—</b><span>Companies human reporters can cover</span></div><div><b id="o2">—</b><span>Share of listed companies</span></div><div><b id="o3">—</b><span>Reporters needed to cover them all</span></div><div><b id="o4">—</b><span>Time for the robot reporter to write them all</span></div></div>
+    <div id="bar" style="margin-top:12px"></div>
+    <p id="say" style="margin:10px 0 0"></p>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI judgment corner</p>
+    <h2 style="margin-top:0">"If the robot does one per second, we don't need reporters?"</h2>
+    <p>Looking only at the calculator, the robot reporter covers 2,000 companies in a few dozen minutes. So are human reporters unnecessary?</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","계산이 증명하잖아요! 로봇이 2천 배 빨라요!"],["fruitfly","think","계산은 「쓰는 시간」만 셌어. 공시 숫자가 틀렸는지, 제목이 상황에 맞는지 확인하는 시간은 빠졌지."],["doctor","explain","좋은 지적이에요. 계산기는 우리가 넣은 가정만큼만 맞아요. 로봇기자는 숫자를 문장으로 바꾸는 일을 빠르게 하고, 의미를 판단하는 일은 여전히 사람이 맡아요. 03편의 AI 판단 코너에서 그 예를 볼 수 있어요."]]'></div>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Check quiz</p>
+  <h2>Summary in three questions</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. "Samsung Electronics' 2017 results are on the good side" — which of the three layers is it?</p>
+      <button>Data</button><button>Information</button><button>Knowledge</button>
+      <p class="ex" hidden>It assesses a number against a benchmark, so it is information.</p></div>
+    <div class="q" data-answer="2"><p>2. 10 reporters, 3 hours a day, 45 min per article: how many companies can be covered per day?</p>
+      <button>30</button><button>45</button><button>40</button>
+      <p class="ex" hidden>10 × 180 ÷ 45 = 40.</p></div>
+    <div class="q" data-answer="0"><p>3. What does the presentation mean by "mismatch"?</p>
+      <button>News goes to large caps, but individual investors want small-to-mid cap information</button><button>Data is lacking</button><button>Articles are too long</button>
+      <p class="ex" hidden>Articles piled up on large caps with high news value, so information on small-to-mid caps stayed empty.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Knowledge index</p>
+  <div class="kg"><span>#IndividualInvestors</span><span>#DataInformationKnowledge</span><span>#InformationDilemma</span><span>#InformationAsymmetry</span><span>#SmallMidCaps</span><span>#Mismatch</span><span>#RobotJournalism</span><span>#OpenData</span></div>
+</section>
+
+<div class="talk" data-talk='[["haru","happy","문제가 분명해지니까 해법도 보여요. 로봇기자!"],["doctor","happy","그런데 로봇기자는 기사를 어떻게 쓰는지 어디서 배웠을까요? 다음 편에서 선생님을 만나 봐요."]]'></div>
+<p><a href="../02_teacher/">→ 02 · The teacher of the robot reporter: BIG KINDS</a></p>
+</main>
+
+<footer><div class="wrap">Written by Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo<br>Based on M-Robo's 2017 BIG KINDS presentation. The numbers in the calculator are example values and not investment advice.</div></footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  function calc(){
+    var n=+$('n').value||2000,r=+$('r').value,h=+$('h').value,m=+$('m').value;
+    $('rv').textContent=r;$('hv').textContent=h;$('mv').textContent=m;
+    var cover=Math.min(n,Math.floor(r*h*60/m)),need=Math.ceil(n*m/(h*60)),robot=n*0.6;
+    $('o1').textContent=cover.toLocaleString('ko-KR')+'companies';$('o2').textContent=(cover/n*100).toFixed(1)+'%';
+    $('o3').textContent=need.toLocaleString('ko-KR')+'people';$('o4').textContent=(robot/60).toFixed(0)+'min';
+    $('bar').innerHTML='<div class="bar" style="height:22px"><i style="width:'+(cover/n*100)+'%"></i></div><p style="font-size:13px;color:var(--sub);margin:4px 0 0">Blue part = listed companies human reporters can cover today; the rest = companies that get no articles</p>';
+    $('say').textContent='Calc: '+r+'people × '+(h*60)+'min ÷ '+m+'min = '+Math.floor(r*h*60/m)+'articles. The robot reporter is assumed at about 0.6 seconds per article (example).';
+  }
+  ['n','r','h','m'].forEach(function(i){$(i).addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個人投資家の情報ジレンマ — なぜロボット記者だったのか · ビッグカインズ 2017</title>
+<meta name="description" content="個人投資家に不足していたのはデータではなく情報と知識だった。大型株に集中する記事と、中小型株を必要とする読者の間の隙間を、ロボットジャーナリズムで埋めようとした理由を電卓で直接確かめます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="個人投資家の情報ジレンマ — なぜロボット記者だったのか">
+<meta property="og:description" content="信頼できれば難しく、易しければ信じられない">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_01.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>ビッグカインズ 2017 · 01 ジレンマ</b>
+<nav><a href="#summary">3行要約</a><a href="#flow">全体像</a><a href="#layers">データ・情報・知識</a><a href="#dilemma">ジレンマ</a><a href="#mismatch">ミスマッチ</a><a href="#demo">計算してみる</a><a href="#quiz">クイズ</a><a href="../">← 目次</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">01 · Customers Problem</span>
+  <h1>個人投資家の情報ジレンマ<br>データは溢れているのに、読む記事がない</h1>
+  <p class="lead">M-Roboは個人投資家の投資失敗の問題に注目しました。不足していたのはデータではなく情報と知識で、その隙間は記事が大型株にばかり集まることから生まれていました。</p>
+  <img class="cover" src="img/cover_01.webp" alt="大きなビルの前に集まった記者たちと、客が来ていない小さな店が並ぶ通り" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="博士"><img data-crew="haru:think" alt="助手ハル"><img data-crew="jupanbot:cheer" alt="アバボット"><img data-crew="fruitfly:think" alt="ショウジョウバエ研究員"><img data-crew="sia:explain" alt="インターンのシア"><img data-crew="moa:happy" alt="インターンのモア"></div>
+  <p class="note-origin">(株)M-Roboの2017年ビッグカインズ活用事例の発表資料の前半（問題定義）を解説します。このページの電卓は、発表資料の主張を直接確かめられるように、<b>当時のソースコードの設計をもとに作り直した例示モデル</b>で、入力する数字はすべて変えて試せる例示値です。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初めての方へ — このページを3行で</b>
+    <ol>
+      <li><b>何を:</b> 個人投資家がなぜ情報のせいで損をするのかを、3つの概念（データ・情報・知識、情報ジレンマ、ミスマッチ）で解きほぐします。</li>
+      <li><b>なぜ大事か:</b> 問題を正確に決めてこそ解決策が正しくなります。M-Roboの答えは「人間の記者が扱えない中小型株を、ロボット記者が扱う」でした。</li>
+      <li><b>仕事では:</b>「顧客に足りないのはデータか、解釈か」をまず問う習慣が、サービス企画の出発点になります。</li>
+    </ol>
+    <p style="margin:10px 0 0">コードや数式を知らなくても、最後まで読めます。</p>
+    <details><summary>英略語の解説</summary>
+      <p>Open Data（公共データ）= 政府・機関が誰でも使えるよう公開したデータ ・ Pain-Point = 顧客が最も困っている点 ・ 大型株・中小型株 = 時価総額（会社全体の株式の値）が大きい会社・小さい会社の株</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">登場人物</p>
+  <h2>今日の研究室のメンバー</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>博士</b><span>案内役の先生。今日は「まず問題を正確に」と言います。</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>助手ハル</b><span>株は初めてなので、皆さんの代わりに質問します。</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>アバボット</b><span>「データさえ多ければ何でもできる」と信じる、せっかちな友だち。</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>ショウジョウバエ研究員</b><span>「その数字はどういう意味なの？」と聞く疑い担当。</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>インターンのシア</b><span>開示資料や記事を探してくる資料担当。</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>インターンのモア</b><span>計算結果をまとめて表に残す記録担当。</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">出発点</p>
+  <h2>「墓場になった株式市場、個人投資をやめる」</h2>
+  <div class="talk" data-talk='[["doctor","explain","2017년 2월, 한 경제신문 1면에 개인 투자자들이 손실 끝에 증시를 떠난다는 기사가 실렸어요. 발표 자료는 이 장면에서 시작합니다."],["haru","think","개인 투자자들은 왜 계속 손해를 봤을까요? 정보가 공개돼 있다면서요."],["doctor","calm","좋은 질문이에요. 정보가 공개돼 있다는 것과, 그걸 읽고 판단할 수 있다는 건 다른 이야기예요. 오늘은 그 차이를 세 단계로 볼게요."]]'></div>
+  <div class="daily">
+    <div><b>日常でいえば</b>薬の説明書は家にあるのに、細かい字で誰も読まない状況</div>
+    <div><b>証券の現場では</b>開示資料は無料で全部上がっているのに、個人投資家が噂や私設の情報にすがる状況</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">全体像</p>
+  <h2>3つの概念が一つの問題につながる</h2>
+  <div class="flow">
+    <a href="#layers"><b>① データ・情報・知識</b>足りないのはデータではない</a>
+    <a href="#dilemma"><b>② 情報ジレンマ</b>信頼できると難しく、易しいと信じられない</a>
+    <a href="#mismatch"><b>③ ミスマッチ</b>記事は大型株に、読者は中小型株に</a>
+    <a href="#demo"><b>④ 計算してみる</b>人間の記者だけで何社扱えるか</a>
+  </div>
+  <p class="src">このページ → 次の概念 <a href="../02_teacher/">02 ロボット記者の先生、ビッグカインズ</a></p>
+</section>
+
+<section class="step" id="layers">
+  <h3 class="t">① データ・情報・知識 — 3つの層の違い</h3><span class="chip">日常: 「数字 → 評価 → 判断」</span>
+  <div class="talk" data-talk='[["doctor","explain","세 문장을 비교해 볼게요. 「S전자 2017년도 매출액이 10조원입니다」, 「S전자 2017년 실적은 양호한 편입니다」, 「주가가 오를 가능성이 높으니 지금 사는 것이 유리하다」."],["jupanbot","cheer","첫 문장이 제일 정확하니까 제일 좋은 거 아니에요?"],["fruitfly","think","정확하긴 한데, 10조원이 많은 건지 적은 건지는 첫 문장만으론 몰라. 비교 기준이 붙어야 「양호하다」가 돼."]]'></div>
+  <figure class="scene"><img src="img/s01_layers.webp" alt="体温計の数字（データ） → 熱がある（情報） → 今日は休もう（知識）" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>体温計の数字（データ） → 熱がある（情報） → 今日は休もう（知識）</figcaption></figure>
+  <div class="box why"><h3>なぜこう分けて見るのか</h3>
+    <p>① <b>データ</b>は開示資料のように数字そのものです（公共データとして誰でも入手可能）。② <b>情報</b>は比較の基準を付けて評価したものです（ニュース・アナリストのレポート）。③ <b>知識</b>は、その評価から何をするかを判断したものです。</p>
+    <p>個人投資家に不足していたのは①ではなく②と③でした。上に行くほど作るのに人の手がかかり、より大きな付加価値を生みます。</p>
+    <p class="easy">簡単に言うと: 体温計の数字（データ） → 「熱がある」（情報） → 「今日は休もう」（知識）</p>
+  </div>
+  <p>ロボット記者は①を②に変える仕事を担当します。③の判断は最後まで読者に任せます。</p>
+  <p class="limit">この段階の限界: 情報（②）を得ようとしても、個人投資家の前には悪い選択肢が2つしかありませんでした。 → ② 情報ジレンマ</p>
+</section>
+
+<section class="step" id="dilemma">
+  <h3 class="t">② 情報ジレンマ — 信頼と理解のあいだ</h3><span class="chip">日常: 「両方そろった選択肢がない」</span>
+  <div class="talk" data-talk='[["sia","explain","개인 투자자가 찾는 곳은 크게 두 곳이에요. 전문 서적과 보고서, 그리고 사설 투자정보."],["haru","think","전문 서적은 믿을 수 있지만 너무 어렵고… 사설 정보는 쉽지만 믿기 어렵고요."],["doctor","calm","맞아요. 그 두 가지를 다 갖춘 자리, 「믿을 수 있으면서 이해하기 쉬운 정보」가 비어 있었어요. 기사가 그 자리를 채워야 하는데…"]]'></div>
+  <figure class="scene"><img src="img/s01_dilemma.webp" alt="信頼できるが難しい本、易しいが信じにくい露店、その間の空いた場所" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>信頼できるが難しい本、易しいが信じにくい露店、その間の空いた場所</figcaption></figure>
+  <div class="scroll"><table class="tbl">
+    <tr><th></th><th>理解しやすい</th><th>理解しにくい</th></tr>
+    <tr><th>信頼できる</th><td><b>空いている場所</b> — ロボット記者が埋めようとした場所</td><td>専門書・報告書</td></tr>
+    <tr><th>信じにくい</th><td>私設の投資情報</td><td>（誰も探さない）</td></tr>
+  </table></div>
+  <p class="limit">この段階の限界: 「信頼でき、かつ易しい」情報はニュースですが、なぜニュースはその場所を埋められなかったのでしょうか？ → ③ ミスマッチ</p>
+</section>
+
+<section class="step" id="mismatch">
+  <h3 class="t">③ ミスマッチ — 記事は大型株に、読者は中小型株に</h3><span class="chip">方法: 扱える会社数 = 記者の時間 ÷ 記事1本の時間</span>
+  <div class="talk" data-talk='[["doctor","explain","뉴스와 미디어는 보도 가치가 큰 대형주를 주로 다뤄요. 그런데 개인 투자자는 중소형주 정보가 필요한 경우가 많아요."],["jupanbot","cheer","그럼 기자를 더 뽑으면 되죠!"],["fruitfly","explain","상장사가 2천 곳이 넘어. 매일 다 쓰려면 기자도, 돈도, 시간도 엄청 들어. 아래 계산기에서 직접 넣어 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>なぜ人間だけでは難しいのか</h3>
+      <p>中小型株の記事も、大型株の記事と同じだけ時間がかかります。開示資料を読み、前年と比べ、株価を確認しなければならないからです。しかも読む人の数は少ない。報道機関にとっては、同じ時間を大型株に使うほうが合理的です。</p>
+      <p>そのため「多くの記者、多くの資金、多くの時間」なしに中小型株を扱うには、記事1本にかかる時間をほぼ0にまで減らす方法が必要でした。それがロボットジャーナリズムです。</p>
+      <p class="easy">簡単に言うと: 大きな道路は除雪車が先に片付けるが、路地はいつも後回しになるということ</p></div>
+    <div class="box math"><h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手ハル</b>1日に何社分まで記事を書けるのか、式で書くと？</div></div>
+      <span class="f">扱える会社数 = 記者数 × 1日の作業時間（分） ÷ 記事1本にかかる時間（分）</span>
+      <table><tr><th>かけら</th><th>読み方と意味</th></tr>
+        <tr><td>×</td><td>記者1人の時間をすべて合計する</td></tr>
+        <tr><td>÷</td><td>その時間に記事が何本入るかで割る</td></tr></table>
+      <p><b>数字で一度やってみる</b> 証券担当の記者5人、1日の記事作成にかける時間4時間（240分）、1本に30分なら 5 × 240 ÷ 30 = <b>40社</b>。上場会社2,000社の2%です。（例示値）</p>
+      <p class="easy">学校の算数で見ると: 掛け算と割り算で解く仕事と時間の問題、そして割合</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手ハル</b>40社なら、大型株だけでもう一杯ですね。</div></div>
+    </div>
+  </div>
+  <p class="limit">この問題を解く方法がロボット記者であり、ロボット記者に記事の書き方を教えた先生がビッグカインズでした。 → <a href="../02_teacher/">02編</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">自分で計算してみる</p>
+  <h2>人間の記者だけで何社扱えるか</h2>
+  <p class="desc">すべての値は例示です。ご自由に変えてみてください。ロボット記者1本の作成時間は、再実装したサーバーが記事1本を作る実際の時間（1秒未満）を入れています。</p>
+  <div class="talk" data-talk='[["fruitfly","think","기자를 20명으로 늘려 봐. 그래도 상장사의 몇 %야?"],["moa","explain","계산 식은 결과 아래 줄에 그대로 적어 둘게요."]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>上場会社 <input id="n" type="number" value="2000" min="100" step="100" style="width:100px">社</label>
+      <label>記者 <input id="r" type="range" min="1" max="30" value="5"> <b id="rv">5</b>人</label>
+      <label>1日の作成時間 <input id="h" type="range" min="1" max="8" value="4"> <b id="hv">4</b>時間</label>
+      <label>1本あたり <input id="m" type="range" min="10" max="90" step="5" value="30"> <b id="mv">30</b>分</label>
+    </div>
+    <div class="kpi"><div><b id="o1">—</b><span>人間の記者が扱える社数</span></div><div><b id="o2">—</b><span>上場会社の中での割合</span></div><div><b id="o3">—</b><span>全部扱うのに必要な記者</span></div><div><b id="o4">—</b><span>ロボット記者で全部書く時間</span></div></div>
+    <div id="bar" style="margin-top:12px"></div>
+    <p id="say" style="margin:10px 0 0"></p>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI判断コーナー</p>
+    <h2 style="margin-top:0">「ロボットが1秒に1本なら記者はいらない」？</h2>
+    <p>電卓だけ見ると、ロボット記者は2,000社を数十分で全部書いてしまいます。では、人間の記者はいらないのでしょうか？</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","계산이 증명하잖아요! 로봇이 2천 배 빨라요!"],["fruitfly","think","계산은 「쓰는 시간」만 셌어. 공시 숫자가 틀렸는지, 제목이 상황에 맞는지 확인하는 시간은 빠졌지."],["doctor","explain","좋은 지적이에요. 계산기는 우리가 넣은 가정만큼만 맞아요. 로봇기자는 숫자를 문장으로 바꾸는 일을 빠르게 하고, 의미를 판단하는 일은 여전히 사람이 맡아요. 03편의 AI 판단 코너에서 그 예를 볼 수 있어요."]]'></div>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">確認クイズ</p>
+  <h2>3問でまとめる</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 「S電子の2017年の業績は良好な方です」は3つの層のどれでしょう？</p>
+      <button>データ</button><button>情報</button><button>知識</button>
+      <p class="ex" hidden>数字に比較の基準を付けて評価しているので、情報です。</p></div>
+    <div class="q" data-answer="2"><p>2. 記者10人、1日3時間、1本45分なら、1日に扱える社数は？</p>
+      <button>30社</button><button>45社</button><button>40社</button>
+      <p class="ex" hidden>10 × 180 ÷ 45 = 40社です。</p></div>
+    <div class="q" data-answer="0"><p>3. 発表資料が言う「ミスマッチ」とは？</p>
+      <button>ニュースは大型株を、個人投資家は中小型株の情報を求めている</button><button>データが不足している</button><button>記事が長すぎる</button>
+      <p class="ex" hidden>報道価値の大きい大型株に記事が集まり、中小型株の情報が空いていました。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知識索引</p>
+  <div class="kg"><span>#個人投資家</span><span>#データ情報知識</span><span>#情報ジレンマ</span><span>#情報の非対称</span><span>#中小型株</span><span>#ミスマッチ</span><span>#ロボットジャーナリズム</span><span>#公共データ</span></div>
+</section>
+
+<div class="talk" data-talk='[["haru","happy","문제가 분명해지니까 해법도 보여요. 로봇기자!"],["doctor","happy","그런데 로봇기자는 기사를 어떻게 쓰는지 어디서 배웠을까요? 다음 편에서 선생님을 만나 봐요."]]'></div>
+<p><a href="../02_teacher/">→ 02 · ロボット記者の先生、ビッグカインズ</a></p>
+</main>
+
+<footer><div class="wrap">文 · アン・サンソン (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (株)M-Robo<br>
+(株)M-Roboの2017年ビッグカインズ活用事例の発表資料をもとに解説しました。電卓の数字は例示値であり、投資の勧誘ではありません。</div></footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  function calc(){
+    var n=+$('n').value||2000,r=+$('r').value,h=+$('h').value,m=+$('m').value;
+    $('rv').textContent=r;$('hv').textContent=h;$('mv').textContent=m;
+    var cover=Math.min(n,Math.floor(r*h*60/m)),need=Math.ceil(n*m/(h*60)),robot=n*0.6;
+    $('o1').textContent=cover.toLocaleString('ko-KR')+'社';$('o2').textContent=(cover/n*100).toFixed(1)+'%';
+    $('o3').textContent=need.toLocaleString('ko-KR')+'人';$('o4').textContent=(robot/60).toFixed(0)+'分';
+    $('bar').innerHTML='<div class="bar" style="height:22px"><i style="width:'+(cover/n*100)+'%"></i></div><p style="font-size:13px;color:var(--sub);margin:4px 0 0">青い部分 = 人間の記者が今日扱える上場会社、残り = 記事が出ない会社</p>';
+    $('say').textContent='計算: '+r+'人 × '+(h*60)+'分 ÷ '+m+'分 = '+Math.floor(r*h*60/m)+'本。ロボット記者は1本あたり約0.6秒と見積もりました（例示）。';
+  }
+  ['n','r','h','m'].forEach(function(i){$(i).addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>

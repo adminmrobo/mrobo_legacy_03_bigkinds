@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>证券新闻机器人第1·2·3代 — 在阅读新闻中成长的机器人记者 · BigKinds 2017</title>
+<meta name="description" content="直接比较第1·2·3代证券新闻机器人如何以不同方式撰写同一份公告的服务介绍。依据2017年当时的源代码重新实现。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="证券新闻机器人第1·2·3代 — 在阅读新闻中成长的机器人记者">
+<meta property="og:description" content="从语法错误、图表错误到真正证券新闻格式">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_03.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 03 新闻机器人</b>
+<nav><a href="#summary">三句话摘要</a><a href="#flow">整体概览</a><a href="#v1">第一版</a><a href="#v2">第二版</a><a href="#v3">第三版</a><a href="#stake">股权新闻</a><a href="#demo">直接对比</a><a href="#quiz">测验</a><a href="../">← 目录</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">03 · M-Robo News Bot</span>
+  <h1>证券新闻机器人第1·2·3代<br>从出错的机器人记者到写出新闻的过程</h1>
+  <p class="lead">把同一份公告交给三代机器人，进行比较。学习前，助词和图表都很糟糕；学习后，则具备了真正证券新闻的样子。</p>
+  <img class="cover" src="img/cover_03.webp" alt="从旧的第1代机身，到干净的第3代机身，机器人记者的三代成长" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="博士"><img data-crew="haru:think" alt="助手 Haru"><img data-crew="jupanbot:cheer" alt="算盘宝"><img data-crew="fruitfly:think" alt="果蝇研究员"><img data-crew="sia:happy" alt="实习生西娅"><img data-crew="moa:explain" alt="实习生茉雅"></div>
+  <p class="note-origin">本服务介绍的是（株）M-Robo在2017年韩国言论振兴财团新闻大数据创业支持项目中制作的证券新闻机器人。<b>依据当时制作的源代码重新实现</b>，公告和行情为名称后带有(虚拟)的虚构企业示例值。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初次到访者 — 三句话看懂本页</b>
+    <ol>
+      <li><b>内容：</b>展示将公司业绩公告转为新闻的机器人记者，如何从第1代 → 第2代 → 第3代逐步改进。</li>
+      <li><b>为什么重要：</b>即使数字正确，如果文字和图表错误，读者也不会相信新闻。「正确的计算」与「正确的表达」是不同的问题。</li>
+      <li><b>在工作中：</b>在发布自动生成的文章之前需要确认什么，各版本的错误清单本身就是检查清单。</li>
+    </ol>
+    <p style="margin:10px 0 0">不懂代码和公式也能读完。</p>
+    <details><summary>英文缩写解释</summary>
+      <p>DART = 金融监督院电子公告系统 · API = 程序之间交换数据的窗口 · %p（百分点）= 百分比之间的差值 · CAR = 累计异常收益率（在04篇讲解）</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">登场人物</p>
+  <h2>今天研究室的成员们</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>博士</b><span>研究室负责人，同时也是讲解的老师。先说“为什么这样修改”。</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>助手 Haru</b><span>虽然对公式有点犯怵，但会一直追问到底。替你们提问。</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>算盘宝</b><span>旧证券新闻机器人的后辈。计算很快，但总爱急着下结论。</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>果蝇研究员</b><span>负责怀疑数字的人。口头禅是“你点一下这个看看”。</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>实习生西娅</b><span>负责把公告原文找出来摊在旁边的人。把机器人写的数字和原文对一对。</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>实习生茉雅</b><span>负责把每个版本出现的错误记下来的人。错误清单就是茉雅的笔记。</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">为什么分版本</p>
+  <h2>没有一次就做好的机器人记者</h2>
+  <div class="talk" data-talk='[["doctor","explain","회사 실적이 공시되면 기자는 몇 분 안에 기사를 써야 해요. 로봇에게 맡기면 무엇부터 틀릴까요?"],["jupanbot","cheer","계산은 제가 틀릴 리 없죠! 숫자만 맞으면 기사도 맞는 거 아닌가요?"],["sia","think","원문을 옆에 펴 두고 비교해 볼게요. 숫자는 맞는데 문장이 이상한 경우가 꽤 있어요."],["doctor","calm","그래서 당시에도 한 번에 완성하지 않았어요. 학습 전·중반·후로 나눠 고쳤고, 그 과정이 이 페이지의 세 단계입니다."]]'></div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像刚学做菜的人，食材的分量量得很准，但步骤和摆盘一团糟。</div>
+    <div><b>증권 현장에서는</b>「순이익 -540백만원 감소」 같은 문장 하나 때문에 독자가 회사가 좋아졌는지 나빠졌는지 헷갈리는 일</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">大图景</p>
+  <h2>改了三次，也扩大了一次</h2>
+  <p class="desc">前一版的局限就是下一版的理由。02篇用BigKinds新闻学到的内容，被放进了第2、3版。</p>
+  <div class="flow">
+    <a href="#v1"><b>① 第1版 · 学习前</b>推特新闻机器人，语法与图表错误</a>
+    <a href="#v2"><b>② 第2版 · 学习中期</b>助词、单位、符号、坐标轴校正</a>
+    <a href="#v3"><b>③ 第3版 · 学习后</b>真正的证券新闻格式</a>
+    <a href="#stake"><b>④ 第3版扩展</b>持股比例公告新闻</a>
+  </div>
+  <p class="src">前一个概念 → <a href="../02_teacher/">02 用BigKinds学习写新闻</a> → 本页 → 下一个概念 <a href="../04_api/">04 为记者准备的API</a></p>
+</section>
+
+<section class="step" id="v1">
+  <h3 class="t">① 第1版 — 把数字原样拼进去的推特新闻机器人</h3><span class="chip">方法：把数字填进预设句子</span>
+  <div class="talk" data-talk='[["doctor","explain","1차 봇은 공시 표에서 숫자를 꺼내 정해 둔 문장에 그대로 끼웠어요. 다온식품(가상) 공시를 넣으면 이렇게 나옵니다."],["haru","think","「다온식품(가상)은(는) … 순이익은 전년대비 -540백만원을 감소하였고」… 줄었다는 건지 늘었다는 건지 모르겠어요."],["moa","explain","오류를 모아 보면 다섯 종류예요. 조사 두 개 적기, 어색한 서술어, 백만 원 단위, 부호 두 번 뒤집기, 그리고 그래프."]]'></div>
+  <figure class="scene"><img src="img/s03_v1errors.webp" alt="茉雅与果蝇研究员把第1版新闻写出的错误记进笔记" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>茉雅与果蝇研究员把第1版新闻写出的错误记进笔记</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>为什么会错成这样</h3>
+      <p>1차 봇은 기사를 한 편도 읽어 보지 않은 상태였습니다. 받침을 모르니 「은(는)」을 둘 다 적었고, 숫자를 계산한 그대로(음수 포함) 문장에 넣었습니다.</p>
+      <p>图表也有问题。柱状图的纵轴不从0开始，把微小差异画得很大；另外，把销售额和利润这种并不是互相分割的值画成了饼图。</p>
+      <p class="easy">简单说：拼写是对的，但还没学会空格和拼写规则</p></div>
+    <div class="box math"><h3>不擅长数学公式的助手替大家发问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>「-540백만원을 감소」가 왜 틀린 거예요? 계산은 맞다면서요.</div></div>
+      <span class="f">差额 = 本期值 − 上期值 = 220 − 760 = −540（百万韩元）</span>
+      <table><tr><th>片段</th><th>阅读方法与含义</th></tr>
+        <tr><td>−540</td><td>「마이너스 540」. 지난해보다 540백만 원 줄었다는 뜻이 이미 들어 있다</td></tr>
+        <tr><td>减少</td><td>“减少了”。方向又说了一遍。</td></tr>
+        <tr><td>−(−)</td><td>在负数后面再加“减少”，会读成“减少的又减少了”，也就是增加了。</td></tr></table>
+      <p><b>用数字试算</b>大小是 |−540| = 540，方向是“减少”。分开写就是“净利润减少了5.4亿韩元”。</p>
+      <p class="easy">用学校数学来看：负数与绝对值。把大小（绝对值）和方向（符号）分开思考。</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>要么数字保留符号，要么用文字说明方向，只能二选一对吧！</div></div>
+    </div>
+  </div>
+  <p>这句话在工作中意味着“读者可能会把公司状况理解反的失实报道风险”。所以我们在第2版最先修正了它。</p>
+  <p class="limit">这一阶段的局限：还不懂句子规则（助词、单位、符号）和图表规则。→ ② 第2版</p>
+</section>
+
+<section class="step" id="v2">
+  <h3 class="t">② 第2版 — 修正助词、单位、符号与图表坐标轴</h3><span class="chip">设置：收尾音规则 · 亿韩元单位 · 从0开始的坐标轴</span>
+  <div class="talk" data-talk='[["doctor","explain","빅카인즈 기사를 읽혀 보니 기자들은 금액을 거의 다 「억원」으로 쓰더군요. 2차는 그걸 먼저 따랐어요."],["jupanbot","happy","그럼 이제 완성이죠? 문법 오류가 하나도 없는데요!"],["fruitfly","think","제목이 「2017년 3분기 보고서 발표」뿐이야. 영업이익이 두 배가 됐는데 제목만 보면 몰라. 아래 비교에서 2차를 눌러 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>为什么这样修改</h3>
+      <p>① 조사는 앞말 마지막 글자의 받침으로 고릅니다(받침 있으면 「은·이·을」, 없으면 「는·가·를」). 괄호 속 (가상)은 읽지 않으므로 그 앞말에 맞춥니다.</p>
+      <p>② 金额把百万韩元换算成亿韩元。③ 方向只用文字说明，数字只写大小。④ 柱状图纵轴从0开始，不再使用饼图。</p>
+      <p class="easy">简单说：装上了拼写检查器和单位换算器</p></div>
+    <div class="box math"><h3>不擅长数学公式的助手替大家发问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>把百万韩元换算成亿韩元时，为什么要除以100？</div></div>
+      <span class="f">亿韩元 = 百万韩元 ÷ 100</span>
+      <table><tr><th>片段</th><th>阅读方法与含义</th></tr>
+        <tr><td>1亿</td><td>100,000,000 = 百万（1,000,000）的100倍</td></tr>
+        <tr><td>÷ 100</td><td>100捆百万韩元就是1亿韩元的一捆</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 한결전자(가상) 매출 412,000백만 원 ÷ 100 = <b>4,120억원</b>. 영업이익 2,310백만 원이면 23.1억원입니다.</p>
+      <p class="easy">학교 수학으로 보면: 단위 환산과 비례식(1억 : 1백만 = 100 : 1)</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>412,000백만보다 4,120억이 훨씬 눈에 잘 들어와요.</div></div>
+    </div>
+  </div>
+  <p class="limit">这一阶段的局限：句子正确了，但没有交代什么才是重要消息（标题）、变化有多大（大幅增长、小幅变动）以及市场反应如何。→ ③ 第3版</p>
+</section>
+
+<section class="step" id="v3">
+  <h3 class="t">③ 第3版 — 改成真正的证券新闻格式</h3><span class="chip">方法：学到的项目排序 · 学到的词语边界 · 股价反应段落</span>
+  <div class="talk" data-talk='[["doctor","explain","3차는 배운 것을 세 가지 넣었어요. 기사들이 제일 자주 다루는 항목을 제목에 올리고, 증감 폭에 맞는 낱말을 고르고, 마지막에 주가 반응을 붙입니다."],["haru","think","새벽게임즈(가상)는 영업이익이 108.1% 늘어서 「급증」이고, 한결전자(가상)는 24.7%라서 그냥 「증가」인 거죠?"],["doctor","calm","맞아요. 그 경계값은 사람이 정한 게 아니라 기사 예시에서 배운 값이에요. 02편에서 직접 움직여 볼 수 있어요."]]'></div>
+  <figure class="scene"><img src="img/s03_v3article.webp" alt="变得工整的第3版机器人拿出了具备新闻格式的稿件" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>变得工整的第3版机器人拿出了具备新闻格式的稿件</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>为什么按这个顺序写</h3>
+      <p>证券新闻的结构是：① 标题放最重要的数字，② 导语段（第一段）给出该数字和比较基准，③ 第二段写其余项目，④ 最后放市场反应。这样读者只读标题也能抓住核心。</p>
+      <p>如果符号发生了变化（转亏为盈、盈转亏），就先写这一事实，而不是增减率。符号一变，增减率就失去意义了。</p>
+      <p class="easy">简单说：先说结论、再附依据的报告写法</p></div>
+    <div class="box math"><h3>不擅长数学公式的助手替大家发问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>为什么从亏损变成盈利时不写增减率？</div></div>
+      <span class="f">增减率(%) = (本期值 − 上期值) ÷ |上期值| × 100</span>
+      <table><tr><th>片段</th><th>阅读方法与含义</th></tr>
+        <tr><td>| |</td><td>“绝对值”。即使上期值为负，也只看大小。</td></tr>
+        <tr><td>× 100</td><td>把比率换算成百分比</td></tr></table>
+      <p><b>用数字试算</b>Nurybio(虚构)营业利润：去年 −840，今年 2,310（百万韩元）。(2,310 − (−840)) ÷ 840 × 100 = 3,150 ÷ 840 × 100 = <b>375%</b>。计算虽然可以，但“增长375%”掩盖了之前是亏损的事实。所以写成“转亏为盈”。</p>
+      <p class="easy">用学校数学来看：比率与百分比，以及基准值为负数时解读比率的陷阱</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>原来能算出来不代表就可以全写上。基准是负数时，就换成文字说明！</div></div>
+    </div>
+  </div>
+  <p>第3版新闻最后一段的“成交量为近5个交易日平均的4.9倍”，在工作中意味着“这份公告受到的关注远高于平时”。</p>
+  <p class="limit">这一阶段的局限：只会写业绩公告。股权变动的公告对投资者也很重要。→ ④ 持股比例变动公告新闻</p>
+</section>
+
+<section class="step" id="stake">
+  <h3 class="t">④ 第3版扩展 — 股权变动公告新闻</h3><span class="chip">日常：“大户买入/卖出了股票”</span>
+  <div class="talk" data-talk='[["doctor","explain","최대주주가 주식을 더 샀다는 공시는 「회사를 잘 아는 사람이 자신 있다」는 신호로 읽히기도 해요."],["jupanbot","cheer","3.65% 늘었다고 쓰면 되겠네요!"],["fruitfly","explain","잠깐, 31.20%에서 34.85%로 간 건 퍼센트끼리의 차이야. 「3.65%포인트」라고 써야 해. 「3.65% 늘었다」면 31.20의 3.65%, 곧 1.14%포인트만 늘었다는 뜻이 돼."]]'></div>
+  <div class="box math"><h3>不擅长数学公式的助手替大家发问</h3>
+    <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>%和%p有什么不一样？</div></div>
+    <span class="f">%p差 = 34.85 − 31.20 = 3.65 · 比率变化 = (34.85 − 31.20) ÷ 31.20 × 100 ≈ 11.7%</span>
+    <table><tr><th>片段</th><th>阅读方法与含义</th></tr>
+      <tr><td>%p</td><td>“百分点”。直接相减两个比率得到的值</td></tr>
+      <tr><td>%</td><td>相对原比率的变化率</td></tr></table>
+    <p><b>用数字试算</b>持股比例增加了3.65个百分点，相对原持股比例约增加了11.7%。同一事实可以用两个数字来表达，所以一定要标明单位。</p>
+    <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>减法是%p，除法是%。现在不会搞混了。</div></div>
+  </div>
+  <p class="limit">到这里就是2017年第3版。积累的新闻与数据，将在下一篇以为记者准备的API延续下去。→ <a href="../04_api/">04 API服务</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">亲自试试</p>
+  <h2>同一公告，三个版本的新闻并排对比</h2>
+  <p class="desc">选择一则公告，点击第1、2、3版看看。页面读取的是服务器生成的响应快照（<code>api/v1/</code>）。如果自己启动服务器，同样的响应会实时输出。</p>
+  <div class="talk" data-talk='[["fruitfly","think","다온식품(가상)을 고르고 1차를 눌러 봐. 원그래프에서 무엇이 사라지는지도 봐."],["sia","explain","미르소재(가상)는 순이익이 적자로 바뀐 경우예요. 2차와 3차 제목이 어떻게 다른지 비교해 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>公告 <select id="dsel"></select></label></div>
+    <div class="tabs" role="tablist" id="vtabs"><button role="tab" data-v="0">第1版 · 学习前</button><button role="tab" data-v="1">第2版 · 学习中期</button><button role="tab" data-v="2" aria-selected="true">第3版 · 学习后</button></div>
+    <div class="out article" id="art">加载中…</div>
+    <div class="figs" id="figs"></div>
+    <ul class="issues" id="iss"></ul>
+    <details><summary>本页调用的API与响应查看</summary><pre class="code" id="raw"></pre></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI判断角</p>
+    <h2 style="margin-top:0">第3版的新闻也能直接相信吗？</h2>
+    <p>第3版机器人把Mirso Materials(虚构)的标题写成了“第3季度净利润转亏”。然而销售额增长了39.7%，营业利润增长了42.6%。</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","적자전환이면 나쁜 소식이죠! 제목 완벽해요!"],["fruitfly","think","순손실이 0.9억원이야. 본업인 영업이익은 늘었는데 제목만 보면 회사가 크게 나빠진 것처럼 읽혀."],["doctor","explain","좋은 의심이에요. 규칙은 「부호가 바뀐 항목을 제목에」였는데, 그 항목이 아주 작은 금액일 때도 맞는지 사람이 한 번 더 봐야 해요. 실제로 시장 반응도 중립이었어요. 04편 굿/배드 판별에서 확인해 보세요."]]'></div>
+    <p>自动新闻会精确遵守规则。但在这种情况下，规则是否适用，仍然需要由人来判断。</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">测验</p>
+  <h2>用三个问题做总结</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 「Robo Machinery(虚构)」后面应接哪个助词？（括号内的文字不读出来）</p>
+      <button>巴尔机械（假想）</button><button>巴尔机械（假想）</button><button>巴尔机械（假想）</button>
+      <p class="ex" hidden>앞말 「바른기계」의 마지막 글자 「계」에 받침이 없으므로 「는」입니다.</p></div>
+    <div class="q" data-answer="2"><p>2. 매출 27,500백만 원을 억 원으로 바꾸면?</p>
+      <button>2.75亿韩元</button><button>2,750亿韩元</button><button>275亿韩元</button>
+      <p class="ex" hidden>27,500 ÷ 100 = 275亿韩元。</p></div>
+    <div class="q" data-answer="0"><p>3. 持股比例从12.40%变为7.10%，正确的表达是？</p>
+      <button>减少了5.30个百分点</button><button>减少了5.30%</button><button>减少了42.7个百分点</button>
+      <p class="ex" hidden>比率相减的差额是百分点。按变化率看，约减少了42.7%。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">当时的记录</p>
+  <h2>发布资料中留下的三个版本</h2>
+  <p class="desc">这里只摘录了2017年BigKinds应用案例发布资料中可以公开的内容。</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>版本</th><th>原始数据（输入）</th><th>当时记录的状态</th></tr>
+    <tr><td>第1版</td><td>企业公告（业绩）</td><td>新闻学习前：存在语法错误、图表错误。初版是推特新闻机器人</td></tr>
+    <tr><td>第2版</td><td>企业公告（业绩）</td><td>新闻学习中期：语法错误、图表错误已校正</td></tr>
+    <tr><td>第3版</td><td>企业公告（业绩）</td><td>新闻学习后：升级为真正的证券新闻格式</td></tr>
+    <tr><td>第3版</td><td>持股比例变动</td><td>新闻类型多样化（持股比例公告）</td></tr>
+  </table></div>
+  <p class="src">发布资料中的第1版示例是2015年第3季度的真实公告。本页为避免使用真实公司名称，改用虚构企业2017年第3季度的数值。</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">实际运行</p>
+  <h2>在自己的电脑上运行三个版本</h2>
+  <details><summary>查看命令（不懂也没关系）</summary>
+<pre class="code">cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot write D20171102001 --version 1   # 第1版：附错误清单
+python -m newsbot write D20171102001 --version 3   # 第3版新闻
+python -m newsbot serve --port 8170                 # API服务器
+curl -H "X-API-Key: demo-key-bigkinds" "http://localhost:8170/api/v1/articles/D20171102001/versions"</pre>
+  <p>一次返回三个版本的地址是<code>/versions</code>。</p></details>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知识索引</p>
+  <div class="kg"><span>#机器人新闻</span><span>#证券新闻机器人</span><span>#企业公告</span><span>#助词规则</span><span>#单位换算</span><span>#增减率</span><span>#转亏为盈</span><span>#百分点</span><span>#图表错误</span><span>#BigKinds</span></div>
+</section>
+
+<div class="talk" data-talk='[["moa","happy","1차 오류 다섯 가지, 2차 남은 점 세 가지, 모두 노트에 모아 뒀어요!"],["doctor","happy","끝까지 따라오셨어요. 다음 편은 이렇게 쌓인 데이터를 기자에게 배달하는 API입니다."]]'></div>
+<p><a href="../04_api/">→ 04 · 为记者准备的API — 数据策展与好/坏新闻判定</a></p>
+</main>
+
+<footer><div class="wrap">作者 · 安相善 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (株)M-Robo<br>
+根据2017年韩国言论振兴财团新闻大数据初创企业支持项目的成果，依据当时的源代码重新实现并介绍。公司名后带(虚构)的数据均为示例，不构成投资建议。</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),art=document.getElementById('art'),figs=document.getElementById('figs'),iss=document.getElementById('iss'),raw=document.getElementById('raw');
+  var tabs=[].slice.call(document.querySelectorAll('#vtabs button')),cur=2,cache={};
+  Lab.getJSON('../api/v1/disclosures.json').then(function(d){
+    d.items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'股权变动':'第3季度业绩')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];if(h)sel.value=h; else sel.value='D20171102001';
+    sel.addEventListener('change',load);load();
+  }).catch(function(e){art.textContent='无法读取数据：'+e.message;});
+  tabs.forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.v;tabs.forEach(function(t){t.setAttribute('aria-selected',t===b);});show();});});
+  function load(){var id=sel.value;if(cache[id])return show();Lab.getJSON('../api/v1/articles/'+id+'/versions.json').then(function(r){cache[id]=r.versions;show();});}
+  function show(){
+    var a=cache[sel.value];if(!a)return;a=a[cur];art.textContent='';figs.innerHTML='';iss.innerHTML='';
+    if(!a.supported){art.appendChild(Lab.el('p','',a.text));}
+    else if(a.version===1){var t=Lab.el('div','tweet');t.appendChild(Lab.el('div','who','证券新闻机器人（第1版）· 推特'));t.appendChild(Lab.el('p','',a.tweet));art.appendChild(t);}
+    else{art.appendChild(Lab.el('h4','',a.headline));a.paragraphs.forEach(function(p){art.appendChild(Lab.el('p','',p));});if(a.byline)art.appendChild(Lab.el('small','',a.byline+' · '+a.source));}
+    figs.innerHTML=Lab.drawCharts(a.charts||[]);
+    (a.issues||[]).forEach(function(i){var li=Lab.el('li',a.version===1?'':'rest');li.appendChild(Lab.el('b','',i.kind));li.appendChild(document.createTextNode(i.what+' → '+i.fix));iss.appendChild(li);});
+    raw.textContent='GET /api/v1/articles/'+sel.value+'?version='+(cur+1)+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(a,null,1).slice(0,1800);
+  }
+})();
+</script>
+</body>
+</html>

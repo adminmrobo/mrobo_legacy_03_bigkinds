@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birja yangilik boti 1·2·3 — maqolalar bilan o'sgan robot-jurnalist · BigKinds 2017</title>
+<meta name="description" content="Bir xil birja e'lonini 1-, 2- va 3-darajali birja yangilik botlari qanday turlicha yozganini solishtirish xizmati. 2017-yildagi manba kodga asoslanib qayta yaratilgan.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Birja yangilik boti 1·2·3 — maqolalar bilan o'sgan robot-jurnalist">
+<meta property="og:description" content="Grammatik xatodan tortib, real birja maqolasi shakligacha">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_03.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 03 Yangilik boti</b>
+<nav><a href="#summary">3 qatorli xulosa</a><a href="#flow">Katta rasm</a><a href="#v1">1-daraja</a><a href="#v2">2-daraja</a><a href="#v3">3-daraja</a><a href="#stake">Ulush maqolasi</a><a href="#demo">Solishtirish</a><a href="#quiz">Test</a><a href="../">← Mundarija</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">03 · M-Robo News Bot</span>
+  <h1>Birja yangilik boti 1·2·3<br>Xato yozgan robot-jurnalistdan maqola yozadigan robot-jurnalistgacha</h1>
+  <p class="lead">Bir xil birja e'lonini uch darajadagi botga beramiz. O'qitishdan oldin qo'shimchalar va grafik tartibsiz edi; o'qitilgandan keyin real birja maqolasi shakliga keldi.</p>
+  <img class="cover" src="img/cover_03.webp" alt="1-darajaning eski tanasidan 3-darajaning chiroyli tanasigacha o'sadigan uch robot-jurnalist" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Doktor"><img data-crew="haru:think" alt="Yordamchi Haru"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="fruitfly:think" alt="Meva pashshasi tadqiqotchisi"><img data-crew="sia:happy" alt="Stajyor Sia"><img data-crew="moa:explain" alt="Stajyor Moa"></div>
+  <p class="note-origin">Bu xizmat (Ö)M-Robo ning 2017-yilda Koreya Matbuot Fondining yangilik katta ma'lumotlari startap qo'llab-quvvatlash dasturida yaratgan birja yangilik botini tanishtiradi. <b>O'sha paytdagi manba kodga asoslanib hozir qayta yaratilgan</b>; hisobot va narxlar nomi oxirida (Xayoliy) yozilgan xayoliy kompaniyaning namunaviy qiymatlari.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</b>
+    <ol>
+      <li><b>Nima haqida:</b> kompaniya moliyaviy hisobotini maqolaga aylantiruvchi robot-jurnalist 1 → 2 → 3-darajaga qanday yaxshilanganini ko'rsatadi.</li>
+      <li><b>Nega muhim:</b> raqamlar to'g'ri bo'lsa ham, matn va grafik xato bo'lsa, o'quvchi maqolaga ishonmaydi. «To'g'ri hisoblash» va «to'g'ri ifodalash» boshqa masala.</li>
+      <li><b>Ishda:</b> avtomatik yozilgan matnni chiqarishdan oldin nimani tekshirish kerakligini darajalar bo'yicha xatolar ro'yxati o'zi nazorat ro'yxatiga aylanadi.</li>
+    </ol>
+    <p style="margin:10px 0 0">Kod va formulalarni bilmasangiz ham oxirigacha o'qishingiz mumkin.</p>
+    <details><summary>Ingliz qisqartmalari izohi</summary>
+      <p>DART = Moliyaviy nazorat xizmatining elektron e'lon tizimi · API = dasturlar o'zaro ma'lumot almashadigan kanal · %p (foiz punkt) = foizlar orasidagi farq · CAR = kumulyativ g'ayri oddiy daromad (04-qismda)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Qahramonlar</p>
+  <h2>Bugungi laboratoriya oilasi</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Doktor</b><span>Laboratoriya rahbari va izohlovchi ustoz. «Nega bunday tuzatildi?» deb boshlaydi.</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Yordamchi Haru</b><span>Formulalarni qiyin deb biladi, lekin oxirigacha so‘rab boradi. Sizlar o‘rniga savol beradi.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>Eski investitsiya yangiliklari botining shogirdi. Hisoblashi tez, lekin xulosaga shoshiladi.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Meva pashshasi tadqiqotchisi</b><span>Raqamlarga shubha bilan qaraydigan mas’ul. «Buni bir bosib ko‘r» — uning odati.</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Stajyor Sia</b><span>Eʼlon matnini topib, yonida ochiq turadigan mas’ul. Bot yozgan raqamlarni asl matn bilan solishtiradi.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Stajyor Moa</b><span>Har versiyada chiqqan xatolarni yig‘adigan yozuvchi. Xatolar ro‘yxati — Moaning daftari.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Nega versiyalarga bo‘ldik?</p>
+  <h2>Bir zumda tayyor robot-muxbir bo‘lmagan</h2>
+  <div class="talk" data-talk='[["doctor","explain","회사 실적이 공시되면 기자는 몇 분 안에 기사를 써야 해요. 로봇에게 맡기면 무엇부터 틀릴까요?"],["jupanbot","cheer","계산은 제가 틀릴 리 없죠! 숫자만 맞으면 기사도 맞는 거 아닌가요?"],["sia","think","원문을 옆에 펴 두고 비교해 볼게요. 숫자는 맞는데 문장이 이상한 경우가 꽤 있어요."],["doctor","calm","그래서 당시에도 한 번에 완성하지 않았어요. 학습 전·중반·후로 나눠 고쳤고, 그 과정이 이 페이지의 세 단계입니다."]]'></div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b>Ovqat pishirishni endi o‘rganayotgan odam miqdorni aniq o‘lchaydi, lekin tartib va taqdimot chala bo‘ladi — xuddi shunday.</div>
+    <div><b>증권 현장에서는</b>「순이익 -540백만원 감소」 같은 문장 하나 때문에 독자가 회사가 좋아졌는지 나빠졌는지 헷갈리는 일</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Katta rasm</p>
+  <h2>Uch marta tuzatildi, bir marta kengaytirildi</h2>
+  <p class="desc">Oldingi versiyaning cheklovi keyingi versiyaning sababiga aylanadi. 02-bo‘limda BigKinds maqolalaridan o‘rganilgan narsalar 2- va 3-versiyalarga kiritildi.</p>
+  <div class="flow">
+    <a href="#v1"><b>① 1-versiya · o‘rganishdan oldin</b>Twitter yangilik boti, grammatika va grafik xatolari</a>
+    <a href="#v2"><b>② 2-versiya · o‘rta bosqich</b>Yordamchi so‘zlar, birlik va belgilar, o‘q tuzatildi</a>
+    <a href="#v3"><b>③ 3-versiya · o‘rganishdan keyin</b>Haqiqiy birja maqolasi shakli</a>
+    <a href="#stake"><b>④ 3-versiyani kengaytirish</b>Ulush o‘zgarishi haqidagi eʼlon maqolasi</a>
+  </div>
+  <p class="src">Oldingi tushuncha → <a href="../02_teacher/">02 BigKinds bilan maqola yozishni o‘rganish</a> → bu sahifa → keyingi tushuncha <a href="../04_api/">04 Muxbirlar uchun API</a></p>
+</section>
+
+<section class="step" id="v1">
+  <h3 class="t">① 1-versiya — raqamlarni ketma-ket qo‘yadigan Twitter yangilik boti</h3><span class="chip">Usul: oldindan belgilangan jumlaga raqam qo‘yish</span>
+  <div class="talk" data-talk='[["doctor","explain","1차 봇은 공시 표에서 숫자를 꺼내 정해 둔 문장에 그대로 끼웠어요. 다온식품(가상) 공시를 넣으면 이렇게 나옵니다."],["haru","think","「다온식품(가상)은(는) … 순이익은 전년대비 -540백만원을 감소하였고」… 줄었다는 건지 늘었다는 건지 모르겠어요."],["moa","explain","오류를 모아 보면 다섯 종류예요. 조사 두 개 적기, 어색한 서술어, 백만 원 단위, 부호 두 번 뒤집기, 그리고 그래프."]]'></div>
+  <figure class="scene"><img src="img/s03_v1errors.webp" alt="Birinchi bot yozgan matndagi xatolarni daftarga yig‘adigan Moa va pashsha tadqiqotchisi" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Birinchi bot yozgan matndagi xatolarni daftarga yig‘adigan Moa va pashsha tadqiqotchisi</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Nega bunchalik xato bo‘ldi?</h3>
+      <p>Birinchi bot hech bir maqolani o‘qimagan edi. Undosh harfni bilmagani uchun «ni/ning» ikkalasini ham yozdi va hisoblangan raqamni (manfiy ham bo‘lsa) jumlaga shunchaki qo‘ydi.</p>
+      <p>Grafik ham muammo edi. Ustun diagrammaning o‘qi 0 dan emas, boshqa joydan boshlanib, kichik farqni katta ko‘rsatardi; sotuvlar va foyda kabi bir-birining ulushi bo‘lmagan qiymatlar doiraviy diagrammada chizilgan edi.</p>
+      <p class="easy">Oddiy qilib aytganda: imlo to‘g‘ri, lekin bo‘shliq va yozuv qoidalari hali o‘rganilmagan</p></div>
+    <div class="box math"><h3>Matematikadan qo'rqadigan yordamchi o'rniga so'raydi</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>「-540백만원을 감소」가 왜 틀린 거예요? 계산은 맞다면서요.</div></div>
+      <span class="f">Farq = bu safar − o‘tgan safar = 220 − 760 = −540 (mln so‘m)</span>
+      <table><tr><th>bo'lak</th><th>O'qilishi va ma'nosi</th></tr>
+        <tr><td>−540</td><td>「마이너스 540」. 지난해보다 540백만 원 줄었다는 뜻이 이미 들어 있다</td></tr>
+        <tr><td>kamaydi</td><td>«Kamaydi». Yo‘nalishni yana bir marta aytadi</td></tr>
+        <tr><td>−(−)</td><td>Manfiy songa «kamaydi» qo‘shilsa, «kamayganning yana kamayishi», ya’ni o‘sgan degan ma’no chiqishi mumkin</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 크기는 |−540| = 540, 방향은 「줄었다」. 둘을 나눠 쓰면 「순이익이 5.4억원 줄었다」가 됩니다.</p>
+      <p class="easy">Maktab matematikasi bilan: manfiy son va absolyut qiymat. Kattalik (absolyut qiymat) va yo‘nalish (ishora)ni alohida tushunish</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Yordamchi Haru</b>Raqamda ishorani qoldirsak yoki yo‘nalishni so‘z bilan aytsak, faqat bir marta qilish kerak ekan!</div></div>
+    </div>
+  </div>
+  <p>Bu jumla ishda «o‘quvchi kompaniya holatini teskari tushunishi mumkin bo‘lgan xato xabar xavfi»ni anglatadi. Shu sababli 2-versiyada birinchi bo‘lib tuzatildi.</p>
+  <p class="limit">Bu bosqichning cheklovi: jumla qoidalari (yordamchi so‘zlar, birliklar, belgilar) va grafik qoidalari hali yo‘q. → ② 2-versiya</p>
+</section>
+
+<section class="step" id="v2">
+  <h3 class="t">② 2-versiya — yordamchi so‘zlar, birliklar, belgilar va grafik o‘qini tuzatish</h3><span class="chip">Sozlama: undosh qoidasi · milliard so‘m birligi · 0 dan boshlanadigan o‘q</span>
+  <div class="talk" data-talk='[["doctor","explain","빅카인즈 기사를 읽혀 보니 기자들은 금액을 거의 다 「억원」으로 쓰더군요. 2차는 그걸 먼저 따랐어요."],["jupanbot","happy","그럼 이제 완성이죠? 문법 오류가 하나도 없는데요!"],["fruitfly","think","제목이 「2017년 3분기 보고서 발표」뿐이야. 영업이익이 두 배가 됐는데 제목만 보면 몰라. 아래 비교에서 2차를 눌러 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Nega bunday tuzatdik?</h3>
+      <p>① Yordamchi so‘z oldingi so‘zning oxirgi harfidagi undoshga qarab tanlanadi (undosh bo‘lsa «ni/ning», bo‘lmasa «ni/ning» shakli). Qavs ichidagi (virtual) o‘qilmaydi, shuning uchun oldingi so‘zga moslanadi.</p>
+      <p>② Pul miqdori mln so‘mdan mlrd so‘mga aylantiriladi. ③ Yo‘nalish faqat so‘z bilan aytiladi, raqam faqat kattalikni ko‘rsatadi. ④ Ustun diagrammaning o‘qi 0 dan boshlanadi, doiraviy diagramma ishlatilmaydi.</p>
+      <p class="easy">Oddiy qilib aytganda: imlo tekshiruvchisi va birlik o‘zgartirgich ulangan holat</p></div>
+    <div class="box math"><h3>Matematikadan qo'rqadigan yordamchi o'rniga so'raydi</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Yordamchi Haru</b>mln so‘mni mlrd so‘mga o‘tkazganda nega 100 ga bo‘lasiz?</div></div>
+      <span class="f">mlrd so‘m = mln so‘m ÷ 100</span>
+      <table><tr><th>bo'lak</th><th>O'qilishi va ma'nosi</th></tr>
+        <tr><td>1억</td><td>100,000,000 = 1,000,000 (million) ning 100 barobari</td></tr>
+        <tr><td>÷ 100</td><td>100 ta million won tanga 1 milliard won bitta toʻplam</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 한결전자(가상) 매출 412,000백만 원 ÷ 100 = <b>4,120억원</b>. 영업이익 2,310백만 원이면 23.1억원입니다.</p>
+      <p class="easy">학교 수학으로 보면: 단위 환산과 비례식(1억 : 1백만 = 100 : 1)</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>412,000백만보다 4,120억이 훨씬 눈에 잘 들어와요.</div></div>
+    </div>
+  </div>
+  <p class="limit">Bu bosqichning cheklovi: jumla to‘g‘ri, lekin qaysi xabar muhimligi (sarlavha), qanchalik o‘zgarganligi (keskin o‘sdi, biroz) va bozor reaksiyasi yo‘q. → ③ 3-versiya</p>
+</section>
+
+<section class="step" id="v3">
+  <h3 class="t">③ 3-versiya — haqiqiy birja maqolasi shaklida</h3><span class="chip">Usul: o‘rganilgan ko‘rsatkichlar tartibi · so‘z chegarasi · narx reaksiyasi bandi</span>
+  <div class="talk" data-talk='[["doctor","explain","3차는 배운 것을 세 가지 넣었어요. 기사들이 제일 자주 다루는 항목을 제목에 올리고, 증감 폭에 맞는 낱말을 고르고, 마지막에 주가 반응을 붙입니다."],["haru","think","새벽게임즈(가상)는 영업이익이 108.1% 늘어서 「급증」이고, 한결전자(가상)는 24.7%라서 그냥 「증가」인 거죠?"],["doctor","calm","맞아요. 그 경계값은 사람이 정한 게 아니라 기사 예시에서 배운 값이에요. 02편에서 직접 움직여 볼 수 있어요."]]'></div>
+  <figure class="scene"><img src="img/s03_v3article.webp" alt="Tozalangan 3-versiya bot maqola shakliga ega matn taqdim etadi" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Tozalangan 3-versiya bot maqola shakliga ega matn taqdim etadi</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Nega bu tartibda yozamiz?</h3>
+      <p>Birja maqolasi ① sarlavhada eng muhim raqamni, ② birinchi xatboshida (lid) o‘sha raqam va taqqoslash bazasini, ③ ikkinchi xatboshida qolgan ko‘rsatkichlarni, ④ oxirida bozor reaksiyasini qo‘yadi. O‘quvchi faqat sarlavhani o‘qisa ham asosiyni bilishi uchun bunday tuzilma.</p>
+      <p>Ishorasi o‘zgargan ko‘rsatkichlar (zarardan foydaga yoki foydadan zararga) bo‘lsa, o‘sish sur’atidan oldin o‘sha faktni yozamiz. Ishora o‘zgarganda o‘sish sur’ati ma’nosini yo‘qotadi.</p>
+      <p class="easy">Oddiy qilib aytganda: xulosani birinchi aytib, dalilni keyin qo‘shish — hisobot yozish usuli</p></div>
+    <div class="box math"><h3>Matematikadan qo'rqadigan yordamchi o'rniga so'raydi</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Yordamchi Haru</b>Zarardan foydaga o‘tganda nega o‘sish sur’atini yozmaymiz?</div></div>
+      <span class="f">O‘sish sur’ati (%) = (bu safar − o‘tgan safar) ÷ |o‘tgan safar| × 100</span>
+      <table><tr><th>bo'lak</th><th>O'qilishi va ma'nosi</th></tr>
+        <tr><td>| |</td><td>«Absolyut qiymat». Bazaviy qiymat manfiy bo‘lsa ham faqat kattalikka qaraymiz</td></tr>
+        <tr><td>× 100</td><td>Nisbatni foizga</td></tr></table>
+      <p><b>Raqam bilan bir marta ko‘ring</b> Nurbio (virtual) operatsion foyda: o‘tgan yil −840, bu yil 2 310 (mln so‘m). (2 310 − (−840)) ÷ 840 × 100 = 3 150 ÷ 840 × 100 = <b>375%</b>. Hisob chiqadi, lekin «375% o‘sdi» zarar bo‘lganini yashiradi. Shuning uchun «zarardan foydaga» deb yozamiz.</p>
+      <p class="easy">Maktab matematikasi bilan: nisbat va foiz, hamda bazaviy qiymat manfiy bo‘lganda nisbatni o‘qish tuzog‘i</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Yordamchi Haru</b>Hisoblash mumkin bo‘lgani uchun hammasini yozib bo‘lmas ekan. Baza manfiy bo‘lsa, so‘z bilan ayting!</div></div>
+    </div>
+  </div>
+  <p>3-versiya maqolasining oxirgi xatboshidagi «savdo hajmi so‘nggi 5 savdo kunining o‘rtachasidan 4,9 barobar» degani ishda «bu eʼlon odatdagidan ancha katta qiziqish uyg‘otdi» degani.</p>
+  <p class="limit">Bu bosqichning cheklovi: faqat foyda eʼlonlarini yozadi. Ulush o‘zgaradigan eʼlonlar ham investorlar uchun muhim. → ④ Ulush eʼlonlari maqolasi</p>
+</section>
+
+<section class="step" id="stake">
+  <h3 class="t">④ 3-versiyani kengaytirish — ulush o‘zgarishi haqidagi eʼlon maqolasi</h3><span class="chip">Kundalik: «yirik investor aksiyani ko‘proq sotib oldi/sotdi»</span>
+  <div class="talk" data-talk='[["doctor","explain","최대주주가 주식을 더 샀다는 공시는 「회사를 잘 아는 사람이 자신 있다」는 신호로 읽히기도 해요."],["jupanbot","cheer","3.65% 늘었다고 쓰면 되겠네요!"],["fruitfly","explain","잠깐, 31.20%에서 34.85%로 간 건 퍼센트끼리의 차이야. 「3.65%포인트」라고 써야 해. 「3.65% 늘었다」면 31.20의 3.65%, 곧 1.14%포인트만 늘었다는 뜻이 돼."]]'></div>
+  <div class="box math"><h3>Matematikadan qo'rqadigan yordamchi o'rniga so'raydi</h3>
+    <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Yordamchi Haru</b>% bilan %p nimasi bilan farq qiladi?</div></div>
+    <span class="f">%p farq = 34,85 − 31,20 = 3,65 · nisbat o‘zgarishi = (34,85 − 31,20) ÷ 31,20 × 100 ≈ 11,7%</span>
+    <table><tr><th>bo'lak</th><th>O'qilishi va ma'nosi</th></tr>
+      <tr><td>%p</td><td>«Foiz punkti». Ikki nisbatni oddiy ayirish natijasi</td></tr>
+      <tr><td>%</td><td>Asl nisbatga qarab o‘zgarish sur’ati</td></tr></table>
+    <p><b>Raqam bilan bir marta ko‘ring</b> Ulush 3,65 foiz punkti oshdi, asl ulushga nisbatan esa taxminan 11,7% oshdi. Bir xil faktni ikki raqam bilan aytish mumkin, shuning uchun birlikni aniq yozamiz.</p>
+    <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Yordamchi Haru</b>Ayirsak %p, bo‘lsak %. Endi chalkashmayman.</div></div>
+  </div>
+  <p class="limit">Bu yerda 2017-yil 3-versiyasi tugadi. Yig‘ilgan maqolalar va ma’lumotlar keyingi bo‘limda muxbirlar uchun API orqali davom etadi. → <a href="../04_api/">04 API xizmati</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Amalda ko'ring</p>
+  <h2>Bir xil eʼlon, uch versiya maqolasi yonma-yon</h2>
+  <p class="desc">Eʼlonni tanlang va 1-, 2-, 3-versiyani bosib ko‘ring. Sahifa server yaratgan javobning nusxasini (<code>api/v1/</code>) o‘qiydi. Serverni o‘zingiz ishga tushirsangiz, xuddi shu javob real vaqtda chiqadi.</p>
+  <div class="talk" data-talk='[["fruitfly","think","다온식품(가상)을 고르고 1차를 눌러 봐. 원그래프에서 무엇이 사라지는지도 봐."],["sia","explain","미르소재(가상)는 순이익이 적자로 바뀐 경우예요. 2차와 3차 제목이 어떻게 다른지 비교해 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>Eʼlon <select id="dsel"></select></label></div>
+    <div class="tabs" role="tablist" id="vtabs"><button role="tab" data-v="0">1-versiya · o‘rganishdan oldin</button><button role="tab" data-v="1">2-versiya · o‘rta bosqich</button><button role="tab" data-v="2" aria-selected="true">3-versiya · o‘rganishdan keyin</button></div>
+    <div class="out article" id="art">Yuklanmoqda…</div>
+    <div class="figs" id="figs"></div>
+    <ul class="issues" id="iss"></ul>
+    <details><summary>Bu sahifa chaqirgan API va javobni ko‘rish</summary><pre class="code" id="raw"></pre></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI hukmi burchagi</p>
+    <h2 style="margin-top:0">3-versiya maqolasiga shunchaki ishonsa bo‘ladimi?</h2>
+    <p>3-versiya boti Mirsosiriy (virtual) sarlavhasini «3-chorak sof foyda zararga o‘tdi» deb chiqardi. Ammo sotuv 39,7%, operatsion foyda 42,6% oshgan edi.</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","적자전환이면 나쁜 소식이죠! 제목 완벽해요!"],["fruitfly","think","순손실이 0.9억원이야. 본업인 영업이익은 늘었는데 제목만 보면 회사가 크게 나빠진 것처럼 읽혀."],["doctor","explain","좋은 의심이에요. 규칙은 「부호가 바뀐 항목을 제목에」였는데, 그 항목이 아주 작은 금액일 때도 맞는지 사람이 한 번 더 봐야 해요. 실제로 시장 반응도 중립이었어요. 04편 굿/배드 판별에서 확인해 보세요."]]'></div>
+    <p>Avtomatik maqola qoidalarni aniq bajaradi. Shu qoidalar bu holatda ham to‘g‘rimi — buni hukm qilish hali ham insonga qoladi.</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Test</p>
+  <h2>Uch savol bilan xulosa</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. «Boqsbarotlar mashinalari» (virtual) so‘ziga qaysi yordamchi so‘z to‘g‘ri? (qavs ichidagini o‘qimaymiz)</p>
+      <button>Boqsbarotlar mashinalari (virtual)ni</button><button>Boqsbarotlar mashinalari (virtual)ga</button><button>Boqsbarotlar mashinalari (virtual)ni/ga?</button>
+      <p class="ex" hidden>Oldingi «Boqsbarotlar mashinalari» so‘zining oxirgi harfi «i» da undosh yo‘q, shuning uchun «ga».</p></div>
+    <div class="q" data-answer="2"><p>2. 매출 27,500백만 원을 억 원으로 바꾸면?</p>
+      <button>2.75억원</button><button>2,750억원</button><button>275억원</button>
+      <p class="ex" hidden>27,500 ÷ 100 = 275억원입니다.</p></div>
+    <div class="q" data-answer="0"><p>3. Ulush 12,40% dan 7,10% ga tushganda to‘g‘ri ibora qaysi?</p>
+      <button>5,30 foiz punktiga kamaydi</button><button>5,30% kamaydi</button><button>42,7 foiz punktiga kamaydi</button>
+      <p class="ex" hidden>Nisbatlar ayirmasi foiz punktida. O‘zgarish sur’ati taxminan 42,7% kamayish.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Tarixiy yozuv</p>
+  <h2>Eʼlon hujjatida qolgan uch versiya</h2>
+  <p class="desc">2017-yilgi BigKinds qo‘llanilishi bo‘yicha taqdimot hujjatida ochiqlash mumkin bo‘lgan mazmun ko‘chirildi.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Versiya</th><th>Asl ma’lumot (kiritish)</th><th>O‘sha paytda qayd etilgan holat</th></tr>
+    <tr><td>1-versiya</td><td>Korporativ eʼlon (operatsion natija)</td><td>Maqola o‘rganishdan oldin: grammatik xato, grafik xatosi chiqdi. Dastlabki versiya Twitter yangilik boti edi</td></tr>
+    <tr><td>2-versiya</td><td>Korporativ eʼlon (operatsion natija)</td><td>Maqola o‘rganish o‘rtasida: grammatik xato, grafik xatosi tuzatildi</td></tr>
+    <tr><td>3-versiya</td><td>Korporativ eʼlon (operatsion natija)</td><td>Maqola o‘rganishdan keyin: haqiqiy birja maqolasi formatiga yangilandi</td></tr>
+    <tr><td>3-versiya</td><td>Ulush o‘zgarishi</td><td>Maqola turlarining kengayishi (ulush eʼlonlari)</td></tr>
+  </table></div>
+  <p class="src">Asl taqdimotdagi 1-versiya namunasi 2015-yil 3-chorak haqiqiy eʼloni edi. Bu sahifada haqiqiy kompaniya nomlarini ishlatmaslik uchun virtual kompaniyaning 2017-yil 3-chorak ko‘rsatkichlariga almashtirildi.</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Mahalliy ishga tushirish</p>
+  <h2>Uch versiyani o‘z kompyuteringizda ishga tushiring</h2>
+  <details><summary>Buyruqlar (bilmasangiz ham bo‘ladi)</summary>
+<pre class="code">cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot write D20171102001 --version 1   # 1-versiya: xatolar ro‘yxati bilan
+python -m newsbot write D20171102001 --version 3   # 3-versiya maqolasi
+python -m newsbot serve --port 8170                 # API server
+curl -H "X-API-Key: demo-key-bigkinds" "http://localhost:8170/api/v1/articles/D20171102001/versions"</pre>
+  <p>Uch versiyani bir vaqtda qaytaradigan manzil — <code>/versions</code>.</p></details>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Bilim indeksi</p>
+  <div class="kg"><span>#robotjurnalistika</span><span>#birjayangiliklaribot</span><span>#korporativeʼlon</span><span>#yordamchisoqoidalari</span><span>#birlikturlash</span><span>#osishsurʼati</span><span>#zarardanfoydaga</span><span>#foizpunkti</span><span>#grafikxatosi</span><span>#BigKinds</span></div>
+</section>
+
+<div class="talk" data-talk='[["moa","happy","1차 오류 다섯 가지, 2차 남은 점 세 가지, 모두 노트에 모아 뒀어요!"],["doctor","happy","끝까지 따라오셨어요. 다음 편은 이렇게 쌓인 데이터를 기자에게 배달하는 API입니다."]]'></div>
+<p><a href="../04_api/">→ 04 · Muxbirlar uchun API — ma’lumot kuratsiyasi va yaxshi/yomon yangilik hukmi</a></p>
+</main>
+
+<footer><div class="wrap">Muallif · Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (MChJ) M-Robo<br>
+2017-yilgi Koreya matbuot fondining yangilik katta ma’lumotlari startap qo‘llab-quvvatlash dasturi natijasi, o‘sha paytdagi manba kodi asosida qayta amalga oshirilib taqdim etilmoqda. Kompaniya nomi yonida (virtual) yozilgan barcha ma’lumotlar namunaviy bo‘lib, investitsiya tavsiyasi emas.</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),art=document.getElementById('art'),figs=document.getElementById('figs'),iss=document.getElementById('iss'),raw=document.getElementById('raw');
+  var tabs=[].slice.call(document.querySelectorAll('#vtabs button')),cur=2,cache={};
+  Lab.getJSON('../api/v1/disclosures.json').then(function(d){
+    d.items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'Ulush o‘zgarishi':'3-chorak natijalari')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];if(h)sel.value=h; else sel.value='D20171102001';
+    sel.addEventListener('change',load);load();
+  }).catch(function(e){art.textContent='Ma’lumotni o‘qib bo‘lmadi: '+e.message;});
+  tabs.forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.v;tabs.forEach(function(t){t.setAttribute('aria-selected',t===b);});show();});});
+  function load(){var id=sel.value;if(cache[id])return show();Lab.getJSON('../api/v1/articles/'+id+'/versions.json').then(function(r){cache[id]=r.versions;show();});}
+  function show(){
+    var a=cache[sel.value];if(!a)return;a=a[cur];art.textContent='';figs.innerHTML='';iss.innerHTML='';
+    if(!a.supported){art.appendChild(Lab.el('p','',a.text));}
+    else if(a.version===1){var t=Lab.el('div','tweet');t.appendChild(Lab.el('div','who','Birja yangiliklari boti (1-versiya) · Twitter'));t.appendChild(Lab.el('p','',a.tweet));art.appendChild(t);}
+    else{art.appendChild(Lab.el('h4','',a.headline));a.paragraphs.forEach(function(p){art.appendChild(Lab.el('p','',p));});if(a.byline)art.appendChild(Lab.el('small','',a.byline+' · '+a.source));}
+    figs.innerHTML=Lab.drawCharts(a.charts||[]);
+    (a.issues||[]).forEach(function(i){var li=Lab.el('li',a.version===1?'':'rest');li.appendChild(Lab.el('b','',i.kind));li.appendChild(document.createTextNode(i.what+' → '+i.fix));iss.appendChild(li);});
+    raw.textContent='GET /api/v1/articles/'+sel.value+'?version='+(cur+1)+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(a,null,1).slice(0,1800);
+  }
+})();
+</script>
+</body>
+</html>

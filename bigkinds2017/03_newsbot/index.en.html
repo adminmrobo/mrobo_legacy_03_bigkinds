@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News bot stages 1·2·3 — the robot reporter that grew by learning from articles · BIG KINDS 2017</title>
+<meta name="description" content="A service introduction where you compare how the stage 1, 2, and 3 securities news bots wrote differently about the same disclosure. Rebuilt from the source code of 2017.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="News bot stages 1·2·3 — the robot reporter that grew by learning from articles">
+<meta property="og:description" content="From grammar errors and chart errors to real securities article form">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_03.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BIG KINDS 2017 · 03 News bot</b>
+<nav><a href="#summary">3-line summary</a><a href="#flow">Big picture</a><a href="#v1">Stage 1</a><a href="#v2">Stage 2</a><a href="#v3">Stage 3</a><a href="#stake">Stake article</a><a href="#demo">Direct comparison</a><a href="#quiz">Quiz</a><a href="../">← Index</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">03 · M-Robo News Bot</span>
+  <h1>News bot stages 1·2·3<br>From a robot reporter that got things wrong to one that finally writes articles</h1>
+  <p class="lead">We hand one disclosure to bots of three versions. Before learning, particles and charts were a mess; after learning, it took on the shape of a real securities article.</p>
+  <img class="cover" src="img/cover_03.webp" alt="Three robot reporters, from the shabby body of stage 1 to the tidy body of stage 3" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Doctor"><img data-crew="haru:think" alt="Assistant Haru"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="fruitfly:think" alt="Fruit Fly Researcher"><img data-crew="sia:happy" alt="Intern Sia"><img data-crew="moa:explain" alt="Intern Moa"></div>
+  <p class="note-origin">This service introduces the securities news bots (Corp.) M-Robo built in 2017 in the Korea Press Foundation's news big data startup support program. It is <b>re-implemented today from the source code produced at the time</b>, and the disclosures and prices are example values for fictional companies marked with (fictional) after their names.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>New here? This page in 3 lines</b>
+    <ol>
+      <li><b>What:</b> Shows how the robot reporter that turns company earnings disclosures into articles improved from stage 1 → 2 → 3.</li>
+      <li><b>Why it matters:</b> Even when the numbers are right, readers won't trust an article if the sentences and charts are wrong. "Correct calculation" and "correct expression" are different problems.</li>
+      <li><b>At work:</b> Before releasing auto-generated text, a list of errors per version becomes a checklist of what to verify.</li>
+    </ol>
+    <p style="margin:10px 0 0">You can read to the end without knowing code or formulas.</p>
+    <details><summary>English abbreviations explained</summary>
+      <p>DART = the Financial Supervisory Service's electronic disclosure system · API = a channel for programs to exchange data · %p (percentage point) = the difference between percentages · CAR = cumulative abnormal return (covered in Part 04)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Cast</p>
+  <h2>Today's lab members</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Doctor</b><span>The lab head and guiding teacher. Starts by explaining "why it was fixed this way."</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Assistant Haru</b><span>Gets stuck on math but keeps asking until it makes sense. Asks the questions on your behalf.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>A younger sibling of the old stock-news bot. Good at arithmetic, but in a hurry to conclude.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Fruit Fly Researcher</b><span>The one who doubts the numbers. Their catchphrase: "Click this and look."</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Intern Sia</b><span>Pulls up the original disclosures and sets them beside the draft. Checks the bot's numbers against the source.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Intern Moa</b><span>Keeps a record of the errors from each version. The error list is Moa's notebook.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Why did we split it into versions?</p>
+  <h2>No robot reporter was finished in one go</h2>
+  <div class="talk" data-talk='[["doctor","explain","회사 실적이 공시되면 기자는 몇 분 안에 기사를 써야 해요. 로봇에게 맡기면 무엇부터 틀릴까요?"],["jupanbot","cheer","계산은 제가 틀릴 리 없죠! 숫자만 맞으면 기사도 맞는 거 아닌가요?"],["sia","think","원문을 옆에 펴 두고 비교해 볼게요. 숫자는 맞는데 문장이 이상한 경우가 꽤 있어요."],["doctor","calm","그래서 당시에도 한 번에 완성하지 않았어요. 학습 전·중반·후로 나눠 고쳤고, 그 과정이 이 페이지의 세 단계입니다."]]'></div>
+  <div class="daily">
+    <div><b>In everyday terms</b>Like a beginner cook who measures the ingredients exactly, but gets the order and presentation all wrong.</div>
+    <div><b>증권 현장에서는</b>「순이익 -540백만원 감소」 같은 문장 하나 때문에 독자가 회사가 좋아졌는지 나빠졌는지 헷갈리는 일</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Big picture</p>
+  <h2>Three revisions, and one expansion</h2>
+  <p class="desc">Each version's limits become the reason for the next. What we learned from the BigKinds articles in part 02 went into versions 2 and 3.</p>
+  <div class="flow">
+    <a href="#v1"><b>① Version 1 · before training</b>Tweet-style news bot, grammar and graph errors</a>
+    <a href="#v2"><b>② Version 2 · mid-training</b>Fixing particles, units, signs and axes</a>
+    <a href="#v3"><b>③ Version 3 · after training</b>The format of a real stock article</a>
+    <a href="#stake"><b>④ Version 3, expanded</b>Articles on ownership-stake disclosures</a>
+  </div>
+  <p class="src">Previous concept → <a href="../02_teacher/">02 Learning to write articles with BigKinds</a> → this page → next concept <a href="../04_api/">04 An API for reporters</a></p>
+</section>
+
+<section class="step" id="v1">
+  <h3 class="t">① Version 1 — a tweet-style news bot that just strings numbers together</h3><span class="chip">Method: insert numbers into fixed sentences</span>
+  <div class="talk" data-talk='[["doctor","explain","1차 봇은 공시 표에서 숫자를 꺼내 정해 둔 문장에 그대로 끼웠어요. 다온식품(가상) 공시를 넣으면 이렇게 나옵니다."],["haru","think","「다온식품(가상)은(는) … 순이익은 전년대비 -540백만원을 감소하였고」… 줄었다는 건지 늘었다는 건지 모르겠어요."],["moa","explain","오류를 모아 보면 다섯 종류예요. 조사 두 개 적기, 어색한 서술어, 백만 원 단위, 부호 두 번 뒤집기, 그리고 그래프."]]'></div>
+  <figure class="scene"><img src="img/s03_v1errors.webp" alt="Moa and the Fruit Fly Researcher collect the errors in version 1's articles into a notebook" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Moa and the Fruit Fly Researcher collect the errors in version 1's articles into a notebook</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Why was it so wrong?</h3>
+      <p>1차 봇은 기사를 한 편도 읽어 보지 않은 상태였습니다. 받침을 모르니 「은(는)」을 둘 다 적었고, 숫자를 계산한 그대로(음수 포함) 문장에 넣었습니다.</p>
+      <p>The graphs were a problem too. The bar chart's vertical axis didn't start at zero, which exaggerated small differences, and values that aren't parts of a whole were drawn as pie charts.</p>
+      <p class="easy">Put simply: accurate dictation, but not yet taught spelling and spacing</p></div>
+    <div class="box math"><h3>The assistant, who finds math formulas hard, asks on your behalf</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>「-540백만원을 감소」가 왜 틀린 거예요? 계산은 맞다면서요.</div></div>
+      <span class="f">Difference = this year − last year = 220 − 760 = −540 (million won)</span>
+      <table><tr><th>piece</th><th>How to read it and what it means</th></tr>
+        <tr><td>−540</td><td>「마이너스 540」. 지난해보다 540백만 원 줄었다는 뜻이 이미 들어 있다</td></tr>
+        <tr><td>decreased</td><td>"Decreased" states the direction once more</td></tr>
+        <tr><td>−(−)</td><td>Adding "decreased" after a negative reads as "the decrease decreased", i.e., increased</td></tr></table>
+      <p><b>Try it with numbers</b> The size is |−540| = 540 and the direction is "decreased". Keep them apart and you get "net income fell 540 million won."</p>
+      <p class="easy">Schoolbook math: negatives and absolute value. Think of size (absolute value) and direction (sign) separately</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Assistant Haru</b>So you either keep the sign in the number or state the direction in words, but only once!</div></div>
+    </div>
+  </div>
+  <p>In this work, that sentence means an error that could lead readers to misread a company's situation. That's why version 2 fixed it first.</p>
+  <p class="limit">Limits of this stage: it doesn't yet know the sentence rules (particles, units, signs) or the graph rules. → Version 2</p>
+</section>
+
+<section class="step" id="v2">
+  <h3 class="t">② Version 2 — fixing particles, units, signs and graph axes</h3><span class="chip">Settings: consonant rule · unit in hundred-million won · axis starting at 0</span>
+  <div class="talk" data-talk='[["doctor","explain","빅카인즈 기사를 읽혀 보니 기자들은 금액을 거의 다 「억원」으로 쓰더군요. 2차는 그걸 먼저 따랐어요."],["jupanbot","happy","그럼 이제 완성이죠? 문법 오류가 하나도 없는데요!"],["fruitfly","think","제목이 「2017년 3분기 보고서 발표」뿐이야. 영업이익이 두 배가 됐는데 제목만 보면 몰라. 아래 비교에서 2차를 눌러 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Why was it fixed this way?</h3>
+      <p>① 조사는 앞말 마지막 글자의 받침으로 고릅니다(받침 있으면 「은·이·을」, 없으면 「는·가·를」). 괄호 속 (가상)은 읽지 않으므로 그 앞말에 맞춥니다.</p>
+      <p>② Convert million won to hundred-million won. ③ State the direction in words only, and write the number as a size. ④ Start the bar chart's axis at zero, and don't use pie charts.</p>
+      <p class="easy">Put simply: a spellchecker and unit converter attached</p></div>
+    <div class="box math"><h3>The assistant, who finds math formulas hard, asks on your behalf</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Assistant Haru</b>Why divide by 100 to convert million won into hundred-million won?</div></div>
+      <span class="f">100 million won = million won ÷ 100</span>
+      <table><tr><th>piece</th><th>How to read it and what it means</th></tr>
+        <tr><td>100 million won</td><td>100,000,000 = 100 times one million (1,000,000)</td></tr>
+        <tr><td>÷ 100</td><td>백만 원짜리 묶음 100개가 1억 원 한 묶음</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 한결전자(가상) 매출 412,000백만 원 ÷ 100 = <b>4,120억원</b>. 영업이익 2,310백만 원이면 23.1억원입니다.</p>
+      <p class="easy">학교 수학으로 보면: 단위 환산과 비례식(1억 : 1백만 = 100 : 1)</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>412,000백만보다 4,120억이 훨씬 눈에 잘 들어와요.</div></div>
+    </div>
+  </div>
+  <p class="limit">Limits of this stage: the sentences are correct, but it lacks a headline on what matters, a sense of how big the change was (surge, slight), and the market's reaction. → Version 3</p>
+</section>
+
+<section class="step" id="v3">
+  <h3 class="t">③ Version 3 — in the form of a real stock article</h3><span class="chip">Method: ranking of the items learned · word boundaries learned · a paragraph on the share-price reaction</span>
+  <div class="talk" data-talk='[["doctor","explain","3차는 배운 것을 세 가지 넣었어요. 기사들이 제일 자주 다루는 항목을 제목에 올리고, 증감 폭에 맞는 낱말을 고르고, 마지막에 주가 반응을 붙입니다."],["haru","think","새벽게임즈(가상)는 영업이익이 108.1% 늘어서 「급증」이고, 한결전자(가상)는 24.7%라서 그냥 「증가」인 거죠?"],["doctor","calm","맞아요. 그 경계값은 사람이 정한 게 아니라 기사 예시에서 배운 값이에요. 02편에서 직접 움직여 볼 수 있어요."]]'></div>
+  <figure class="scene"><img src="img/s03_v3article.webp" alt="The polished version 3 news bot hands over a draft in article form" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>The polished version 3 news bot hands over a draft in article form</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Why this order?</h3>
+      <p>A stock article puts ① the most important number in the headline, ② that number and its comparison base in the lead paragraph, ③ the remaining items in the second paragraph, and ④ the market reaction at the end. The structure lets readers get the gist from the headline alone.</p>
+      <p>If an item switched sign (a swing to profit or to loss), state that fact before any percent change, because once the sign flips the percent change loses its meaning.</p>
+      <p class="easy">Put simply: writing a report that gives the conclusion first and the evidence after</p></div>
+    <div class="box math"><h3>The assistant, who finds math formulas hard, asks on your behalf</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Assistant Haru</b>Why not use percent change when a company swings from loss to profit?</div></div>
+      <span class="f">Percent change (%) = (this year − last year) ÷ |last year| × 100</span>
+      <table><tr><th>piece</th><th>How to read it and what it means</th></tr>
+        <tr><td>| |</td><td>Absolute value. Even if the prior value is negative, only its size counts</td></tr>
+        <tr><td>× 100</td><td>Ratio as a percentage</td></tr></table>
+      <p><b>Try it with numbers</b> Nuribio (fictional) operating profit: last year −840, this year 2,310 (million won). (2,310 − (−840)) ÷ 840 × 100 = 3,150 ÷ 840 × 100 = <b>375%</b>. The math works, but "up 375%" hides the fact that it was a loss. So we write "swung to profit".</p>
+      <p class="easy">Schoolbook math: ratios and percentages, and the trap of interpreting ratios when the base is negative</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Assistant Haru</b>So just because you can calculate it doesn't mean you should print it. If the base is negative, say it in words!</div></div>
+    </div>
+  </div>
+  <p>The last paragraph of the version 3 article, "trading volume was 4.9 times the average of the last five trading days", means in this work that "this disclosure drew far more attention than usual".</p>
+  <p class="limit">Limits of this stage: it can only handle earnings disclosures. Disclosures that change ownership also matter to investors. → ④ Articles on ownership-stake disclosures</p>
+</section>
+
+<section class="step" id="stake">
+  <h3 class="t">④ Version 3, expanded — articles on ownership-stake change disclosures</h3><span class="chip">Everyday: "a big shareholder bought more shares / sold shares"</span>
+  <div class="talk" data-talk='[["doctor","explain","최대주주가 주식을 더 샀다는 공시는 「회사를 잘 아는 사람이 자신 있다」는 신호로 읽히기도 해요."],["jupanbot","cheer","3.65% 늘었다고 쓰면 되겠네요!"],["fruitfly","explain","잠깐, 31.20%에서 34.85%로 간 건 퍼센트끼리의 차이야. 「3.65%포인트」라고 써야 해. 「3.65% 늘었다」면 31.20의 3.65%, 곧 1.14%포인트만 늘었다는 뜻이 돼."]]'></div>
+  <div class="box math"><h3>The assistant, who finds math formulas hard, asks on your behalf</h3>
+    <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Assistant Haru</b>How is % different from %p?</div></div>
+    <span class="f">%p difference = 34.85 − 31.20 = 3.65 · change in ratio = (34.85 − 31.20) ÷ 31.20 × 100 ≈ 11.7%</span>
+    <table><tr><th>piece</th><th>How to read it and what it means</th></tr>
+      <tr><td>%p</td><td>"Percentage points". The plain difference between two percentages</td></tr>
+      <tr><td>%</td><td>The rate of change relative to the original percentage</td></tr></table>
+    <p><b>Try it with numbers</b> The ownership stake rose 3.65 percentage points, and relative to the original stake it rose about 11.7%. The same fact can be stated in two numbers, so the unit is always attached.</p>
+    <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Assistant Haru</b> Subtraction gives percentage points (%p), division gives percent (%). Now I won't mix them up.</div></div>
+  </div>
+  <p class="limit">That completes the version 3 build from 2017. The accumulated articles and data carry over to the next part, the API for reporters. → <a href="../04_api/">04 API service</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Try it yourself</p>
+  <h2>Three versions of the same disclosure's article, side by side</h2>
+  <p class="desc">Pick a disclosure and press 1st, 2nd, or 3rd version. The page reads a frozen copy of the server's responses (<code>api/v1/</code>). If you run the server yourself, the same responses come back live.</p>
+  <div class="talk" data-talk='[["fruitfly","think","다온식품(가상)을 고르고 1차를 눌러 봐. 원그래프에서 무엇이 사라지는지도 봐."],["sia","explain","미르소재(가상)는 순이익이 적자로 바뀐 경우예요. 2차와 3차 제목이 어떻게 다른지 비교해 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>Disclosure <select id="dsel"></select></label></div>
+    <div class="tabs" role="tablist" id="vtabs"><button role="tab" data-v="0">Version 1 · before training</button><button role="tab" data-v="1">Version 2 · mid-training</button><button role="tab" data-v="2" aria-selected="true">Version 3 · after training</button></div>
+    <div class="out article" id="art">Loading…</div>
+    <div class="figs" id="figs"></div>
+    <ul class="issues" id="iss"></ul>
+    <details><summary>The API calls and responses this screen uses</summary><pre class="code" id="raw"></pre></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI judgment corner</p>
+    <h2 style="margin-top:0">Can we trust the version 3 article as is?</h2>
+    <p>The version 3 bot headlined MirSomaterial (fictional) as "net income swung to a loss in Q3". But sales rose 39.7% and operating profit rose 42.6%.</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","적자전환이면 나쁜 소식이죠! 제목 완벽해요!"],["fruitfly","think","순손실이 0.9억원이야. 본업인 영업이익은 늘었는데 제목만 보면 회사가 크게 나빠진 것처럼 읽혀."],["doctor","explain","좋은 의심이에요. 규칙은 「부호가 바뀐 항목을 제목에」였는데, 그 항목이 아주 작은 금액일 때도 맞는지 사람이 한 번 더 봐야 해요. 실제로 시장 반응도 중립이었어요. 04편 굿/배드 판별에서 확인해 보세요."]]'></div>
+    <p>The automatic article follows the rules exactly. Judging whether those rules fit this case is still left to people.</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Check quiz</p>
+  <h2>Summary in three questions</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. Which particle should follow "Balcrane Machinery (fictional)"? (don't read the text in parentheses)</p>
+      <button>Barun Machine (fictional) is</button><button>Barun Machine (fictional) is</button><button>Barun Machine (fictional) is</button>
+      <p class="ex" hidden>앞말 「바른기계」의 마지막 글자 「계」에 받침이 없으므로 「는」입니다.</p></div>
+    <div class="q" data-answer="2"><p>2. 매출 27,500백만 원을 억 원으로 바꾸면?</p>
+      <button>2.75억원</button><button>2,750억원</button><button>275억원</button>
+      <p class="ex" hidden>27,500 ÷ 100 = 275억원입니다.</p></div>
+    <div class="q" data-answer="0"><p>3. When the ownership stake went from 12.40% to 7.10%, which expression is correct?</p>
+      <button>Fell 5.30 percentage points</button><button>Fell 5.30%</button><button>Fell 42.7 percentage points</button>
+      <p class="ex" hidden>A difference between two percentages is in percentage points. As a rate of change it fell about 42.7%.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Historical record</p>
+  <h2>The three versions as left in the presentation material</h2>
+  <p class="desc">Only the content that may be released from the 2017 BigKinds case presentation was carried over.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Version</th><th>Raw input</th><th>State as recorded at the time</th></tr>
+    <tr><td>1st</td><td>Corporate disclosure (operating results)</td><td>Before training: grammar errors and graph errors occurred. The early version was a tweet-style news bot</td></tr>
+    <tr><td>2nd</td><td>Corporate disclosure (operating results)</td><td>Mid-training: grammar errors; graph errors corrected</td></tr>
+    <tr><td>3rd</td><td>Corporate disclosure (operating results)</td><td>After training: upgraded to the format of a real stock article</td></tr>
+    <tr><td>3rd</td><td>Ownership-stake changes</td><td>Diversifying article types (ownership-stake disclosures)</td></tr>
+  </table></div>
+  <p class="src">The first example in the original presentation was a real disclosure from Q3 2015. This page uses the Q3 2017 figures of fictional companies so that no real company names appear.</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Run it yourself</p>
+  <h2>Run all three versions on your own computer</h2>
+  <details><summary>Show the commands (not needed to follow along)</summary>
+<pre class="code">cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot write D20171102001 --version 1   # v1: with error list
+python -m newsbot write D20171102001 --version 3   # v3 article
+python -m newsbot serve --port 8170                 # API server
+curl -H "X-API-Key: demo-key-bigkinds" "http://localhost:8170/api/v1/articles/D20171102001/versions"</pre>
+  <p>The address that returns all three versions at once is <code>/versions</code>.</p></details>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Knowledge index</p>
+  <div class="kg"><span>#RoboJournalism</span><span>#StockNewsBot</span><span>#CorporateDisclosure</span><span>#ParticleRules</span><span>#UnitConversion</span><span>#PercentChange</span><span>#SwingToProfit</span><span>#PercentagePoints</span><span>#GraphErrors</span><span>#BigKinds</span></div>
+</section>
+
+<div class="talk" data-talk='[["moa","happy","1차 오류 다섯 가지, 2차 남은 점 세 가지, 모두 노트에 모아 뒀어요!"],["doctor","happy","끝까지 따라오셨어요. 다음 편은 이렇게 쌓인 데이터를 기자에게 배달하는 API입니다."]]'></div>
+<p><a href="../04_api/">→ 04 · An API for reporters — data curation and good/bad news judgment</a></p>
+</main>
+
+<footer><div class="wrap">Written by Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo Inc.<br>
+This reimplements, from the source code of the time, the outputs of the 2017 Korea Press Foundation news big-data startup support program. Every company name marked (fictional) is an example and not investment advice.</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),art=document.getElementById('art'),figs=document.getElementById('figs'),iss=document.getElementById('iss'),raw=document.getElementById('raw');
+  var tabs=[].slice.call(document.querySelectorAll('#vtabs button')),cur=2,cache={};
+  Lab.getJSON('../api/v1/disclosures.json').then(function(d){
+    d.items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'Ownership change':'Q3 earnings')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];if(h)sel.value=h; else sel.value='D20171102001';
+    sel.addEventListener('change',load);load();
+  }).catch(function(e){art.textContent='Could not read the data: '+e.message;});
+  tabs.forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.v;tabs.forEach(function(t){t.setAttribute('aria-selected',t===b);});show();});});
+  function load(){var id=sel.value;if(cache[id])return show();Lab.getJSON('../api/v1/articles/'+id+'/versions.json').then(function(r){cache[id]=r.versions;show();});}
+  function show(){
+    var a=cache[sel.value];if(!a)return;a=a[cur];art.textContent='';figs.innerHTML='';iss.innerHTML='';
+    if(!a.supported){art.appendChild(Lab.el('p','',a.text));}
+    else if(a.version===1){var t=Lab.el('div','tweet');t.appendChild(Lab.el('div','who','Stock news bot (v1) · Twitter'));t.appendChild(Lab.el('p','',a.tweet));art.appendChild(t);}
+    else{art.appendChild(Lab.el('h4','',a.headline));a.paragraphs.forEach(function(p){art.appendChild(Lab.el('p','',p));});if(a.byline)art.appendChild(Lab.el('small','',a.byline+' · '+a.source));}
+    figs.innerHTML=Lab.drawCharts(a.charts||[]);
+    (a.issues||[]).forEach(function(i){var li=Lab.el('li',a.version===1?'':'rest');li.appendChild(Lab.el('b','',i.kind));li.appendChild(document.createTextNode(i.what+' → '+i.fix));iss.appendChild(li);});
+    raw.textContent='GET /api/v1/articles/'+sel.value+'?version='+(cur+1)+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(a,null,1).slice(0,1800);
+  }
+})();
+</script>
+</body>
+</html>

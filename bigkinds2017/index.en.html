@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The robot journalist learned from news big data · BigKinds 2017</title>
+<meta name="description" content="Five documents introducing, by re-implementing based on the source code at the time, the stock news bot and journalist API that M-Robo Inc. taught using BigKinds in the 2017 Korea Press Foundation News Big Data Startup Support Program">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="The robot journalist learned from news big data (BigKinds 2017)">
+<meta property="og:description" content="Information dilemma → learning from BigKinds → news bot 1st·2nd·3rd → journalist API → M-Robo">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_hub.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017</b>
+<nav><a href="#summary">Three-line summary</a><a href="#docs">Five documents</a><a href="#service">Running the service</a><a href="#privacy">Handling raw data</a><a href="../">← M-Robo Legacy</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">M-Robo Legacy 03 · News Big Data Startup Support Program 2017</span>
+  <h1>The robot journalist learned from news big data<br>The stock news bot taught by BigKinds</h1>
+  <p class="lead">In 2017, M-Robo Inc. taught a robot journalist using stock articles from BigKinds in the Korea Press Foundation News Big Data Startup Support Program. This introduces that process and its results through five documents and a service that actually runs.</p>
+  <img class="cover" src="img/cover_hub.webp" alt="A small robot journalist reading a stack of newspapers on the lab desk, watched by the Doctor and assistant Haru" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:happy" alt="Doctor"><img data-crew="haru:cheer" alt="Assistant Haru"><img data-crew="sia:happy" alt="Intern Sia"><img data-crew="moa:happy" alt="Intern Moa"><img data-crew="jupanbot:happy" alt="AbaBot"><img data-crew="fruitfly:explain" alt="Fruit Fly Researcher"></div>
+  <p class="note-origin">This series is a document introducing a service. The service on screen is <b>re-implemented now based on the source code created at the time</b>; the disclosures and prices are sample values for fictional companies marked with (fictional) after their names, and the learning articles are sample articles written directly by the lab.</p>
+</div></div>
+
+<main class="wrap">
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>For first-time readers — this series in three lines</b>
+    <ol>
+      <li><b>What:</b> It shows a robot journalist that turns disclosures into stock articles learning how to write articles by reading news big data articles.</li>
+      <li><b>Why it matters:</b> It was an attempt to quickly and accurately deliver news about small and mid-cap stocks, which human reporters could not fully cover, to individual investors.</li>
+      <li><b>At work:</b> The flow of "teach with good examples → split into versions and revise → divide and reuse through an API" carries directly over to today's automated writing and AI services.</li>
+    </ol>
+    <p style="margin:10px 0 0">You can read through without knowing code or formulas. Reading from Part 01 in order is recommended.</p>
+  </div>
+</section>
+
+<section class="blk" id="docs">
+  <p class="kicker">Five documents</p>
+  <h2>Each part's limitations become the reason for the next part</h2>
+  <div class="doclist" style="margin-top:14px">
+    <a href="01_dilemma/"><span class="no">01 · Problem</span><h3>The individual investor's information dilemma</h3><p>The dilemma among data, information, and knowledge and between belief and understanding; the mismatch between large and small/mid-cap stocks. A human reporter's calculator.</p></a>
+    <a href="02_teacher/"><span class="no">02 · Learning</span><h3>The robot journalist's teacher, BigKinds</h3><p>Learning items, units, word boundaries, and headline templates from sample articles. A robot journalist whose ability changes with the number of articles it has read.</p></a>
+    <a href="03_newsbot/"><span class="no">03 · Service</span><h3>Stock news bot 1st·2nd·3rd</h3><p>A side-by-side comparison of how the bot writes the same disclosure before, during, and after learning, including shareholding-ratio disclosure articles.</p></a>
+    <a href="04_api/"><span class="no">04 · API</span><h3>API for journalists</h3><p>Function 1: data curation; Function 2: good/bad news classification (market model). Endpoint specification.</p></a>
+    <a href="05_mrobo/"><span class="no">05 · Afterward</span><h3>Performance and What Came After, and M-Robo</h3><p>The 2017 results and chatbot plans, and the path to Stockbot and Money-Robo. A company introduction with sources cited, and a link to the M-Robo site.</p></a>
+  </div>
+  <div class="talk" data-talk='[["doctor","explain","01편에서 문제를 정하고, 02편에서 배우고, 03편에서 고치고, 04편에서 나눠 쓰고, 05편에서 그 뒤를 봅니다."],["haru","cheer","그럼 저는 01편부터요!"]]'></div>
+</section>
+
+<section class="blk" id="service">
+  <p class="kicker">A service that actually runs</p>
+  <h2>From Python alone, all the way to the server</h2>
+  <p class="desc">Python 3.9 or later, no additional installation (standard library only). The "hands-on" parts in the documents read a snapshot of this server's responses.</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot learn                 # what was learned from 18 sample articles
+python -m newsbot write D20171108001    # 3rd-version bot article
+python -m newsbot goodbad               # good/bad news classification
+python -m newsbot serve --port 8170     # API server (X-API-Key: demo-key-bigkinds)
+python -m unittest discover -s tests    # tests</pre>
+</section>
+
+<section class="blk" id="privacy">
+  <p class="kicker">Handling raw data</p>
+  <h2>What was carried over and what was left out</h2>
+  <div class="grid2">
+    <div class="box"><b>Carried over</b><p>Problem definition, how BigKinds was used, version-by-version state of the news bot, two API functions, and the published results and plans.</p></div>
+    <div class="box"><b>Left out</b><p>Presenter's email, team member names and careers, investment terms, and actual company disclosure screens. Fictional companies are used instead of real company names.</p></div>
+  </div>
+  <p class="src">The company introduction is summarized in Part 05 with the <a href="https://money-robo.com/home/money-robo-intro/">Money-Robo introduction page</a> as the source. The series ends with a link to <a href="https://www.m-robo.com/">www.m-robo.com</a>.</p>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Knowledge index</p>
+  <div class="kg"><span>#BigKinds</span><span>#NewsBigData</span><span>#RobotJournalism</span><span>#StockNewsBot</span><span>#CorporateDisclosure</span><span>#DataCuration</span><span>#EventStudy</span><span>#KoreaPressFoundation</span><span>#M-Robo</span></div>
+</section>
+<p style="margin-top:30px"><a class="gobtn" href="https://www.m-robo.com/">Go to the M-Robo site → www.m-robo.com</a></p>
+</main>
+
+<footer><div class="wrap">Written by Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo Inc. · <a href="https://github.com/adminmrobo/mrobo_legacy_03_bigkinds">GitHub</a><br>
+The results of the 2017 Korea Press Foundation News Big Data Startup Support Program are re-implemented and introduced based on the source code at the time. All data are examples and do not constitute investment advice.</div></footer>
+</body>
+</html>

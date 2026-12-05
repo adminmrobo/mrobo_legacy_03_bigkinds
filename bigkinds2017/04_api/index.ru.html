@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API для журналистов — курирование данных и определение хороших и плохих новостей · BigKinds 2017</title>
+<meta name="description" content="Описание сервиса: API курирования, который из одного раскрытия собирает материал для статьи, и функции, которые по движению цены после раскрытия определяют хорошие и плохие новости. Реализовано заново на основе исходного кода.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="API для журналистов — курирование и определение хороших и плохих новостей">
+<meta property="og:description" content="Данные для статей — быстро и по заказу">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_04.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 04 API</b>
+<nav><a href="#summary">Краткое содержание</a><a href="#flow">Общая картина</a><a href="#curation">Курирование</a><a href="#goodbad">Хорошо/плохо</a><a href="#demo">Попробовать</a><a href="#api">Описание API</a><a href="#run">Запуск</a><a href="../">← Оглавление</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">04 · M-Robo News Bot API service</span>
+  <h1>API для журналистов<br>Доставка материалов для статей и определение, хорошая ли это новость</h1>
+  <p class="lead">Данные, которые накопил робожурналист, теперь возвращаются живым журналистам. Функция 1 — курирование данных для статей, функция 2 — определение хороших и плохих новостей по движению цены после раскрытия.</p>
+  <img class="cover" src="img/cover_04.webp" alt="Стажёрка Сия передаёт журналисту коробку с данными, а Исследователь-дрозофила показывает на график цены" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Доктор"><img data-crew="haru:think" alt="Ассистент Хару"><img data-crew="fruitfly:explain" alt="Исследователь-дрозофила"><img data-crew="jupanbot:cheer" alt="АбаБот"><img data-crew="sia:happy" alt="Стажёрка Сия"><img data-crew="moa:explain" alt="Стажёрка Моа"></div>
+  <p class="note-origin">Этот сервис представляет API для журналистов, разработанный M-Robo Inc. в рамках стартап-программы Корейского фонда прессы 2017 года «Big Data для новостей». <b>Это повторная реализация на основе исходного кода того времени</b>; данные о раскрытии и котировках — условные значения для вымышленных компаний.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Если вы здесь впервые — страница в 3 строках</b>
+    <ol>
+      <li><b>Что:</b> вы отправляете номер раскрытия, а в ответ получаете одним набором: ① категорию ② ключевые цифры и их изменение ③ сравнение ④ реакцию цены ⑤ оценку хорошо/плохо ⑥ рекомендуемый заголовок.</li>
+      <li><b>Зачем:</b> журналисту не нужно переключаться между текстом раскрытия, данными за прошлый год и окном котировок. Появляется время писать о небольших компаниях.</li>
+      <li><b>На практике:</b> сначала смотрят одно число (оценку), чтобы понять, восприняли ли рынок раскрытие как хорошую новость, и только потом выбирают направление статьи.</li>
+    </ol>
+    <p style="margin:10px 0 0">Можно дочитать до конца, даже не зная кода и формул.</p>
+    <details><summary>Расшифровка английских сокращений</summary>
+      <p>API = окно, через которое программы обмениваются данными · AR = аномальная доходность (сколько бумага сдвинулась сверх обычного ожидания) · CAR = накопленная аномальная доходность · α (альфа) = обычная доходность, возникающая независимо от рынка · β (бета) = насколько бумага движется при движении рынка на 1% · σ (сигма) = размах обычных колебаний (стандартное отклонение)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Действующие лица</p>
+  <h2>Сегодняшняя команда лаборатории</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Доктор</b><span>Учитель-рассказчик. Начинает с мысли: «сравни с обычным».</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Ассистент Ха́ру</b><span>Задумывается, увидев греческие буквы, но дослушивает до конца.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>АбаБот</b><span>Торопливый аналитик, который уверен: если курс растёт, значит новость хорошая.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Исследователь-дрозофила</b><span>Всегда спрашивает: «А не вырос ли в тот день весь рынок?»</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Стажёрка Сия</b><span>Отвечает за курирование: находит раскрытие и котировки и собирает их в набор.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Стажёрка Моа</b><span>Записывает результаты оценок в таблицу.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Зачем API</p>
+  <h2>То, что накопил робожурналист, — для живых журналистов</h2>
+  <div class="talk" data-talk='[["doctor","explain","로봇기자는 공시를 읽고, 지난해와 비교하고, 시세를 붙이는 일을 매일 해 왔어요. 그 중간 결과물이 기자에게도 쓸모가 있지 않을까요?"],["haru","think","기사를 대신 쓰는 게 아니라, 기사 쓸 재료를 챙겨 주는 거네요?"],["sia","happy","택배처럼요! 필요한 데이터를 간편하고 빠르게, 맞춤으로 배송해 드리는 거예요."]]'></div>
+  <div class="daily">
+    <div><b>В быту</b>Набор уже нарезанных ингредиентов в коробке, как в сервисах доставки готовых продуктов.</div>
+    <div><b>В редакции</b>В сезон отчётов сразу приходят раскрытия десятков компаний; журналист может сразу получить набор материалов по каждой.</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Общая картина</p>
+  <h2>Две функции</h2>
+  <p class="desc">Функция 1 собирает материал, а функция 2 добавляет к нему суждение: «как рынок это воспринял?».</p>
+  <div class="flow">
+    <a href="#curation"><b>Функция 1 · курирование данных</b>Раскрытия делятся на пять групп, в каждую кладутся материалы</a>
+    <a href="#goodbad"><b>Функция 2 · определение хороших/плохих новостей</b>Насколько сильнее обычного сдвинулась цена после раскрытия</a>
+    <a href="#demo"><b>Попробовать</b>Выберите раскрытие и вызовите обе функции вместе</a>
+  </div>
+  <p class="src">Предыдущая тема → <a href="../03_newsbot/">03 Новостной бот о ценных бумагах, версии 1–3</a> → эта страница → следующая <a href="../05_mrobo/">05 Результаты и дальнейшая история</a></p>
+</section>
+
+<section class="step" id="curation">
+  <h3 class="t">Функция 1 · курирование данных для биржевых статей</h3><span class="chip">Метод: классификация раскрытий → набор материалов</span>
+  <div class="talk" data-talk='[["doctor","explain","공시 종류는 수십 가지예요. 당시에는 기자가 찾기 쉽게 다섯 묶음으로 나눴어요."],["jupanbot","cheer","그냥 공시 제목으로 검색하면 되지 않아요?"],["moa","explain","같은 일도 공시 제목이 여러 가지예요. 「최대주주등소유주식변동신고서」와 「주식등의대량보유상황보고서」는 제목은 달라도 둘 다 지분 이야기거든요."]]'></div>
+  <figure class="scene"><img src="img/s04_parcel.webp" alt="Сия кладёт материалы по одному раскрытию в разделённые коробки, Моа отмечает проверочный список" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Сия кладёт материалы по одному раскрытию в разделённые коробки, Моа отмечает проверочный список</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Почему пять групп</h3>
+      <p>① Отчёты о результатах (операционные результаты) ② Структура владения и собственности (изменение доли, аффилированные компании, слияния и разделения) ③ Изменения инвестиций и капитала (выпуск облигаций, изменения капитала) ④ Важные события (дивиденды и выкуп акций, суды, договоры и т. п.) ⑤ Хозяйственная деятельность (решения о бизнесе и инвестициях).</p>
+      <p>Такая структура нужна, чтобы журналист мог искать по теме, например «покажи все сегодняшние новости об изменении доли». Пересозданный сервер действительно формирует наборы для групп ① и ②.</p>
+      <p class="easy">Проще говоря: как разложить продукты в супермаркете по отделам «овощи, мясо, рыба»</p></div>
+    <div class="box"><h3>Что входит в набор</h3>
+      <p>Базовая информация о раскрытии · компания (рынок, размер, отрасль) · ключевые цифры и слова об изменении · сравнение с другими компаниями за тот же период (рентабельность) · курс и объём в день раскрытия · оценка хорошо/плохо · рекомендуемый заголовок от бота 3-й версии · список источников</p>
+      <div class="kpi" style="margin-top:10px"><div><b>5</b><span>групп раскрытий</span></div><div><b>8</b><span>примеров раскрытий</span></div><div><b>1 запрос</b><span>возвращает набор материалов</span></div></div></div>
+  </div>
+  <p class="limit">Ограничение этого этапа: материалы собраны, но решить, хорошая это новость или плохая, должен журналист. → функция 2</p>
+</section>
+
+<section class="step" id="goodbad">
+  <h3 class="t">Функция 2 · определение хороших и плохих новостей</h3><span class="chip">Метод: оценка по движению курса в день раскрытия (рыночная модель)</span>
+  <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
+  <figure class="scene"><img src="img/s04_rain.webp" alt="Все промокли немного, а один — сильно: сравнение эффекта раскрытия (аномальной доходности)" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Все промокли немного, а один — сильно: сравнение эффекта раскрытия (аномальной доходности)</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Почему выбран такой способ</h3>
+      <p>① За обычный период до раскрытия (от 70 до 11 торговых дней назад) строится прямая: «если рынок сдвинется на 1%, насколько сдвинется эта бумага». ② Из фактической доходности после раскрытия вычитается то, что прямая предсказала. Остаток — это сдвиг сверх нормы из-за раскрытия (аномальная доходность). ③ Эти остатки суммируются с дня раскрытия до двух дней после и сравниваются с обычными колебаниями; если они достаточно большие, выносится оценка «хорошо» или «плохо».</p>
+      <p>Здесь объяснение упрощено. Если в те же дни вышли другие новости, их влияние тоже учитывается.</p>
+      <p class="easy">Проще говоря: все промокли от дождя, а только один решает, что с ним произошло что-то особенное</p></div>
+    <div class="box math"><h3>Ассистент, которому трудны формулы, спрашивает за вас</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Ассистент Ха́ру</b>α, β, σ… Три греческие буквы сразу! Объясните по одной.</div></div>
+      <span class="f">Ожидаемая доходность = α + β × доходность рынка<br>Аномальная доходность AR = фактическая − ожидаемая<br>CAR = сумма AR в день раскрытия, на следующий день и через два дня<br>Оценка t = CAR ÷ (σ × √3)</span>
+      <table><tr><th>Часть</th><th>Как читать</th></tr>
+        <tr><td>α</td><td>«Альфа». Обычная доходность, которая есть даже при неподвижном рынке (точка пересечения прямой с осью)</td></tr>
+        <tr><td>β</td><td>«Бета». Насколько бумага движется при движении рынка на 1% (наклон прямой)</td></tr>
+        <tr><td>σ</td><td>«Сигма». Насколько в обычный период бумага отклонялась от прямой (стандартное отклонение)</td></tr>
+        <tr><td>√3</td><td>«Корень из 3». Мы сложили три дня, поэтому колебания выросли в √3 раза</td></tr>
+        <tr><td>±1.96</td><td>Порог, за которым в обычное время только 5 из 100 случаев выходят за пределы</td></tr></table>
+      <p><b>Попробуйте посчитать</b> Новая игра (условно): CAR = +9,74%, σ = 1,229%. t = 9,74 ÷ (1,229 × 1,732) = 9,74 ÷ 2,129 ≈ <b>4,57</b>. Больше 1,96, значит хорошая новость.</p>
+      <p class="easy">Если вспомнить школьную математику: линейная функция y = ax + b (α — это b, β — это a), а также среднее и стандартное отклонение</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Ассистент Ха́ру</b>Прямая — это «обычное», а отклонение от неё — «эффект раскрытия»!</div></div>
+    </div>
+  </div>
+  <p>Оценка 4,57 означает, что рынок воспринял этот результат положительно, и такой сдвиг нельзя объяснить обычными колебаниями.</p>
+  <p class="limit">Ограничение этого этапа: оценка окончательна только через два дня после раскрытия. Сразу после раскрытия используется текст о курсе в день раскрытия из статьи 3-й версии.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Попробовать самому</p>
+  <h2>Выберите раскрытие — и получите набор материалов и оценку вместе</h2>
+  <p class="desc">Экран читает готовые копии ответов сервера (<code>api/v1/</code>).</p>
+  <div class="talk" data-talk='[["fruitfly","think","한결전자(가상)를 골라 봐. 주가는 올랐는데 판정은 뭐가 나와?"],["moa","explain","맨 아래 표에 여덟 건 판정을 모아 뒀어요. 실적과 판정이 늘 같은 방향인지 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>Раскрытие <select id="dsel"></select></label></div>
+    <div class="grid2">
+      <div><b>Функция 1 · набор материалов</b><div class="out" id="cur" style="margin-top:6px">Загрузка…</div></div>
+      <div><b>Функция 2 · оценка</b><div class="out" id="gb" style="margin-top:6px"></div><div id="arc" style="margin-top:8px"></div></div>
+    </div>
+    <details><summary>Какие API и ответы вызывает этот экран</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="tbl" id="alltbl"><tr><th>Дата раскрытия</th><th>Компания</th><th>Вид</th><th>Слово из заголовка 3-й версии</th><th>CAR</th><th>Оценка t</th><th>Оценка</th></tr></table></div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">Раздел для проверки ИИ</p>
+    <h2 style="margin-top:0">Почему «переход к убытку» и при этом «нейтрально»?</h2>
+    <p>В таблице посмотрите на Мирсоджэ (условно). Заголовок 3-й версии: «переход к убытку по чистой прибыли», но оценка нейтральная (t = −1,39). У Нури Био (условно) результаты — хорошая новость, но оценка 2,15 едва превышает порог 1,96.</p>
+    <div class="talk" data-talk='[["jupanbot","think","적자전환이면 무조건 배드 뉴스 아니었어요? 판별기가 고장 난 것 같은데요."],["fruitfly","explain","순손실은 0.9억원뿐이고 매출·영업이익은 늘었지. 시장은 제목의 낱말보다 내용을 봤을 수 있어."],["doctor","explain","두 가지를 함께 확인하는 습관이 중요해요. 기사 낱말이 주는 인상과 시장 반응이 다르면 둘 중 하나를 다시 봐야 해요. 그리고 2.15처럼 기준선 바로 위의 값은 「굿」이라고 단정하기보다 「약한 굿」으로 읽는 편이 안전합니다."]]'></div>
+    <p>Оценка t показывает только, насколько сильно это было по сравнению с обычными колебаниями, и не говорит, хороша ли компания.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">Описание API</p>
+  <h2>Адреса</h2>
+  <p class="desc">Каждый запрос <code>/api/</code> требует заголовок <code>X-API-Key</code> или параметр <code>key</code> (демонстрационный ключ <code>demo-key-bigkinds</code>). Без ключа сервер вернёт 401.</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>Запрос</th><th>Что возвращается</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>6 условных компаний (рынок, размер, отрасль)</td></tr>
+    <tr><td>GET /api/v1/disclosures?code=</td><td>Список примеров раскрытий</td></tr>
+    <tr><td>GET /api/v1/learn?n=</td><td>Результаты, выученные на n примерах статей (порядок пунктов, единицы, границы слов, шаблоны заголовков)</td></tr>
+    <tr><td>GET /api/v1/articles/{id}?version=1|2|3</td><td>Статьи, диаграммы и список ошибок бота этой версии</td></tr>
+    <tr><td>GET /api/v1/articles/{id}/versions</td><td>Все три версии сразу</td></tr>
+    <tr><td>GET /api/v1/curation/groups</td><td>Пять групп раскрытий</td></tr>
+    <tr><td>GET /api/v1/curation/{id}</td><td>Функция 1 · набор материалов для статьи</td></tr>
+    <tr><td>GET /api/v1/goodbad · /api/v1/goodbad/{id}</td><td>Функция 2 · оценка хорошо/плохо (все раскрытия · одно и аномальная доходность по дням)</td></tr>
+    <tr><td>GET /api/v1/prices/{code}?days=</td><td>Дневные котировки</td></tr>
+  </table></div>
+  <details><summary>Пример ответа (функция 1)</summary><pre class="code">{
+ "group": "실적발표", "item": "사업 실적",
+ "facts": [{"field": "영업이익", "cur_text": "23.1억원", "word": "흑자전환"}, …],
+ "compare": {"what": "영업이익률(영업이익 ÷ 매출액)", "mine": 12.5, "peer_avg": 9.5},
+ "market": {"close": 27025, "change_pct": 5.58, "volume_x5d": 4.87},
+ "goodbad": {"label": "GOOD", "car": 4.941, "t": 2.15},
+ "suggested_headline": "누리바이오(가상), 3분기 영업이익 흑자전환… 23.1억원"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Тест</p>
+  <h2>Подведём итоги в трёх вопросах</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. После раскрытия бумага выросла на 3%, а рынок по модели предсказал 2%. Какова аномальная доходность?</p>
+      <button>3%</button><button>1%</button><button>5%</button>
+      <p class="ex" hidden>Фактические 3% − ожидаемые 2% = 1% — это сдвиг сверх нормы из-за раскрытия.</p></div>
+    <div class="q" data-answer="2"><p>2. У бумаги β = 1,2. Насколько она обычно вырастет, если рынок вырастет на 1%?</p>
+      <button>0.2%</button><button>1%</button><button>1.2%</button>
+      <p class="ex" hidden>β — наклон прямой. 1,2 × 1% = 1,2%.</p></div>
+    <div class="q" data-answer="0"><p>3. Оценка t = −1,39. Что это значит?</p>
+      <button>Нейтрально — в пределах обычных колебаний</button><button>Плохая новость</button><button>Хорошая новость</button>
+      <p class="ex" hidden>Больше −1,96 и меньше +1,96, значит нейтрально.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Исторические записи</p>
+  <h2>Робожурналист теперь помогает журналисту</h2>
+  <p class="desc">Ниже перенесено только то, что можно публиковать из материалов презентации 2017 года о применении BigKinds.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Пункт</th><th>Исторические записи</th></tr>
+    <tr><td>Направление сервиса</td><td>Предоставление API для журналистов на основе накопленных данных. Быстрая доставка разнообразных данных для статей по заказу</td></tr>
+    <tr><td>Источники данных</td><td>Открытый API KOSCOM, электронное раскрытие DART (FSS), раскрытия биржи KIND, данные о венчурном рынке, новости</td></tr>
+    <tr><td>Функция 1</td><td>Курирование данных для биржевых статей: отчёты о результатах · структура владения · изменения инвестиций и капитала · важные события · хозяйственная деятельность</td></tr>
+    <tr><td>Функция 2</td><td>Определение хороших и плохих новостей: по изменению курса в момент раскрытия</td></tr>
+  </table></div>
+  <p class="src">Точные значения правил определения в открытых материалах того времени не сохранились, поэтому при повторной реализации использована широко применяемая рыночная модель и порог ±1,96.</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Самостоятельный запуск</p>
+  <h2>Запустите API-сервер на своём компьютере</h2>
+  <p class="desc">Нужен только Python 3.9 или новее. Дополнительно ничего устанавливать не нужно.</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot goodbad              # таблица оценок восьми раскрытий
+python -m newsbot serve --port 8170    # сервер API
+curl -H "X-API-Key: demo-key-bigkinds" http://localhost:8170/api/v1/curation/D20171101001
+python -m unittest discover -s tests   # тесты</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Индекс знаний</p>
+  <div class="kg"><span>#курированиеданных</span><span>#классификацияраскрытий</span><span>#исследованиесобытий</span><span>#рыночнаямодель</span><span>#аномальнаядоходность</span><span>#накопленнаяаномальнаядоходность</span><span>#бета</span><span>#стандартноеотклонение</span><span>#хорошаяплохаяновость</span><span>#APIдляжурналистов</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","재료 묶음 여덟 개, 배송 완료!"],["doctor","happy","여기까지가 2017년 사업의 결과물이에요. 마지막 편에서 그 뒤 이야기와 M-Robo를 소개할게요."]]'></div>
+<p><a href="../05_mrobo/">→ 05 · Результаты, дальнейшая история и M-Robo</a></p>
+</main>
+
+<footer><div class="wrap">Автор — Ан Сангсун (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo Co., Ltd.<br>
+Это воссоздание результата стартап-программы по новостным большим данным Корейского фонда содействия прессе 2017 года на основе исходного кода того времени. Все данные для компаний с пометкой (условно) — примеры и не являются инвестиционной рекомендацией.</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),cur=document.getElementById('cur'),gb=document.getElementById('gb'),arc=document.getElementById('arc'),raw=document.getElementById('raw');
+  var WORD={};
+  Promise.all([Lab.getJSON('../api/v1/disclosures.json'),Lab.getJSON('../api/v1/goodbad.json')]).then(function(r){
+    r[0].items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'Изменение доли':'Операционные результаты за 3-й квартал')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];sel.value=h||'D20171030001';
+    var tb=document.getElementById('alltbl');
+    Promise.all(r[1].items.map(function(j){return Lab.getJSON('../api/v1/curation/'+j.id+'.json');})).then(function(bs){
+      r[1].items.forEach(function(j,i){var b=bs[i],w=b.suggested_headline.match(/(급증|증가|소폭 증가|소폭 감소|감소|급감|흑자전환|적자전환|지속|늘려|줄여)/);
+        var tr=document.createElement('tr');[j.date,j.name,j.type==='STAKE'?'Доля':'Результаты',w?w[1]:'',(j.car>0?'+':'')+j.car.toFixed(2)+'%',j.t.toFixed(2)].forEach(function(t){tr.appendChild(Lab.el('td','',t));});
+        var td=document.createElement('td');td.appendChild(Lab.el('span','pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':''),j.label_ko));tr.appendChild(td);tb.appendChild(tr);});
+    });
+    sel.addEventListener('change',show);show();
+  }).catch(function(e){cur.textContent='Не удалось прочитать данные: '+e.message;});
+  function show(){
+    var id=sel.value;
+    Promise.all([Lab.getJSON('../api/v1/curation/'+id+'.json'),Lab.getJSON('../api/v1/goodbad/'+id+'.json')]).then(function(r){
+      var b=r[0],j=r[1],h='';
+      h+='<p><span class="pill ok">'+Lab.esc(b.group)+'</span> '+Lab.esc(b.item)+' · '+Lab.esc(b.company.market+' '+b.company.size+' · '+b.company.sector)+'</p>';
+      h+='<p><b>Рекомендуемый заголовок</b><br>'+Lab.esc(b.suggested_headline)+'</p><table class="tbl">';
+      b.facts.forEach(function(f){h+=f.field==='Доля'?'<tr><td>'+Lab.esc(f.holder+' ('+f.role+')')+'</td><td>'+f.before+'% → '+f.after+'% ('+(f.diff_pp>0?'+':'')+f.diff_pp+'%p, '+Lab.esc(f.reason)+')</td></tr>'
+        :'<tr><td>'+Lab.esc(f.field)+'</td><td>'+Lab.esc(f.cur_text)+' · '+(f.rate==null?'':Math.abs(f.rate)+'% ')+Lab.esc(f.word)+'</td></tr>';});
+      h+='</table>';
+      if(b.compare)h+='<p style="font-size:14px">'+Lab.esc(b.compare.what)+': эта компания '+b.compare.mine+'% · другие '+b.compare.peers+'компаний в среднем '+b.compare.peer_avg+'%</p>';
+      h+='<p style="font-size:14px">Курс на день раскрытия '+b.market.close.toLocaleString('ko-KR')+'вон ('+(b.market.change_pct>0?'+':'')+b.market.change_pct+'%), объём торгов в '+b.market.volume_x5d+'раза выше среднего за 5 дней</p>';
+      cur.innerHTML=h;
+      gb.innerHTML='<p style="font-size:20px;margin:0"><span class="pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':'')+'" style="font-size:16px">'+j.label_ko+'</span> Оценка t = '+j.t.toFixed(2)+'</p><p style="font-size:14px;margin:6px 0 0">CAR '+(j.car>0?'+':'')+j.car.toFixed(2)+'% · β '+j.beta+' · σ '+j.sigma+'% · порог '+Lab.esc(j.rule)+'</p>';
+      arc.innerHTML=Lab.barChart(j.path.map(function(p){return p.k===0?'В день':(p.k>0?'+':'')+p.k;}),j.path.map(function(p){return p.ar;}),{label:'Аномальная доходность по дням (%)',colors:j.path.map(function(p){return p.k>=0&&p.k<=2?(p.ar>=0?'#1f8a4c':'#c0392b'):'#b8c2d6';})})+'<p style="font-size:13px;color:var(--sub);margin:4px 0 0">Аномальная доходность по дням (%). Сумма жирных столбиков (от дня раскрытия до +2 дней) — это CAR</p>';
+      raw.textContent='GET /api/v1/curation/'+id+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(b,null,1);
+    }).catch(function(e){cur.textContent='Не удалось прочитать данные: '+e.message;});
+  }
+})();
+</script>
+</body>
+</html>

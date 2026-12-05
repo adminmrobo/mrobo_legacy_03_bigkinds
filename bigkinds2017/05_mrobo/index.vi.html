@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kết quả và câu chuyện sau đó, cùng M-Robo · BigKinds 2017</title>
+<meta name="description" content="Results of the 2017 news big data project, the story that followed with StockBot and Money-Robo, and an introduction to M-Robo Co., Ltd. Translated from the Money-Robo introduction page as the source.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Kết quả và câu chuyện sau đó, cùng M-Robo">
+<meta property="og:description" content="Make Data Talk — Từ bot công bố thông tin nguyên mẫu đến robot phóng viên chứng khoán StockBot">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_05.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Kết quả và câu chuyện sau đó, cùng M-Robo · BigKinds 2017">
+<meta name="dc.title" content="Kết quả và câu chuyện sau đó, cùng M-Robo · BigKinds 2017">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="M-Robo Legacy 03 · Dự án hỗ trợ khởi nghiệp dữ liệu lớn tin tức">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 05 M-Robo</b>
+<nav><a href="#summary">Tóm tắt 3 dòng</a><a href="#performance">Kết quả 2017</a><a href="#future">Kế hoạch tiếp theo</a><a href="#after">Câu chuyện sau đó</a><a href="#mrobo">Giới thiệu M-Robo</a><a href="#source">Nguồn</a><a href="#go">Đến M-Robo</a><a href="../">← Mục lục</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">05 · Business Performance &amp; Future</span>
+  <h1>Kết quả và câu chuyện sau đó<br>cùng Make Data Talk, M-Robo</h1>
+  <p class="lead">Robot phóng viên học được từ dự án dữ liệu lớn tin tức năm 2017 đã trở thành « StockBot » cung cấp bài viết chứng khoán cho báo thật vào năm sau. Phần cuối giới thiệu con đường đó và công ty M-Robo.</p>
+  <img class="cover" src="img/cover_05.webp" alt="Sáu thành viên phòng thí nghiệm cùng nhìn bảng tin tức điện tử của thành phố" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:happy" alt="Tiến sĩ"><img data-crew="haru:cheer" alt="Trợ lý Haru"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="fruitfly:happy" alt="Nhà nghiên cứu Ruồi giấm"><img data-crew="sia:cheer" alt="Thực tập sinh Sia"><img data-crew="moa:cheer" alt="Thực tập sinh Moa"></div>
+  <p class="note-origin">The 2017 results and next plans are summarized from the M-Robo Co., Ltd. BIG KINDS use case presentation, and the later story and company introduction from the <a href="https://money-robo.com/home/money-robo-intro/">Money-Robo introduction page</a>. Sources are cited in each box and in the <a href="#source">Sources</a> section at the bottom. Personal information such as the names and contacts of team members, addresses and phone numbers, and project budget details are not included.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Nếu bạn mới đến — trang này trong 3 dòng</b>
+    <ol>
+      <li><b>Nội dung:</b> Hai kết quả của dự án 2017 và kế hoạch tiếp theo, cùng con đường robot phóng viên đã đi sau đó.</li>
+      <li><b>Vì sao quan trọng:</b> Cho thấy công nghệ của các phần 01~04 không dừng ở thử nghiệm mà đã dẫn đến dịch vụ thực tế (cung cấp tin cho Kukmin Ilbo và Naver News).</li>
+      <li><b>Trong công việc:</b> Qua ghi chép của một công ty, có thể thấy cách làm nhỏ trước, nghe ý kiến hiện trường rồi sửa (MVP, sản phẩm tối thiểu khả dụng) dẫn tới thương mại hóa như thế nào.</li>
+    </ol>
+    <details><summary>Giải thích viết tắt tiếng Anh</summary>
+      <p>MVP = sản phẩm tối thiểu khả dụng (sản phẩm đầu tiên chỉ có chức năng cần thiết) · Pivoting = đổi hướng kinh doanh · IP = quyền sở hữu trí tuệ (bằng sáng chế, nhãn hiệu…) · ISO = Tổ chức Tiêu chuẩn hóa Quốc tế</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="performance">
+  <p class="kicker">Kết quả 2017</p>
+  <h2>Trình bày case study chất lượng dữ liệu công cộng, và vươn ra nước ngoài</h2>
+  <div class="talk" data-talk='[["moa","explain","발표 자료 마지막에 성과가 두 가지 적혀 있어요. 11월과 12월이에요."],["doctor","explain","공시 같은 공공데이터를 기사로 바꾸다 보면 데이터의 오류를 많이 만나요. 그 경험을 국제 표준 회의에서 사례로 나눈 거예요."]]'></div>
+  <div class="grid2">
+    <div class="box"><b>Tháng 11/2017 · Trình bày case study cải thiện chất lượng dữ liệu công cộng</b><p>Tại sự kiện « Chất lượng dữ liệu » của tiểu ban dữ liệu công nghiệp thuộc Tổ chức Tiêu chuẩn hóa Quốc tế (ISO), đã trình bày các vấn đề chất lượng gặp phải khi sử dụng dữ liệu công cộng và các case study cải thiện. Đây là câu chuyện tiếp nối danh sách lỗi của bot thế hệ 1 ở phần 03.</p></div>
+    <div class="box"><b>Tháng 12/2017 · Được chọn vào Fintech Roadshow 2017 Malaysia</b><p>Selected for the Korea-Malaysia Fintech Roadshow hosted by KOTRA and the Korea Fintech Support Center, and presented at Demo Day (2017.12.01).</p></div>
+  </div>
+  <p class="src">Source: M-Robo Co., Ltd. BIG KINDS use case presentation (2017), "Business Performance" · Roadshow dates from the event history under "Global Service" on the Money-Robo introduction page</p>
+</section>
+
+<section class="blk" id="future">
+  <p class="kicker">Kế hoạch tiếp theo lúc đó</p>
+  <h2>Robot phóng viên bắt tay với chatbot</h2>
+  <div class="talk" data-talk='[["doctor","explain","발표 자료의 마지막 계획은 챗봇이었어요. 로봇기자가 쓴 기사를 파트너 은행의 챗봇과 로보어드바이저에 연결하는 것."],["haru","think","챗봇에게 「오늘 내 종목 소식」을 물으면 로봇기자가 쓴 기사가 오는 거네요?"],["fruitfly","think","04편 API가 그 연결 고리야. 재료 묶음과 굿/배드 판정을 챗봇이 받아 가는 거지."]]'></div>
+  <div class="flow">
+    <a href="../03_newsbot/"><b>Robot phóng viên</b>Công bố thông tin thành bài báo</a>
+    <a href="../04_api/"><b>API</b>Giao nguyên liệu và kết luận</a>
+    <a href="#future"><b>Chatbot·Robo-advisor</b>Chuyển đến nhà đầu tư qua hội thoại</a>
+  </div>
+  <p class="src">Source: M-Robo Co., Ltd. BIG KINDS use case presentation (2017), "Future: Chat-Bot Service" — a chatbot with partner Woori Bank, planned to collaborate with the robo-advisor. Selected for and moved into the Woori Bank Wibee Fintech Lab, 2nd cohort, in the same year (2017.07–2019.03, "Partnership" on the Money-Robo introduction page).</p>
+</section>
+
+<section class="blk" id="after">
+  <p class="kicker">Câu chuyện sau đó</p>
+  <h2>Bot công bố thông tin → bot tin tức → bot bài báo chứng khoán, và StockBot</h2>
+  <p class="desc">Dưới đây là phần phòng thí nghiệm tóm lược nội dung của trang giới thiệu Money-Robo.</p>
+  <div class="tl">
+    <p><b>2015.11</b> Project idea started. Won the innovation award (2nd place) with a prototype disclosure bot at the MK Media Tone contest</p>
+    <p><b>2016</b> Hoàn thành phát triển nguyên mẫu (bot công bố thông tin)</p>
+    <p><b>2017</b> First pivot — news bot. Selected for the Korea Press Foundation News Big Data Startup (2017.05~12), the KISA FinTech API development support program (2017.06~12), and the Startup Leading University program (2017.06~2018.03)</p>
+    <p><b>2018</b> Pivoting lần 2 — bot bài báo chứng khoán. Tháng 7 ra mắt robot phóng viên chứng khoán « StockBot », phục vụ qua trang web Kukmin Ilbo và Naver News</p>
+    <p><b>2019</b> Giải nhất Smart MediaX Jeonju (hạng 1), lọt top chung kết Smart MediaX Camp</p>
+    <p><b>2020</b> Patent "Apparatus and Method for Generating Stock News Articles" registered (No. 10-2135712, 2020.07.14)</p>
+    <p><b>2021.07.31</b> Cumulative 43,129 articles sent</p>
+    <p><b>2022</b> Làm mới toàn bộ báo mạng tự thân Money-Robo</p>
+  </div>
+  <div class="kpi" style="margin-top:16px"><div><b>40+ bài</b><span>Trung bình StockBot mỗi ngày</span></div><div><b>Hơn 1.000 bài</b><span>Bài phân tích kết quả kinh doanh thời điểm công bố kết quả</span></div><div><b>43,129</b><span>Cumulative deliveries as of 2021.07.31</span></div></div>
+  <div class="talk" data-talk='[["jupanbot","cheer","하루 40건이면 01편 계산기의 사람 기자 5명 몫이네요!"],["fruitfly","think","실적 시즌 1,000여 건은 사람이면 몇 명이 필요할지 01편에서 넣어 봐."],["doctor","happy","01편에서 정한 문제, 중소형주까지 기사를 쓰는 일이 실제로 이렇게 풀렸어요."]]'></div>
+  <p class="src">Nguồn: các mục « Project #1 Money-Robo », « Product: Stock Bot », « Giai đoạn phát triển (pivoting) », « Service », « Awards », « R&amp;D và hỗ trợ dự án », « IP » của trang giới thiệu Money-Robo (<a href="https://money-robo.com/home/money-robo-intro/">money-robo.com/home/money-robo-intro</a>)</p>
+</section>
+
+<section class="blk" id="mrobo">
+  <p class="kicker">Giới thiệu M-Robo</p>
+  <h2>Make Data Talk — Công ty làm cho dữ liệu cất tiếng nói</h2>
+  <div class="grid2">
+    <div class="box why"><h3>Đây là công ty như thế nào</h3>
+      <p>M-Robo Co., Ltd. started as an in-house venture of Maeil Media Group and became an independent media company as a separate corporation. Its mission is "Make Data Talk": turning data into content quickly and easily.</p>
+      <p>Công ty tiếp tục các dự án giúp việc làm nội dung tin tức dễ dàng hơn nhờ dữ liệu lớn, công nghệ tự động hóa và trí tuệ nhân tạo. Các dịch vụ tiêu biểu là robot phóng viên chứng khoán StockBot và báo mạng Money-Robo.</p></div>
+    <div class="box"><h3>Robot báo chí là gì</h3>
+      <p>Là công nghệ tự động viết bài báo bằng thuật toán máy tính. Tự động hóa toàn bộ quy trình làm tin: khám phá dữ liệu → chọn sự kiện làm bài → viết → gửi → phân phối.</p>
+      <p>Xét về tự động hóa công việc có thể so với RPA (tự động hóa công việc lặp lại), nhưng nếu RPA tập trung vào quy trình nghiệp vụ, robot báo chí bao quát toàn bộ từ làm bài đến cung cấp bài.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><h3>Cách làm — Lean</h3>
+      <p>① Làm trước sản phẩm tối thiểu khả dụng (MVP) ② Chốt lưu đồ dịch vụ ③ Tinh chỉnh khái niệm qua phỏng vấn phóng viên chứng khoán tại hiện trường ④ Phản hồi để hoàn thiện phiên bản thương mại cuối. Quy trình 1 → 2 → 3 của các phần 01~04 chính là cách làm này.</p></div>
+    <div class="box"><h3>Sở hữu trí tuệ</h3>
+      <p>Đăng ký bằng sáng chế robot báo chí « Thiết bị và phương pháp tạo bài báo chứng khoán » (số 10-2135712). Năm 2017 đã nộp « Phương pháp và thiết bị curation thông tin đầu tư dùng robot báo chí » (ý tưởng giống phần 04 curation). Đã đăng ký nhãn hiệu M-Robo, Money-Robo.</p></div>
+  </div>
+  <p class="src">Nguồn: tóm lược các mục « Project #1 Money-Robo », « Concept », « Phương thức phát triển dịch vụ (Lean) », « IP » của trang giới thiệu Money-Robo (<a href="https://money-robo.com/home/money-robo-intro/">money-robo.com/home/money-robo-intro</a>). Không đưa hình ảnh và video gốc vào.</p>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">Góc phán đoán AI</p>
+    <h2 style="margin-top:0">« 43.129 bài đã gửi » cho biết điều gì</h2>
+    <div class="talk" data-talk='[["jupanbot","cheer","4만 건이 넘으면 대성공이죠! 숫자가 크니까요!"],["fruitfly","think","건수는 「많이 썼다」만 말해. 몇 명이 읽었는지, 틀린 기사는 몇 건이었는지는 이 숫자에 없어."],["doctor","explain","좋은 습관이에요. 성과 숫자를 볼 때는 「이 숫자가 재지 않는 것은 무엇인가」를 함께 물어보세요. 자동 기사라면 정확도와 독자 반응이 함께 봐야 할 숫자예요."]]'></div>
+  </div>
+</section>
+
+<section class="blk" id="source">
+  <p class="kicker">Nguồn</p>
+  <h2>Tài liệu mà chuỗi bài này dựa vào</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Tài liệu</th><th>Nơi đưa ra</th><th>Ghi chú</th></tr>
+    <tr><td>M-Robo Co., Ltd., BIG KINDS use case presentation (2017, p. 23)</td><td>Toàn bộ phần 01~05</td><td>Không đưa tên và email người phụ trách, kinh nghiệm thành viên nhóm, thông tin cá nhân</td></tr>
+    <tr><td>Giới thiệu Money-Robo — <a href="https://money-robo.com/home/money-robo-intro/">https://money-robo.com/home/money-robo-intro/</a></td><td>Phần 05 câu chuyện sau đó·giới thiệu M-Robo, lịch trình phần 02</td><td>Phòng thí nghiệm tóm lược. Không đưa tên nhân sự, địa chỉ, số điện thoại</td></tr>
+    <tr><td>Mã nguồn tái hiện — <a href="https://github.com/adminmrobo/mrobo_legacy_03_bigkinds/tree/main/bigkinds2017">GitHub</a></td><td>Thực hành các phần 02~04</td><td>Tái hiện dựa trên mã nguồn lúc đó. Công ty giả định và bài báo ví dụ</td></tr>
+  </table></div>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Chỉ mục tri thức</p>
+  <div class="kg"><span>#M-Robo</span><span>#MakeDataTalk</span><span>#StockBot</span><span>#Money-Robo</span><span>#RobotBáoChí</span><span>#MVP</span><span>#Pivoting</span><span>#Chatbot</span><span>#Robo-advisor</span><span>#DữLiệuLớnTinTức</span></div>
+</section>
+
+<section class="blk" id="go">
+  <div class="box" style="text-align:center">
+    <div class="talk" data-talk='[["haru","cheer","다섯 편 끝! 지금의 M-Robo는 어떤 모습인지 보러 가요."],["doctor","happy","끝까지 함께해 주셔서 고마워요. 아래 버튼으로 M-Robo 사이트로 이동합니다."]]' style="text-align:left"></div>
+    <a class="gobtn" href="https://www.m-robo.com/">Đến trang M-Robo → www.m-robo.com</a>
+    <p style="font-size:14px;color:var(--sub);margin:10px 0 0">Có thể xem dịch vụ robot phóng viên chứng khoán tại <a href="https://money-robo.com/">Money-Robo</a>.</p>
+  </div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, đối chiếu sinh học, luận điểm và câu hỏi mở xuất hiện trên trang này. Tìm kiếm, bấm mục để xem quan hệ láng giềng, và bấm "Xem giải thích" để quay về phần chính.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "bigkinds2017__05_mrobo__index", "nodes": [{"id": "lab:concept/fintech", "type": "Concept", "label": {"ko": "핀테크", "en": "fintech", "vi": "Fintech"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#performance", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.", "vi": "Sự kết hợp giữa tài chính và công nghệ. Kinh doanh đưa dịch vụ tài chính lên internet·mobile và vận hành bằng dữ liệu."}}, {"id": "lab:concept/open-data", "type": "Concept", "label": {"ko": "공공데이터", "en": "open government data", "vi": "Dữ liệu công cộng"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#performance", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "공공기관이 공개한 데이터. 공공데이터포털, 상권정보, DART 등.", "vi": "Dữ liệu cơ quan nhà nước công khai. Ví dụ: cổng dữ liệu công cộng, thông tin thương quyền, DART."}}, {"id": "lab:concept/data-quality-3", "type": "Concept", "label": {"ko": "데이터 품질(정확성·완전성·일관성)", "en": "data quality (accuracy, completeness, consistency)", "vi": "Chất lượng dữ liệu (chính xác·đầy đủ·nhất quán)"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#performance", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "수집한 데이터가 정확하고, 빠짐없고, 서로 모순 없는 정도.", "vi": "Mức độ dữ liệu thu thập được chính xác, không thiếu sót và không mâu thuẫn với nhau."}}, {"id": "lab:concept/robo-advisor", "type": "Term", "label": {"ko": "로보어드바이저", "en": "robo-advisor", "vi": "Robo-advisor"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#future", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "알고리즘으로 투자 자문·운용을 자동화한 서비스. 교안 표기는 로보어드바이져.", "vi": "A service that automates investment advisory and management with algorithms. Written as \"robo-advisor\" in the course materials."}}, {"id": "lab:method/standardization", "type": "Method", "label": {"ko": "표준화", "en": "standardization", "vi": "Chuẩn hóa"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#summary", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "길이와 무게처럼 크기가 다른 값을 같은 기준으로 맞춰 거리 기반 분류에 쓰는 처리이다.", "vi": "Là xử lý đưa các giá trị có độ lớn khác nhau, như chiều dài và khối lượng, về cùng một tiêu chuẩn để dùng cho phân loại dựa trên khoảng cách."}}, {"id": "lab:topic/fintech-data", "type": "Topic", "label": {"ko": "금융 데이터 분석", "en": "Financial data analytics", "vi": "Phân tích dữ liệu tài chính"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/etl-elt", "type": "Topic", "label": {"ko": "ETL·ELT", "en": "ETL and ELT"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/data-cleaning", "type": "Topic", "label": {"ko": "데이터 정제·결측치", "en": "Data cleaning and missing values", "vi": "Làm sạch dữ liệu·giá trị thiếu"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/robo-advisor", "type": "Topic", "label": {"ko": "로보어드바이저", "en": "Robo-advisors", "vi": "Robo-advisor"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering", "vi": "Kỹ thuật đặc trưng"}, "page": "bigkinds2017__05_mrobo__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/fintech", "p": "lab:broader", "o": "lab:topic/fintech-data", "anchor": "#performance", "confidence": "medium"}, {"s": "lab:concept/open-data", "p": "lab:broader", "o": "lab:topic/etl-elt", "anchor": "#performance", "confidence": "medium"}, {"s": "lab:concept/data-quality-3", "p": "lab:broader", "o": "lab:topic/data-cleaning", "anchor": "#performance", "confidence": "medium"}, {"s": "lab:concept/robo-advisor", "p": "lab:broader", "o": "lab:topic/robo-advisor", "anchor": "#future", "confidence": "medium"}, {"s": "lab:method/standardization", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#summary", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"성과와 그 뒤 이야기, 그리고 M-Robo · 빅카인즈 2017","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업","schema:about":[{"@id":"lab:concept/fintech"},{"@id":"lab:concept/open-data"},{"@id":"lab:concept/data-quality-3"},{"@id":"lab:concept/robo-advisor"},{"@id":"lab:method/standardization"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/fintech","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"핀테크","@language":"ko"},{"@value":"fintech","@language":"en"}],"skos:definition":[{"@value":"금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#performance","lab:broader":[{"@id":"lab:topic/fintech-data"}],"skos:broader":[{"@id":"lab:topic/fintech-data"}]},{"@id":"lab:concept/open-data","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"공공데이터","@language":"ko"},{"@value":"open government data","@language":"en"}],"skos:definition":[{"@value":"공공기관이 공개한 데이터. 공공데이터포털, 상권정보, DART 등.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#performance","lab:broader":[{"@id":"lab:topic/etl-elt"}],"skos:broader":[{"@id":"lab:topic/etl-elt"}]},{"@id":"lab:concept/data-quality-3","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 품질(정확성·완전성·일관성)","@language":"ko"},{"@value":"data quality (accuracy, completeness, consistency)","@language":"en"}],"skos:definition":[{"@value":"수집한 데이터가 정확하고, 빠짐없고, 서로 모순 없는 정도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#performance","lab:broader":[{"@id":"lab:topic/data-cleaning"}],"skos:broader":[{"@id":"lab:topic/data-cleaning"}]},{"@id":"lab:concept/robo-advisor","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"로보어드바이저","@language":"ko"},{"@value":"robo-advisor","@language":"en"}],"skos:definition":[{"@value":"알고리즘으로 투자 자문·운용을 자동화한 서비스. 교안 표기는 로보어드바이져.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#future","lab:broader":[{"@id":"lab:topic/robo-advisor"}],"skos:broader":[{"@id":"lab:topic/robo-advisor"}]},{"@id":"lab:method/standardization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"표준화","@language":"ko"},{"@value":"standardization","@language":"en"}],"skos:definition":[{"@value":"길이와 무게처럼 크기가 다른 값을 같은 기준으로 맞춰 거리 기반 분류에 쓰는 처리이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#summary","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:topic/fintech-data","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"금융 데이터 분석","@language":"ko"},{"@value":"Financial data analytics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#kg"},{"@id":"lab:topic/etl-elt","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"ETL·ELT","@language":"ko"},{"@value":"ETL and ELT","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#kg"},{"@id":"lab:topic/data-cleaning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 정제·결측치","@language":"ko"},{"@value":"Data cleaning and missing values","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#kg"},{"@id":"lab:topic/robo-advisor","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"로보어드바이저","@language":"ko"},{"@value":"Robo-advisors","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__05_mrobo__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Kết quả và câu chuyện sau đó, cùng M-Robo · BigKinds 2017", "number": "05", "series": "M-Robo Legacy 03 · Dự án hỗ trợ khởi nghiệp dữ liệu lớn tin tức", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/fintech", "lab:concept/open-data", "lab:concept/data-quality-3", "lab:concept/robo-advisor", "lab:method/standardization"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/05_mrobo/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Kết quả và câu chuyện sau đó, cùng M-Robo · BigKinds 2017. M-Robo Legacy 03 · Dự án hỗ trợ khởi nghiệp dữ liệu lớn tin tức, v1.1.", "title_ko": "성과와 그 뒤 이야기, 그리고 M-Robo · 빅카인즈 2017", "series_ko": "M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업", "suggestedCitation_ko": "안상선 (2026). 성과와 그 뒤 이야기, 그리고 M-Robo · 빅카인즈 2017. M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Written by Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo Co., Ltd.<br>
+The company and service introduction is summarized from the Money-Robo introduction page (https://money-robo.com/home/money-robo-intro/) as the source.</div></footer>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

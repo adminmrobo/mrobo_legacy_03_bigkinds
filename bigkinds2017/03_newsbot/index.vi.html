@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot tin tức chứng khoán thế hệ 1·2·3 — Robot phóng viên lớn lên nhờ học bài báo · BigKinds 2017</title>
+<meta name="description" content="Giới thiệu dịch vụ để trực tiếp so sánh cách bot tin tức chứng khoán thế hệ 1, 2, 3 viết cùng một công bố. Được làm lại dựa trên mã nguồn năm 2017.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Bot tin tức chứng khoán thế hệ 1·2·3 — Robot phóng viên lớn lên nhờ học bài báo">
+<meta property="og:description" content="Từ lỗi ngữ pháp và lỗi biểu đồ đến hình thức bài báo chứng khoán thực tế">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_03.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 03 Bot tin tức</b>
+<nav><a href="#summary">Tóm tắt 3 dòng</a><a href="#flow">Bức tranh lớn</a><a href="#v1">Thế hệ 1</a><a href="#v2">Thế hệ 2</a><a href="#v3">Thế hệ 3</a><a href="#stake">Bài về cổ phần</a><a href="#demo">So sánh trực tiếp</a><a href="#quiz">Câu hỏi</a><a href="../">← Mục lục</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">03 · M-Robo News Bot</span>
+  <h1>Bot tin tức chứng khoán thế hệ 1·2·3<br>Robot phóng viên từng viết sai đã viết được bài báo</h1>
+  <p class="lead">Giao cùng một công bố cho bot thế hệ 1, 2 và 3. Trước khi học, trợ từ và biểu đồ lộn xộn; sau khi học, bài có hình dạng bài báo chứng khoán thực tế.</p>
+  <img class="cover" src="img/cover_03.webp" alt="Ba thế hệ robot phóng viên từ thân bài cũ kỹ của thế hệ 1 đến thân bài gọn gàng của thế hệ 3" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Tiến sĩ"><img data-crew="haru:think" alt="Trợ lý Haru"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="fruitfly:think" alt="Nhà nghiên cứu Ruồi giấm"><img data-crew="sia:happy" alt="Thực tập sinh Sia"><img data-crew="moa:explain" alt="Thực tập sinh Moa"></div>
+  <p class="note-origin">이 서비스는 (주)M-Robo가 2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업에서 만든 증권뉴스 봇을 소개합니다. <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>이며, 공시와 시세는 이름 끝에 (가상)을 붙인 가상 기업의 예시 값입니다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Nếu bạn mới đến — trang này trong 3 dòng</b>
+    <ol>
+      <li><b>Nội dung:</b> Robot phóng viên chuyển công bố kết quả kinh doanh thành bài báo đã tiến bộ thế nào từ thế hệ 1 → 2 → 3.</li>
+      <li><b>Vì sao quan trọng:</b> Dù số đúng, nếu câu và biểu đồ sai thì độc giả không tin bài báo. "Tính đúng" và "diễn đạt đúng" là hai vấn đề khác nhau.</li>
+      <li><b>Trong công việc:</b> Trước khi đăng bài tạo tự động, cần kiểm tra gì? Danh sách lỗi theo từng thế hệ chính là danh mục kiểm tra.</li>
+    </ol>
+    <p style="margin:10px 0 0">Bạn có thể đọc đến cuối mà không cần biết code hay công thức.</p>
+    <details><summary>Giải thích viết tắt tiếng Anh</summary>
+      <p>DART = hệ thống công bố điện tử của Cơ quan Giám sát Tài chính · API = cửa giao tiếp để chương trình trao đổi dữ liệu · %p (điểm phần trăm) = hiệu của các phần trăm · CAR = tỉ suất lợi nhuận bất thường tích lũy (trình bày ở phần 04)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Nhân vật</p>
+  <h2>Thành viên phòng thí nghiệm hôm nay</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Tiến sĩ</b><span>Người phụ trách phòng thí nghiệm và hướng dẫn. Bắt đầu bằng "vì sao sửa như vậy".</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Trợ lý Haru</b><span>Hay gặp khó với công thức nhưng luôn hỏi đến cùng. Thay mặt bạn đặt câu hỏi.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>Đàn em của bot tin tức chứng khoán cũ. Tính nhanh nhưng vội kết luận.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Nhà nghiên cứu Ruồi giấm</b><span>Phụ trách nghi ngờ con số. Câu cửa miệng là "Thử bấm cái này xem".</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Thực tập sinh Sia</b><span>Phụ trách tìm bản gốc công bố thông tin và mở song song bên cạnh. Đối chiếu con số bot viết với bản gốc.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Thực tập sinh Moa</b><span>Phụ trách ghi chép, gom lỗi xuất hiện ở mỗi phiên bản. Danh sách lỗi chính là sổ tay của Moa.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Vì sao chia thành nhiều phiên bản</p>
+  <h2>Không có robot phóng viên hoàn chỉnh chỉ trong một lần</h2>
+  <div class="talk" data-talk='[["doctor","explain","회사 실적이 공시되면 기자는 몇 분 안에 기사를 써야 해요. 로봇에게 맡기면 무엇부터 틀릴까요?"],["jupanbot","cheer","계산은 제가 틀릴 리 없죠! 숫자만 맞으면 기사도 맞는 거 아닌가요?"],["sia","think","원문을 옆에 펴 두고 비교해 볼게요. 숫자는 맞는데 문장이 이상한 경우가 꽤 있어요."],["doctor","calm","그래서 당시에도 한 번에 완성하지 않았어요. 학습 전·중반·후로 나눠 고쳤고, 그 과정이 이 페이지의 세 단계입니다."]]'></div>
+  <div class="daily">
+    <div><b>Trong đời thường</b>Như người mới học nấu ăn: đong nguyên liệu thì chính xác, nhưng thứ tự và cách bày biện thì lộn xộn.</div>
+    <div><b>증권 현장에서는</b>「순이익 -540백만원 감소」 같은 문장 하나 때문에 독자가 회사가 좋아졌는지 나빠졌는지 헷갈리는 일</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Bức tranh lớn</p>
+  <h2>Sửa ba lần, mở rộng một lần</h2>
+  <p class="desc">Giới hạn của phiên bản trước trở thành lý do cho phiên bản sau. Những điều học từ tin tức BigKinds ở số 02 đã được đưa vào bản 2 và 3.</p>
+  <div class="flow">
+    <a href="#v1"><b>① Phiên bản 1 · Trước học</b>Bot tin nhắn Twitter, lỗi ngữ pháp và biểu đồ</a>
+    <a href="#v2"><b>② Phiên bản 2 · Giữa học</b>Sửa trợ từ, đơn vị, dấu và trục</a>
+    <a href="#v3"><b>③ Phiên bản 3 · Sau học</b>Định dạng tin chứng khoán thực tế</a>
+    <a href="#stake"><b>④ Mở rộng bản 3</b>Tin công bố thay đổi tỷ lệ sở hữu</a>
+  </div>
+  <p class="src">Khái niệm trước → <a href="../02_teacher/">02 Học viết tin với BigKinds</a> → trang này → khái niệm tiếp theo <a href="../04_api/">04 API cho phóng viên</a></p>
+</section>
+
+<section class="step" id="v1">
+  <h3 class="t">① Phiên bản 1 — Bot tin tức Twitter ghép số thẳng vào câu</h3><span class="chip">Cách làm: điền số vào câu đã định sẵn</span>
+  <div class="talk" data-talk='[["doctor","explain","1차 봇은 공시 표에서 숫자를 꺼내 정해 둔 문장에 그대로 끼웠어요. 다온식품(가상) 공시를 넣으면 이렇게 나옵니다."],["haru","think","「다온식품(가상)은(는) … 순이익은 전년대비 -540백만원을 감소하였고」… 줄었다는 건지 늘었다는 건지 모르겠어요."],["moa","explain","오류를 모아 보면 다섯 종류예요. 조사 두 개 적기, 어색한 서술어, 백만 원 단위, 부호 두 번 뒤집기, 그리고 그래프."]]'></div>
+  <figure class="scene"><img src="img/s03_v1errors.webp" alt="Moa ghi lỗi trong bài của bot 1 vào sổ, cùng nhà nghiên cứu Ruồi giấm" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Moa ghi lỗi trong bài của bot 1 vào sổ, cùng nhà nghiên cứu Ruồi giấm</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao lại sai như vậy</h3>
+      <p>1차 봇은 기사를 한 편도 읽어 보지 않은 상태였습니다. 받침을 모르니 「은(는)」을 둘 다 적었고, 숫자를 계산한 그대로(음수 포함) 문장에 넣었습니다.</p>
+      <p>Biểu đồ cũng có vấn đề: trục tung của biểu đồ cột không bắt đầu từ 0 nên khác biệt nhỏ trông rất lớn, và dữ liệu không phải phần chia của một tổng (như doanh thu và lợi nhuận) lại được vẽ bằng biểu đồ tròn.</p>
+      <p class="easy">Nói đơn giản: chép chính tả đúng nhưng chưa học cách viết cách và đúng chính tả</p></div>
+    <div class="box math"><h3>Trợ lý không giỏi công thức sẽ hỏi thay bạn</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>「-540백만원을 감소」가 왜 틀린 거예요? 계산은 맞다면서요.</div></div>
+      <span class="f">Chênh lệch = giá trị hiện tại − giá trị trước = 220 − 760 = −540 (triệu won)</span>
+      <table><tr><th>thành phần</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>−540</td><td>「마이너스 540」. 지난해보다 540백만 원 줄었다는 뜻이 이미 들어 있다</td></tr>
+        <tr><td>giảm</td><td>"Giảm". Nói hướng thêm một lần nữa</td></tr>
+        <tr><td>−(−)</td><td>Thêm "giảm" vào số âm sẽ thành "cái đã giảm lại giảm", tức là có thể bị đọc thành tăng</td></tr></table>
+      <p><b>Try it with numbers</b> Magnitude |−540| = 540, direction "decreased". Written separately, that becomes "net income decreased by 540 million won".</p>
+      <p class="easy">Nhìn theo toán học phổ thông: số âm và giá trị tuyệt đối. Tách độ lớn (giá trị tuyệt đối) và hướng (dấu)</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Hoặc giữ dấu trong số, hoặc nói hướng bằng chữ, chỉ được làm một trong hai thôi!</div></div>
+    </div>
+  </div>
+  <p>Câu này trong công việc nghĩa là "nguy cơ tin sai khiến độc giả hiểu ngược tình hình công ty". Vì vậy đây là chỗ sửa đầu tiên ở bản 2.</p>
+  <p class="limit">Giới hạn của bước này: chưa biết quy tắc câu (trợ từ, đơn vị, dấu) và quy tắc biểu đồ. → Phiên bản 2</p>
+</section>
+
+<section class="step" id="v2">
+  <h3 class="t">② Phiên bản 2 — Sửa trợ từ, đơn vị, dấu và trục biểu đồ</h3><span class="chip">Thiết lập: quy tắc phụ âm cuối · đơn vị tỷ won · trục bắt đầu từ 0</span>
+  <div class="talk" data-talk='[["doctor","explain","빅카인즈 기사를 읽혀 보니 기자들은 금액을 거의 다 「억원」으로 쓰더군요. 2차는 그걸 먼저 따랐어요."],["jupanbot","happy","그럼 이제 완성이죠? 문법 오류가 하나도 없는데요!"],["fruitfly","think","제목이 「2017년 3분기 보고서 발표」뿐이야. 영업이익이 두 배가 됐는데 제목만 보면 몰라. 아래 비교에서 2차를 눌러 봐."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao sửa như vậy</h3>
+      <p>① 조사는 앞말 마지막 글자의 받침으로 고릅니다(받침 있으면 「은·이·을」, 없으면 「는·가·를」). 괄호 속 (가상)은 읽지 않으므로 그 앞말에 맞춥니다.</p>
+      <p>② Số tiền đổi từ triệu won sang tỷ won. ③ Hướng chỉ nói bằng chữ, số chỉ ghi độ lớn. ④ Cột bắt đầu từ trục 0, không dùng biểu đồ tròn.</p>
+      <p class="easy">Nói đơn giản: như đã gắn máy kiểm tra chính tả và đổi đơn vị</p></div>
+    <div class="box math"><h3>Trợ lý không giỏi công thức sẽ hỏi thay bạn</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>Đổi triệu won sang tỷ won sao lại chia cho 100?</div></div>
+      <span class="f">100 triệu won = triệu won ÷ 100</span>
+      <table><tr><th>thành phần</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>100 triệu won</td><td>100.000.000 = gấp 100 lần triệu (1.000.000)</td></tr>
+        <tr><td>÷ 100</td><td>Một bó 100 bó triệu won là 100 triệu won</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 한결전자(가상) 매출 412,000백만 원 ÷ 100 = <b>4,120억원</b>. 영업이익 2,310백만 원이면 23.1억원입니다.</p>
+      <p class="easy">학교 수학으로 보면: 단위 환산과 비례식(1억 : 1백만 = 100 : 1)</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>412,000백만보다 4,120억이 훨씬 눈에 잘 들어와요.</div></div>
+    </div>
+  </div>
+  <p class="limit">Giới hạn của bước này: câu đã đúng, nhưng thiếu tin nào quan trọng (tiêu đề), thay đổi lớn đến mức nào (tăng vọt, nhẹ), và thị trường phản ứng ra sao. → Phiên bản 3</p>
+</section>
+
+<section class="step" id="v3">
+  <h3 class="t">③ Phiên bản 3 — Theo định dạng tin chứng khoán thực tế</h3><span class="chip">Cách làm: thứ tự mục đã học · ranh giới từ đã học · đoạn phản ứng giá cổ phiếu</span>
+  <div class="talk" data-talk='[["doctor","explain","3차는 배운 것을 세 가지 넣었어요. 기사들이 제일 자주 다루는 항목을 제목에 올리고, 증감 폭에 맞는 낱말을 고르고, 마지막에 주가 반응을 붙입니다."],["haru","think","새벽게임즈(가상)는 영업이익이 108.1% 늘어서 「급증」이고, 한결전자(가상)는 24.7%라서 그냥 「증가」인 거죠?"],["doctor","calm","맞아요. 그 경계값은 사람이 정한 게 아니라 기사 예시에서 배운 값이에요. 02편에서 직접 움직여 볼 수 있어요."]]'></div>
+  <figure class="scene"><img src="img/s03_v3article.webp" alt="Bot 3 đã gọn gàng đưa ra bản thảo có đủ định dạng bài báo" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Bot 3 đã gọn gàng đưa ra bản thảo có đủ định dạng bài báo</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao theo thứ tự này</h3>
+      <p>Bài tin chứng khoán gồm: ① tiêu đề có con số quan trọng nhất, ② đoạn mở đầu có con số đó và tiêu chuẩn so sánh, ③ đoạn hai là các mục còn lại, ④ cuối cùng là phản ứng thị trường. Cấu trúc này để độc giả chỉ đọc tiêu đề cũng nắm được điểm chính.</p>
+      <p>Nếu mục có dấu đổi (chuyển từ lỗ sang lãi, chuyển từ lãi sang lỗ) thì nói ngay sự kiện đó trước khi nói tỷ lệ tăng giảm, vì khi dấu đổi tỷ lệ tăng giảm mất ý nghĩa.</p>
+      <p class="easy">Nói đơn giản: viết báo cáo với kết luận trước và căn cứ đặt sau</p></div>
+    <div class="box math"><h3>Trợ lý không giỏi công thức sẽ hỏi thay bạn</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>Từ lỗ sang lãi thì sao không viết tỷ lệ tăng giảm?</div></div>
+      <span class="f">Tỷ lệ tăng giảm (%) = (giá trị hiện tại − giá trị trước) ÷ |giá trị trước| × 100</span>
+      <table><tr><th>thành phần</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>| |</td><td>"Giá trị tuyệt đối". Dù giá trị trước là số âm, chỉ xét độ lớn</td></tr>
+        <tr><td>× 100</td><td>Đổi tỷ lệ sang phần trăm</td></tr></table>
+      <p><b>Thử tính bằng số</b> Sinh học Nuri (giả định) lợi nhuận hoạt động: năm trước −840, năm nay 2.310 (triệu won). (2.310 − (−840)) ÷ 840 × 100 = 3.150 ÷ 840 × 100 = <b>375%</b>. Tính được nhưng "tăng 375%" che giấu việc trước đó là lỗ. Vì vậy viết "chuyển từ lỗ sang lãi".</p>
+      <p class="easy">Nhìn theo toán học phổ thông: tỉ lệ, phần trăm, và cái bẫy khi giá trị gốc là số âm</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Tính được không có nghĩa là viết được. Gốc âm thì đổi sang lời nói!</div></div>
+    </div>
+  </div>
+  <p>Câu cuối của tin bản 3 "khối lượng giao dịch gấp 4,9 lần trung bình 5 phiên gần nhất" trong công việc có nghĩa là "công bố này nhận được sự chú ý lớn hơn hẳn bình thường".</p>
+  <p class="limit">Giới hạn của bước này: mới chỉ viết được công bố kết quả kinh doanh. Công bố thay đổi cổ phần cũng quan trọng với nhà đầu tư. → ④ Tin công bố thay đổi tỷ lệ sở hữu</p>
+</section>
+
+<section class="step" id="stake">
+  <h3 class="t">④ Mở rộng bản 3 — Tin công bố thay đổi tỷ lệ sở hữu</h3><span class="chip">Đời thường: "Cổ đông lớn mua thêm/bán bớt cổ phiếu"</span>
+  <div class="talk" data-talk='[["doctor","explain","최대주주가 주식을 더 샀다는 공시는 「회사를 잘 아는 사람이 자신 있다」는 신호로 읽히기도 해요."],["jupanbot","cheer","3.65% 늘었다고 쓰면 되겠네요!"],["fruitfly","explain","잠깐, 31.20%에서 34.85%로 간 건 퍼센트끼리의 차이야. 「3.65%포인트」라고 써야 해. 「3.65% 늘었다」면 31.20의 3.65%, 곧 1.14%포인트만 늘었다는 뜻이 돼."]]'></div>
+  <div class="box math"><h3>Trợ lý không giỏi công thức sẽ hỏi thay bạn</h3>
+    <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>% và %p khác nhau thế nào?</div></div>
+    <span class="f">Chênh lệch %p = 34,85 − 31,20 = 3,65 · Thay đổi tỷ lệ = (34,85 − 31,20) ÷ 31,20 × 100 ≈ 11,7%</span>
+    <table><tr><th>thành phần</th><th>Cách đọc và ý nghĩa</th></tr>
+      <tr><td>%p</td><td>"Điểm phần trăm". Hiệu đơn giản của hai tỷ lệ</td></tr>
+      <tr><td>%</td><td>Phần thay đổi so với tỷ lệ ban đầu</td></tr></table>
+    <p><b>Thử tính bằng số</b> Tỷ lệ sở hữu tăng 3,65 điểm phần trăm, so với tỷ lệ ban đầu thì tăng khoảng 11,7%. Cùng một sự kiện có thể nói bằng hai con số, nên luôn ghi rõ đơn vị.</p>
+    <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Trừ thì là %p, chia thì là %. Giờ em không nhầm nữa.</div></div>
+  </div>
+  <p class="limit">Đến đây là bản 3 năm 2017. Dữ liệu và bài viết tích lũy được sẽ được nối tiếp sang API cho phóng viên ở số sau. → <a href="../04_api/">04 Dịch vụ API</a></p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Thử trực tiếp</p>
+  <h2>Ba phiên bản bài viết của cùng một công bố, đặt cạnh nhau</h2>
+  <p class="desc">Chọn một công bố và bấm 1, 2, 3 để xem. Màn hình đọc bản sao cố định (<code>api/v1/</code>) của phản hồi do máy chủ tạo ra. Nếu bạn tự chạy máy chủ, cùng phản hồi sẽ hiện theo thời gian thực.</p>
+  <div class="talk" data-talk='[["fruitfly","think","다온식품(가상)을 고르고 1차를 눌러 봐. 원그래프에서 무엇이 사라지는지도 봐."],["sia","explain","미르소재(가상)는 순이익이 적자로 바뀐 경우예요. 2차와 3차 제목이 어떻게 다른지 비교해 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>Công bố <select id="dsel"></select></label></div>
+    <div class="tabs" role="tablist" id="vtabs"><button role="tab" data-v="0">1 · Trước học</button><button role="tab" data-v="1">2 · Giữa học</button><button role="tab" data-v="2" aria-selected="true">3 · Sau học</button></div>
+    <div class="out article" id="art">Đang tải…</div>
+    <div class="figs" id="figs"></div>
+    <ul class="issues" id="iss"></ul>
+    <details><summary>API màn hình này đã gọi và phản hồi</summary><pre class="code" id="raw"></pre></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">Góc phán đoán AI</p>
+    <h2 style="margin-top:0">Có nên tin cả bài bản 3 không?</h2>
+    <p>Bot 3 đã đặt tiêu đề cho Mirso Materials (giả định) là "Lợi nhuận ròng quý 3 chuyển sang lỗ". Nhưng doanh thu tăng 39,7% và lợi nhuận hoạt động tăng 42,6%.</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","적자전환이면 나쁜 소식이죠! 제목 완벽해요!"],["fruitfly","think","순손실이 0.9억원이야. 본업인 영업이익은 늘었는데 제목만 보면 회사가 크게 나빠진 것처럼 읽혀."],["doctor","explain","좋은 의심이에요. 규칙은 「부호가 바뀐 항목을 제목에」였는데, 그 항목이 아주 작은 금액일 때도 맞는지 사람이 한 번 더 봐야 해요. 실제로 시장 반응도 중립이었어요. 04편 굿/배드 판별에서 확인해 보세요."]]'></div>
+    <p>Bài tự động tuân thủ đúng quy tắc. Việc phán đoán liệu quy tắc đó có đúng trong trường hợp này hay không vẫn thuộc về con người.</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Câu hỏi kiểm tra</p>
+  <h2>Tổng hợp qua ba câu hỏi</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. Trợ từ đúng để đặt sau "Barun Machinery (giả định)" là gì? (không đọc phần trong ngoặc)</p>
+      <button>바른기계(가상)은</button><button>바른기계(가상)는</button><button>바른기계(가상)은(는)</button>
+      <p class="ex" hidden>앞말 「바른기계」의 마지막 글자 「계」에 받침이 없으므로 「는」입니다.</p></div>
+    <div class="q" data-answer="2"><p>2. 매출 27,500백만 원을 억 원으로 바꾸면?</p>
+      <button>2.75억원</button><button>2,750억원</button><button>275억원</button>
+      <p class="ex" hidden>27,500 ÷ 100 = 275억원입니다.</p></div>
+    <div class="q" data-answer="0"><p>3. Khi tỷ lệ sở hữu giảm từ 12,40% xuống 7,10%, cách nói đúng là?</p>
+      <button>Giảm 5,30 điểm phần trăm</button><button>Giảm 5,30%</button><button>Giảm 42,7 điểm phần trăm</button>
+      <p class="ex" hidden>Hiệu giữa các tỷ lệ là điểm phần trăm. Về tỷ lệ thay đổi thì khoảng 42,7% giảm.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Ghi chép lúc đó</p>
+  <h2>Ba phiên bản còn lại trong tài liệu trình bày</h2>
+  <p class="desc">Chỉ đưa vào phần nội dung có thể công khai trong tài liệu trình bày ứng dụng BigKinds năm 2017.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Phiên bản</th><th>Dữ liệu gốc (đầu vào)</th><th>Trạng thái được ghi lúc đó</th></tr>
+    <tr><td>Bản 1</td><td>Công bố doanh nghiệp (kết quả kinh doanh)</td><td>Trước học tin: lỗi ngữ pháp, lỗi biểu đồ. Bản đầu là bot tin nhắn Twitter</td></tr>
+    <tr><td>Bản 2</td><td>Công bố doanh nghiệp (kết quả kinh doanh)</td><td>Giữa học tin: đã sửa lỗi ngữ pháp và biểu đồ</td></tr>
+    <tr><td>Bản 3</td><td>Công bố doanh nghiệp (kết quả kinh doanh)</td><td>Sau học tin: nâng cấp lên định dạng tin chứng khoán thực tế</td></tr>
+    <tr><td>Bản 3</td><td>Thay đổi tỷ lệ sở hữu</td><td>Đa dạng hóa loại tin (công bố tỷ lệ sở hữu)</td></tr>
+  </table></div>
+  <p class="src">Ví dụ đầu tiên trong tài liệu gốc là công bố thực tế quý 3 năm 2015. Trang này dùng giá trị quý 3 năm 2017 của doanh nghiệp giả định để không nêu tên công ty thật.</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Chạy trực tiếp</p>
+  <h2>Chạy ba phiên bản trên máy của bạn</h2>
+  <details><summary>Xem lệnh (không cần biết cũng được)</summary>
+<pre class="code">cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot write D20171102001 --version 1   # Bản 1: kèm danh sách lỗi
+python -m newsbot write D20171102001 --version 3   # Bài bản 3
+python -m newsbot serve --port 8170                 # Máy chủ API
+curl -H "X-API-Key: demo-key-bigkinds" "http://localhost:8170/api/v1/articles/D20171102001/versions"</pre>
+  <p>Địa chỉ trả về cả ba phiên bản cùng lúc là <code>/versions</code>.</p></details>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Chỉ mục tri thức</p>
+  <div class="kg"><span>#robotjournalism</span><span>#botchungkhoan</span><span>#congbodoanhnghiep</span><span>#quytacchinhtả</span><span>#doidonvi</span><span>#tylethaydoi</span><span>#chuyenlolai</span><span>#diemphantram</span><span>#loibieudo</span><span>#BigKinds</span></div>
+</section>
+
+<div class="talk" data-talk='[["moa","happy","1차 오류 다섯 가지, 2차 남은 점 세 가지, 모두 노트에 모아 뒀어요!"],["doctor","happy","끝까지 따라오셨어요. 다음 편은 이렇게 쌓인 데이터를 기자에게 배달하는 API입니다."]]'></div>
+<p><a href="../04_api/">→ 04 · API cho phóng viên — tuyển chọn dữ liệu và phân loại tin tốt/xấu</a></p>
+</main>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (주)M-Robo<br>
+2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업 결과물을 당시 소스코드를 바탕으로 다시 구현해 소개합니다. 기업명에 (가상)이 붙은 데이터는 모두 예시이며 투자 권유가 아닙니다.</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),art=document.getElementById('art'),figs=document.getElementById('figs'),iss=document.getElementById('iss'),raw=document.getElementById('raw');
+  var tabs=[].slice.call(document.querySelectorAll('#vtabs button')),cur=2,cache={};
+  Lab.getJSON('../api/v1/disclosures.json').then(function(d){
+    d.items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'Thay đổi cổ phần':'Kết quả kinh doanh quý 3')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];if(h)sel.value=h; else sel.value='D20171102001';
+    sel.addEventListener('change',load);load();
+  }).catch(function(e){art.textContent='Không đọc được dữ liệu: '+e.message;});
+  tabs.forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.v;tabs.forEach(function(t){t.setAttribute('aria-selected',t===b);});show();});});
+  function load(){var id=sel.value;if(cache[id])return show();Lab.getJSON('../api/v1/articles/'+id+'/versions.json').then(function(r){cache[id]=r.versions;show();});}
+  function show(){
+    var a=cache[sel.value];if(!a)return;a=a[cur];art.textContent='';figs.innerHTML='';iss.innerHTML='';
+    if(!a.supported){art.appendChild(Lab.el('p','',a.text));}
+    else if(a.version===1){var t=Lab.el('div','tweet');t.appendChild(Lab.el('div','who','Bot tin chứng khoán (bản 1) · Twitter'));t.appendChild(Lab.el('p','',a.tweet));art.appendChild(t);}
+    else{art.appendChild(Lab.el('h4','',a.headline));a.paragraphs.forEach(function(p){art.appendChild(Lab.el('p','',p));});if(a.byline)art.appendChild(Lab.el('small','',a.byline+' · '+a.source));}
+    figs.innerHTML=Lab.drawCharts(a.charts||[]);
+    (a.issues||[]).forEach(function(i){var li=Lab.el('li',a.version===1?'':'rest');li.appendChild(Lab.el('b','',i.kind));li.appendChild(document.createTextNode(i.what+' → '+i.fix));iss.appendChild(li);});
+    raw.textContent='GET /api/v1/articles/'+sel.value+'?version='+(cur+1)+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(a,null,1).slice(0,1800);
+  }
+})();
+</script>
+</body>
+</html>

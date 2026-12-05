@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Учитель робо-журналиста, Бигкайндс — учимся писать статьи по статьям · Бигкайндс 2017</title>
+<meta name="description" content="Сервис: вы своими руками наблюдаете, как робо-журналист учится, какие данные и как использует при написании биржевых статей из большого новостного массива (Бигкайндс). Переделано по исходному коду.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Учитель робота-журналиста — BIG KINDS">
+<meta property="og:description" content="Как с ростом числа примеров статей меняется выбор слов робо-журналистом">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_02.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Учитель робо-журналиста, Бигкайндс — учимся писать статьи по статьям · Бигкайндс 2017">
+<meta name="dc.title" content="Учитель робо-журналиста, Бигкайндс — учимся писать статьи по статьям · Бигкайндс 2017">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="M-Robo Legacy 03 · Программа поддержки стартапов по большим данным новостей">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>Бигкайндс 2017 · 02 Учитель</b>
+<nav><a href="#summary">Итоги в 3 строках</a><a href="#flow">Общая картина</a><a href="#step-1">Шаги</a><a href="#demo">Попробовать самому</a><a href="#ai-check">Суждение ИИ</a><a href="#quiz">Тест</a><a href="../">← Оглавление</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">02 · M-Robo use BigKinds</span>
+  <h1>Учитель робо-журналиста, Бигкайндс<br>Учим писать статьи, читая статьи</h1>
+  <p class="lead">Чтобы писать биржевые статьи, нужно ответить на два вопроса: «какими данными пользоваться?» и «как писать статью?» Робо-журналист получил ответы из биржевых статей большого новостного массива.</p>
+  <img class="cover" src="img/cover_02.webp" alt="Стажёрка Сия, которая носит пачки статей, и стажёрка Моа, которая отмечает границы слов на числовой прямой на доске" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:happy" alt="Доктор"><img data-crew="haru:think" alt="Ассистент Хару"><img data-crew="sia:explain" alt="Стажёрка Сия"><img data-crew="moa:happy" alt="Стажёрка Моа"><img data-crew="jupanbot:cheer" alt="АбаБот"><img data-crew="fruitfly:think" alt="Исследователь-дрозофила"></div>
+  <p class="note-origin">Этот сервис описывает учебный курс, созданный (ООО) M-Robo на основе Бигкайндс (BIG KINDS, сервис анализа больших новостных данных Фонда развития журналистики Кореи) в рамках программы поддержки стартапов по большим новостным данным Фонда в 2017 году. Это <b>повторная реализация на основе исходного кода того времени</b>. Тексты статей СМИ защищены авторским правом и не публикуются; та же обучающая схема воспроизводится на 18 примерах статей, написанных лабораторией.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Если вы здесь впервые — страница в 3 строках</b>
+    <ol>
+      <li><b>Что:</b> на примерах статей робо-журналист учится, какие пункты использовать, в каких единицах писать, какие слова выбирать и по какой схеме строить заголовок.</li>
+      <li><b>Почему важно:</b> расписывать правила вручную бесконечно. Лучший учебник — уже хорошо написанные статьи.</li>
+      <li><b>На работе:</b> тот же метод (собрать хорошие примеры → выделить шаблоны) используется, чтобы подогнать стиль отчётов и объявлений компании под автоматическое написание текстов.</li>
+    </ol>
+    <p style="margin:10px 0 0">Можно дочитать до конца, даже не зная кода и формул.</p>
+    <details><summary>Расшифровка английских сокращений</summary>
+      <p>BIG KINDS (Бигкайндс) = сервис анализа больших новостных данных Фонда развития журналистики Кореи · Корпус = собранный для обучения набор текстов · Шаблон = предложение с пустыми местами</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Действующие лица</p>
+  <h2>Сегодняшняя команда лаборатории</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Доктор</b><span>Учитель-проводник. Начинает с того, «почему учимся на примерах».</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Ассистент Хару</b><span>Формулы даются трудно, но спрашивает до конца.</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Стажёрка Сия</b><span>Ищет и собирает примеры статей. Сегодня принесла 18 штук.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Стажёрка Моа</b><span>Ведёт учёт, сводя результаты обучения в таблицу.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>АбаБот</b><span>Торопливый ученик, который прочитал несколько статей и сказал «всё выучил».</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Исследователь-дрозофила</b><span>Скептик, который обязательно спрашивает: «Сколько статей ты прочитал, чтобы научиться?»</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Зачем нужен учитель</p>
+  <h2>Раскрытие — таблица цифр, статья — текст</h2>
+  <div class="talk" data-talk='[["doctor","explain","공시에는 숫자가 수십 개 있어요. 그중 기자는 무엇을 골라 제목에 올릴까요? 영업이익이 24% 늘면 「증가」일까요, 「급증」일까요?"],["haru","think","그건… 기자마다 느낌으로 정하는 거 아니에요?"],["sia","explain","그래서 기사를 많이 모아 봤어요. 모아 놓고 보니 기자들 사이에 꽤 일정한 습관이 있었어요."],["doctor","calm","그 습관을 기계가 찾아내게 하는 게 이 단계예요. 당시 빅카인즈는 증권 기사를 체계적으로 모아 볼 수 있어서 최고의 선생님이었어요."]]'></div>
+  <div class="daily">
+    <div><b>В быту</b>новый сотрудник читает пачку отчётов старших коллег и осваивает стиль компании</div>
+    <div><b>В журналистике</b>стажёр смотрит на подборку прошлых статей и усваивает, что «статья о результатах пишется так»</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Общая картина</p>
+  <h2>Из примеров статей выделяем четыре вещи</h2>
+  <p class="desc">То, что выучено на предыдущем шаге, становится материалом для следующего. Результаты обучения напрямую входят в 03 «Новостной бот 2-го и 3-го уровня».</p>
+  <div class="flow">
+    <a href="#step-1"><b>① Что</b>Рейтинг часто используемых пунктов</a>
+    <a href="#step-2"><b>② В каких единицах</b>Сотни миллионов вон и процентные пункты</a>
+    <a href="#step-3"><b>③ Какими словами</b>Границы слов «резко вырос», «вырос», «слабо вырос»</a>
+    <a href="#step-4"><b>④ По какой схеме</b>Шаблоны заголовков и частоты</a>
+  </div>
+  <p class="src">Предыдущая часть → <a href="../01_dilemma/">01 Информационная дилемма инвестора</a> → эта страница → далее <a href="../03_newsbot/">03 Новостной бот 1·2·3</a></p>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① Что писать — подсчёт рейтинга пунктов</h3><span class="chip">Способ: в каждой статье считаем упомянутые пункты и составляем рейтинг</span>
+  <div class="talk" data-talk='[["doctor","explain","공시표에는 매출액, 영업이익, 당기순이익, 자산, 부채… 많아요. 기사에는 무엇이 가장 많이 나왔을까요?"],["jupanbot","cheer","매출액이요! 회사는 많이 팔아야 하니까요!"],["moa","explain","세어 보니 영업이익 16편, 매출액 14편, 당기순이익 4편이었어요. 1등은 영업이익이에요."]]'></div>
+  <figure class="scene"><img src="img/s02_corpus.webp" alt="Сия, сортирующая пачки статей, и Моа, которая считает и собирает" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Сия, сортирующая пачки статей, и Моа, которая считает и собирает</figcaption></figure>
+  <div class="box why"><h3>Зачем считать</h3>
+    <p>Мы решили, что пункт, который журналисты используют чаще всего, — тот, который читатели хотят знать больше всего. Поэтому бот 3 ставит в заголовок прибыль от операций первой (если есть пункт, поменявший знак, — он идёт первым).</p>
+    <p class="easy">Проще говоря: самое частое блюдо ставят в начало меню</p>
+  </div>
+  <p class="limit">Ограничение этого шага: мы знаем, что писать, но пока не знаем, в каком виде записывать числа. → ② Единицы</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② В каких единицах — сотни миллионов вон и процентные пункты</h3><span class="chip">Способ: сравниваем, сколько раз встречаются слова единиц</span>
+  <div class="talk" data-talk='[["doctor","explain","공시는 금액을 백만 원 단위로 적어요. 기사도 그럴까요?"],["sia","think","18편에서 「억원」은 39번, 「백만원」은 한 번도 안 나왔어요."],["fruitfly","explain","지분 기사 두 편은 %가 아니라 %p, %포인트를 썼어. 비율끼리 뺀 값이니까."]]'></div>
+  <div class="box why"><h3>Зачем следовать единицам</h3>
+    <p>Читатель ожидает привычные единицы из статей. «4 120 млн вон» сразу не воспринимаются, а «412 млрд вон» читаются легко. Со второй версии бот будет использовать самые распространённые единицы.</p>
+    <p class="easy">Проще говоря: рост «172 сантиметра», а не «1 720 миллиметров»</p>
+  </div>
+  <p class="limit">Ограничение этого шага: форму числа подобрали, но 24,7% и 108,1% в одном слове «вырос» не различишь. → ③ Слова</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ Какими словами — выбираем слово по темпу роста</h3><span class="chip">Способ: смотрим диапазон темпа роста для каждого слова и проводим границу</span>
+  <div class="talk" data-talk='[["doctor","explain","기사들은 「급증」 「증가」 「소폭 증가」를 섞어 써요. 어디서부터 급증일까요?"],["jupanbot","cheer","딱 50%부터 급증이죠! 반올림하기 좋잖아요."],["fruitfly","think","그건 네가 정한 거잖아. 예시에서는 34.5%까지 「증가」, 61.0%부터 「급증」이었어. 둘 사이 어딘가야."]]'></div>
+  <figure class="scene"><img src="img/s02_numberline.webp" alt="Стажёрка Моа, которая проводит границу посередине между двумя точками" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Стажёрка Моа, которая проводит границу посередине между двумя точками</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Почему выбран такой способ</h3>
+      <p>① Для каждого слова собираем темпы роста статей, где оно использовано. ② Находим наибольший темп роста среди статей со словом «вырос» и наименьший среди статей со словом «резко вырос». ③ Середина между ними — граница.</p>
+      <p>Это самый простой способ найти границу, которая меньше всего расходится с примерами. Здесь мы упростили, а при большем числе примеров граница становится точнее.</p>
+      <p class="easy">Проще говоря: собрать, при каких градусах люди говорят «тепло» и «жарко», и провести границу между ними</p></div>
+    <div class="box math"><h3>Ассистент, которому трудны формулы, спрашивает за вас</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Ассистент Хару</b>Как записать «середину» формулой?</div></div>
+      <span class="f">Граница = (наибольшее значение нижнего слова + наименьшее значение верхнего слова) ÷ 2</span>
+      <table><tr><th>Часть</th><th>Как читать</th></tr>
+        <tr><td>Наибольшее значение нижнего слова</td><td>Наибольший темп роста среди статей со словом «вырос»</td></tr>
+        <tr><td>Наименьшее значение верхнего слова</td><td>Наименьший темп роста среди статей со словом «резко вырос»</td></tr>
+        <tr><td>÷ 2</td><td>Сложим два значения и разделим пополам — это середина между двумя точками числовой прямой</td></tr></table>
+      <p><b>Посчитаем цифрами</b> (34,5 + 61,0) ÷ 2 = 95,5 ÷ 2 = <b>47,75%</b>. Если значение не меньше этого, это «резко вырос». Тем же способом граница между «слабо вырос» и «вырос» равна (8,1 + 23,1) ÷ 2 = 15,6%.</p>
+      <p class="easy">В школьной математике: середина между двумя точками числовой прямой и среднее арифметическое</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Ассистент Хару</b>Значит, это нахождение середины! И вот почему 47,75%, а не 50%, — это видно в примере.</div></div>
+    </div>
+  </div>
+  <p>Это граница, которая показывает, «насколько резко пишет ваше издание». Если издание консервативное, можно поменять примеры и поднять границу.</p>
+  <p class="limit">Ограничение этого шага: слова выбрали, но пока не знаем, в каком порядке строить весь заголовок. → ④ Схема заголовка</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ По какой схеме — название компании и числа как пустые места</h3><span class="chip">Способ: убираем уникальные значения из заголовка и считаем, что осталось в схеме</span>
+  <div class="talk" data-talk='[["doctor","explain","「새벽게임즈(가상), 3분기 영업이익 108.1% 급증… 41.2억원」에서 회사 이름과 숫자를 지우면 무엇이 남을까요?"],["haru","think","「{회사}, {N}분기 영업이익 {N}% 급증… {N}억원」! 다른 회사에도 그대로 쓸 수 있는 틀이네요."],["moa","happy","틀마다 몇 번 나왔는지 세어 표로 모았어요. 아래 실험에서 볼 수 있어요."]]'></div>
+  <div class="box why"><h3>Зачем брать схему</h3>
+    <p>Если взять порядок, который журналисты использовали (компания → период → пункт → изменение → сумма), читатель получит привычную статью. Третий бот вставляет в эту схему пункты, единицы и слова из ①–③.</p>
+    <p class="easy">Проще говоря: бланк письма, где убраны имя и дата</p>
+  </div>
+  <details><summary>Если посмотреть на код на Python (не обязательно понимать)</summary>
+<pre class="code">NUM.sub("{N}", NAME.sub("{компания}", headline))   # название компании и числа как пустые места
+(spans[lower][1] + spans[upper][0]) / 2        # граница между двумя словами (середина)</pre>
+  <p>Первая строка — выделение схемы заголовка, вторая — поиск границы между словами. Полный текст в <code>newsbot/learner.py</code>.</p></details>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Попробовать самому</p>
+  <h2>Как робо-журналист меняется в зависимости от числа прочитанных примеров статей</h2>
+  <p class="desc">Выберите, сколько статей прочитать, и увидите результат обучения только на них. Введите темп роста в поле ниже, и модель покажет, какое слово выберет.</p>
+  <div class="talk" data-talk='[["fruitfly","think","3편만 읽혔을 때 −58.2%를 넣어 봐. 어떤 낱말이 나오는지."],["jupanbot","cheer","3편이면 충분하지 않나요? 저는 3편 보고 다 알았는데!"]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>Прочитано статей <select id="nsel"><option value="3">3 статьи</option><option value="6">6 статей</option><option value="9">9 статей</option><option value="12">12 статей</option><option value="15">15 статей</option><option value="all" selected>18 статей (все)</option></select></label>
+      <label>Темп роста <input id="rate" type="number" step="0.1" value="24.7" style="width:110px">%</label>
+      <b id="word" style="font-size:20px;color:var(--c)"></b>
+    </div>
+    <div id="line"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><b>① Часто используемые пункты</b><div id="rank" class="out" style="margin-top:6px"></div></div>
+      <div><b>④ Схемы заголовков (по частоте)</b><div id="tmpl" class="out" style="margin-top:6px;font-size:14px"></div></div>
+    </div>
+    <details><summary>Посмотреть прочитанные примеры статей</summary><div id="corpus" style="font-size:14px"></div></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">Раздел для проверки ИИ</p>
+    <h2 style="margin-top:0">Странный ответ робо-журналиста, прочитавшего только 3 статьи</h2>
+    <p>Если в опыте выше прочитать только 3 статьи и ввести −58,2%, робо-журналист ответит «слабо снизился». Хотя прибыль от операций упала больше чем наполовину.</p>
+    <div class="talk" data-talk='[["jupanbot","think","어… 제가 배운 낱말이 급증, 증가, 소폭 증가뿐이라서 그중 제일 작은 걸 고른 건데요."],["fruitfly","explain","그게 문제야. 배운 적 없는 상황에서도 아는 낱말 중 하나를 자신 있게 골라 버려."],["doctor","explain","AI가 낸 답이 그럴듯해 보여도 「이 답을 낼 만큼 예시를 봤나?」를 먼저 물어야 해요. 줄어든 경우의 예시가 하나도 없었으니 이 답은 믿을 수 없어요."]]'></div>
+    <p>Поэтому и тогда важен Бигкайндс: систематически собрать разнообразные биржевые статьи. Если примеры собраны равномерно, и слова выучиваются равномерно.</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Тест</p>
+  <h2>Подведём итоги в трёх вопросах</h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p>1. Если наименьший темп среди статей со словом «снизился» равен −41,2%, а наибольший среди статей со словом «резко снизился» −54,9%, где граница между этими словами?</p>
+      <button>−41.2%</button><button>−50.0%</button><button>−48.05%</button>
+      <p class="ex" hidden>(−41,2 + (−54,9)) ÷ 2 = −96,1 ÷ 2 = −48,05%. Если снижение больше этого, это «резко снизился».</p></div>
+    <div class="q" data-answer="0"><p>2. В примерах статей слово «сто миллионов вон» встретилось 39 раз, а «миллион вон» — 0 раз. Какую денежную единицу выберет бот?</p>
+      <button>сто миллионов вон</button><button>миллион вон</button><button>вон</button>
+      <p class="ex" hidden>Он выбирает чаще всего встречавшуюся единицу.</p></div>
+    <div class="q" data-answer="1"><p>3. Какая проблема чаще возникает у робо-журналиста, которому показали мало примеров?</p>
+      <button>Слишком медленно работает</button><button>Даже без примера выбирает уверенно одно из известных слов</button><button>Ошибается в падежах</button>
+      <p class="ex" hidden>Поскольку он даёт ответы даже вне выученного, человек должен проверять, равномерно ли распределены примеры.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Исторические записи</p>
+  <h2>2017 год — обучаем робо-журналиста на данных новостей</h2>
+  <div class="tl">
+    <p><b>С мая по декабрь 2017</b> отобраны в программу поддержки стартапов по большим новостным данным Фонда развития журналистики Кореи (использование новостных данных)</p>
+    <p><b>В том же году</b> систематически собраны разнообразные биржевые статьи через Бигкайндс и использованы для обучения написанию статей робо-журналистом</p>
+    <p><b>Результат</b> улучшение от версии 1 (до обучения) → версии 2 (середина обучения) → версии 3 (после обучения) новостного бота. Подробности — в части 03</p>
+  </div>
+  <p class="src">Источник дат: презентация M-Robo о применении Бигкайндс (2017), раздел «R&amp;D и программы поддержки» на странице о компании Money-Robo (<a href="https://money-robo.com/home/money-robo-intro/">money-robo.com</a>)</p>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Индекс знаний</p>
+  <div class="kg"><span>#Бигкайндс</span><span>#большиеновостныеданные</span><span>#корпус</span><span>#обучениепаттернам</span><span>#шаблон</span><span>#середина</span><span>#границаслов</span><span>#смещениеданныхобучения</span><span>#робожурналистика</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","18편을 다 읽히니 줄어든 경우도 제대로 골라요!"],["doctor","happy","배운 것을 어디에 썼는지, 다음 편에서 세 버전의 뉴스봇으로 확인해 봐요."]]'></div>
+<p><a href="../03_newsbot/">→ 03 · Новостной бот 1·2·3</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, соответствия в биологии, утверждения и открытые вопросы этой страницы. Ищите, нажимайте на пункт, чтобы увидеть соседние связи, и вернитесь к тексту через «Перейти к объяснению».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте индекс знаний с источниками в виде файла. Используется в Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и для объединения страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "bigkinds2017__02_teacher__index", "nodes": [{"id": "lab:term/sorry-placeholder", "type": "Term", "label": {"ko": "빈자리(sorry)", "en": "sorry-placeholder", "ru": "Пустое место (sorry)"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.", "ru": "Место, отмеченное для заполнения позже. Если такое есть, доказательство не завершено."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "ru": "Фрагмент (токен)"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "ru": "Единица, которую модель читает. Бывает мельче слова."}}, {"id": "lab:concept/number-line", "type": "Concept", "label": {"ko": "수직선", "en": "Number line", "ru": "Числовая прямая"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "한 줄 위의 자리를 숫자 하나로 적는 자.", "ru": "Линейка, которая записывает место на одной линии одним числом."}}, {"id": "lab:topic/direct-proof", "type": "Topic", "label": {"ko": "직접 증명", "en": "Direct proof", "ru": "Прямое доказательство"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["logic"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "ru": "Токенизация"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems", "ru": "Система координат"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:term/sorry-placeholder", "p": "lab:broader", "o": "lab:topic/direct-proof", "anchor": "#step-4", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/number-line", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#step-3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업","schema:about":[{"@id":"lab:term/sorry-placeholder"},{"@id":"lab:concept/token"},{"@id":"lab:concept/number-line"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/sorry-placeholder","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"빈자리(sorry)","@language":"ko"},{"@value":"sorry-placeholder","@language":"en"}],"skos:definition":[{"@value":"나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-4","lab:broader":[{"@id":"lab:topic/direct-proof"}],"skos:broader":[{"@id":"lab:topic/direct-proof"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/number-line","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수직선","@language":"ko"},{"@value":"Number line","@language":"en"}],"skos:definition":[{"@value":"한 줄 위의 자리를 숫자 하나로 적는 자.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:topic/direct-proof","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"직접 증명","@language":"ko"},{"@value":"Direct proof","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Учитель робо-журналиста, Бигкайндс — учимся писать статьи по статьям · Бигкайндс 2017", "number": "02", "series": "M-Robo Legacy 03 · Программа поддержки стартапов по большим данным новостей", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/sorry-placeholder", "lab:concept/token", "lab:concept/number-line"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/02_teacher/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан Сансун (2026). Учитель робо-журналиста, Бигкайндс — учимся писать статьи по статьям · Бигкайндс 2017. Legacy M-Robo 03 · Программа поддержки стартапов по большим новостным данным, v1.1.", "title_ko": "로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017", "series_ko": "M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업", "suggestedCitation_ko": "안상선 (2026). 로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017. M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Автор · Ан Сансун (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo<br>
+Реализация результата программы поддержки стартапов по большим новостным данным Фонда развития журналистики Кореи в 2017 году на основе исходного кода того времени. Примеры статей — вымышленные, написанные лабораторией; не являются инвестиционной рекомендацией.</div></footer>
+
+<script>
+(function(){
+  var nsel=document.getElementById('nsel'),rate=document.getElementById('rate'),word=document.getElementById('word'),M=null;
+  function load(){var n=nsel.value;Lab.getJSON('../api/v1/'+(n==='all'?'learn.json':'learn/n'+n+'.json')).then(function(m){M=m;render();}).catch(function(e){word.textContent='Ошибка чтения: '+e.message;});}
+  function pick(r){if(!M.cuts.length)return M.words[0]||'?';var w=M.cuts[0].below;M.cuts.forEach(function(c){if(r>=c.at)w=c.above;});return w;}
+  function render(){
+    var r=parseFloat(rate.value);word.textContent=isNaN(r)?'':'→ 「'+pick(r)+'」';
+    var W=720,H=110,lo=-80,hi=120;function X(v){return 30+(W-60)*(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo);}
+    var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Числовая прямая темпа роста и границы слов"><line x1="30" x2="'+(W-30)+'" y1="60" y2="60" stroke="#566078"/>';
+    [-80,-40,0,40,80,120].forEach(function(t){s+='<text x="'+X(t)+'" y="80" font-size="11" text-anchor="middle" fill="#566078">'+t+'%</text>';});
+    var pal=['#c0392b','#e07b39','#a07d12','#4d7a2a','#2f5f9e','#7a5fb0'];
+    Object.keys(M.spans).forEach(function(w,i){var sp=M.spans[w];s+='<rect x="'+X(sp.min)+'" y="44" width="'+Math.max(4,X(sp.max)-X(sp.min))+'" height="10" fill="'+pal[i%6]+'" rx="3"/><text x="'+X((sp.min+sp.max)/2)+'" y="'+(i%2?100:38)+'" font-size="12" text-anchor="middle" fill="'+pal[i%6]+'">'+w+'</text>';});
+    M.cuts.forEach(function(c){s+='<line x1="'+X(c.at)+'" x2="'+X(c.at)+'" y1="20" y2="66" stroke="#1d2433" stroke-dasharray="3 3"/><text x="'+X(c.at)+'" y="16" font-size="10" text-anchor="middle">'+c.at+'</text>';});
+    if(!isNaN(r))s+='<circle cx="'+X(r)+'" cy="60" r="6" fill="#1d2433"/>';
+    document.getElementById('line').innerHTML=s+'</svg>';
+    document.getElementById('rank').innerHTML=M.field_rank.map(function(f){return Lab.esc(f.name)+' <b>'+f.count+'</b>';}).join(' · ')+'<br><small>Денежная единица: '+M.unit+' (сто миллионов вон '+M.units['억원']+'раз · миллион вон '+M.units['백만원']+'раз)</small>';
+    document.getElementById('tmpl').innerHTML=M.templates.slice(0,6).map(function(t){return '<div>'+Lab.esc(t.template)+' <b>×'+t.count+'</b></div>';}).join('');
+    document.getElementById('corpus').innerHTML=M.corpus.map(function(a,i){return '<p><b>'+(i+1)+'. '+Lab.esc(a.headline)+'</b><br>'+Lab.esc(a.body)+'</p>';}).join('');
+  }
+  nsel.addEventListener('change',load);rate.addEventListener('input',function(){if(M)render();});load();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot-jurnalistning ustozi, BigKinds — maqolalar bilan maqola yozishni o'rganish · BigKinds 2017</title>
+<meta name="description" content="Robot-jurnalistning BigKinds yangilik katta ma'lumotlaridagi birja maqolalari bilan «qanday ma'lumot bilan» va «qanday yozishni» o'rganish jarayonini ko'rsatuvchi xizmat tavsifi. Manba kod asosida qayta yaratilgan.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Robot jurnalistning ustozi — BIG KINDS">
+<meta property="og:description" content="Maqola namunalari ko'paygan sari robot-jurnalistning so'z tanlovi qanday o'zgarishi">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_02.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Robot-jurnalistning ustozi, BigKinds — maqolalar bilan maqola yozishni o'rganish · BigKinds 2017">
+<meta name="dc.title" content="Robot-jurnalistning ustozi, BigKinds — maqolalar bilan maqola yozishni o'rganish · BigKinds 2017">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="M-Robo eski versiya 03 · Yangiliklar big data startap qo‘llab-quvvatlash dasturi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 02 Ustoz</b>
+<nav><a href="#summary">3 qatorli xulosa</a><a href="#flow">Katta rasm</a><a href="#step-1">Bosqichlar</a><a href="#demo">Amalda ko'rish</a><a href="#ai-check">AI hukmi</a><a href="#quiz">Test</a><a href="../">← Mundarija</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">02 · M-Robo use BigKinds</span>
+  <h1>Robot-jurnalistning ustozi, BigKinds<br>Maqolalarni o'qitib, maqola yozish usulini o'rgatish</h1>
+  <p class="lead">Birja maqolasini yozish uchun ikki savolga javob kerak: «Qanday ma'lumot bilan yoziladi?» «Maqola qanday yoziladi?» Robot-jurnalist yangilik katta ma'lumotlaridagi birja maqolalaridan shu javobni o'rgandi.</p>
+  <img class="cover" src="img/cover_02.webp" alt="Maqolalar to'plamini olib yuruvchi stajyor Sia va taxtadagi chiziqqa so'z chegarasini belgilovchi stajyor Moa" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:happy" alt="Doktor"><img data-crew="haru:think" alt="Yordamchi Haru"><img data-crew="sia:explain" alt="Stajyor Sia"><img data-crew="moa:happy" alt="Stajyor Moa"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="fruitfly:think" alt="Meva pashshasi tadqiqotchisi"></div>
+  <p class="note-origin">Bu xizmat (Ö)M-Robo ning 2017-yilda Koreya Matbuot Fondining yangilik katta ma'lumotlari startap qo'llab-quvvatlash dasturida BigKinds (Koreya Matbuot Fondining yangilik katta ma'lumotlari tahlil xizmati) dan foydalanib yaratgan o'quv jarayonini tavsiflaydi. <b>O'sha paytdagi manba kodga asoslanib hozir qayta yaratilgan</b>. Nashr maqolalari matni mualliflik huquqi bilan himoyalangani uchun joylanmagan; laboratoriya yozgan 18 ta namunaviy maqola bilan o'qitish takrorlanadi.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</b>
+    <ol>
+      <li><b>Nima haqida:</b> maqola namunalarini o'qitib, robot-jurnalist ① qaysi ko'rsatkichlarni yozishni ② qaysi birlikda yozishni ③ qaysi so'zlarni tanlashni ④ sarlavhani qaysi shablonda tuzishni o'rganadi.</li>
+      <li><b>Nega muhim:</b> qoidalarni odam bir-bir yozsa, oxiri yo'q. Allaqachon yaxshi yozilgan maqola eng yaxshi darslikdir.</li>
+      <li><b>Ishda:</b> kompaniya hisobot va e'lonlari uslubini avtomatik yozishga moslashtirganda ham xuddi shu usul (yaxshi namunalar yig'ish → naqshlarni chiqarish) ishlatiladi.</li>
+    </ol>
+    <p style="margin:10px 0 0">Kod va formulalarni bilmasangiz ham oxirigacha o'qishingiz mumkin.</p>
+    <details><summary>Ingliz qisqartmalari izohi</summary>
+      <p>BIG KINDS (BigKinds) = Koreya Matbuot Fondining yangilik katta ma'lumotlari tahlil xizmati · korpus = o'qitish uchun yig'ilgan matnlar to'plami · shablon = bo'sh joyli gap qolipi</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Qahramonlar</p>
+  <h2>Bugungi laboratoriya oilasi</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Doktor</b><span>Izohlovchi ustoz. «Nega namunalardan o'rganamiz?» deb boshlaydi.</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Yordamchi Haru</b><span>Formulalardan qo'rqadi, lekin oxirigacha so'raydi.</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Stajyor Sia</b><span>Maqola namunalarini topib yig'uvchi mas'ul. Bugun 18 tasini olib keldi.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Stajyor Moa</b><span>O'rganilgan natijalarni jadvalda saqlovchi yozuvchi.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>Bir necha maqolani o'qib «hammasini o'rgandim» deydigan shoshqaloq o'quvchi.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Meva pashshasi tadqiqotchisi</b><span>«Nechta maqola o'qib o'rgandingiz?» deb albatta so'raydigan shubhali.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Nega ustoz kerak bo'ldi</p>
+  <h2>Hisobot — raqamlar jadvali, maqola — matn</h2>
+  <div class="talk" data-talk='[["doctor","explain","공시에는 숫자가 수십 개 있어요. 그중 기자는 무엇을 골라 제목에 올릴까요? 영업이익이 24% 늘면 「증가」일까요, 「급증」일까요?"],["haru","think","그건… 기자마다 느낌으로 정하는 거 아니에요?"],["sia","explain","그래서 기사를 많이 모아 봤어요. 모아 놓고 보니 기자들 사이에 꽤 일정한 습관이 있었어요."],["doctor","calm","그 습관을 기계가 찾아내게 하는 게 이 단계예요. 당시 빅카인즈는 증권 기사를 체계적으로 모아 볼 수 있어서 최고의 선생님이었어요."]]'></div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b>yangi xodim oldingi hisobotlar to'plamini o'qib, kompaniya uslubini o'zlashtiradi</div>
+    <div><b>Yangilik sohasida</b>muxbir-shogird o'tgan maqolalar skrapini ko'rib, «birja maqolasi shunday yoziladi» degan odatni egallaydi</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Katta rasm</p>
+  <h2>Namunadan to'rt narsa chiqariladi</h2>
+  <p class="desc">Oldingi bosqichda o'rganilgan narsa keyingi bosqichning materiali bo'ladi. Olingan natija 03-qism Yangilik boti 2- va 3-darajasiga aynan kiradi.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① Nima haqida</b>tez-tez ishlatiladigan ko'rsatkichlar reytingi</a>
+    <a href="#step-2"><b>② Qaysi birlikda</b>yuz million won·foiz punkt</a>
+    <a href="#step-3"><b>③ Qaysi so'z bilan</b>keskin o'sish·o'sish·ozgina o'sish chegarasi</a>
+    <a href="#step-4"><b>④ Qaysi shablonda</b>sarlavha shabloni va chastotasi</a>
+  </div>
+  <p class="src">Oldingi tushuncha → <a href="../01_dilemma/">01 Birja axborot dilemmasi</a> → bu sahifa → keyingi tushuncha <a href="../03_newsbot/">03 Birja yangilik boti 1·2·3</a></p>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① Nima haqida yozish — ko'rsatkichlar reytingi</h3><span class="chip">Usul: har bir maqoladagi ko'rsatkichlarni sanab reyting tuzish</span>
+  <div class="talk" data-talk='[["doctor","explain","공시표에는 매출액, 영업이익, 당기순이익, 자산, 부채… 많아요. 기사에는 무엇이 가장 많이 나왔을까요?"],["jupanbot","cheer","매출액이요! 회사는 많이 팔아야 하니까요!"],["moa","explain","세어 보니 영업이익 16편, 매출액 14편, 당기순이익 4편이었어요. 1등은 영업이익이에요."]]'></div>
+  <figure class="scene"><img src="img/s02_corpus.webp" alt="Maqolalar to'plamini saralovchi Sia va sanab to'playdigan Moa" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Maqolalar to'plamini saralovchi Sia va sanab to'playdigan Moa</figcaption></figure>
+  <div class="box why"><h3>Nega sanab ko'ramiz</h3>
+    <p>Jurnalist eng ko'p yozgan ko'rsatkich o'quvchi eng ko'p qiziqadigan ko'rsatkich deb o'yladik. Shuning uchun 3-darajali bot sarlavhaga avval operatsion foydani qo'yadi (agar belgisi o'zgargan ko'rsatkich bo'lsa, o'sha avval).</p>
+    <p class="easy">Oddiy aytganda: mijoz eng ko'p so'raydigan taom menyuning yuqorisiga qo'yiladi</p>
+  </div>
+  <p class="limit">Bu bosqichning chegarasi: nima yozishni bildik, lekin raqamlarni qaysi shaklda yozish kerakligini hali bilmaymiz. → ② Birlik</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② Qaysi birlikda — yuz million won va foiz punkt</h3><span class="chip">Usul: birlik so'zlari necha marta uchraganini solishtirish</span>
+  <div class="talk" data-talk='[["doctor","explain","공시는 금액을 백만 원 단위로 적어요. 기사도 그럴까요?"],["sia","think","18편에서 「억원」은 39번, 「백만원」은 한 번도 안 나왔어요."],["fruitfly","explain","지분 기사 두 편은 %가 아니라 %p, %포인트를 썼어. 비율끼리 뺀 값이니까."]]'></div>
+  <div class="box why"><h3>Nega birlikka ergashamiz</h3>
+    <p>O‘quvchi maqolada tanish birliklarni kutadi. «412 000 million won» o‘rniga «412 milliard won» bir qarashda ko‘rinadi. Bot 2-versiyadan boshlab eng ko‘p ishlatiladigan birlikni tanlab qo‘llaydi.</p>
+    <p class="easy">Oddiy aytganda: bo'yni «1 720 millimetr» emas, «172 santimetr» deb aytish</p>
+  </div>
+  <p class="limit">Bu bosqichning chegarasi: raqam shakli to'g'ri bo'ldi, lekin 24.7% va 108.1% ni bir xil «o'sish» desak, farq sezilmaydi. → ③ So'z</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ Qaysi so'z bilan — o'sish darajasiga qarab so'z tanlash</h3><span class="chip">Usul: har bir so'z bilan yozilgan o'sish oralig'ini ko'rib chegara belgilash</span>
+  <div class="talk" data-talk='[["doctor","explain","기사들은 「급증」 「증가」 「소폭 증가」를 섞어 써요. 어디서부터 급증일까요?"],["jupanbot","cheer","딱 50%부터 급증이죠! 반올림하기 좋잖아요."],["fruitfly","think","그건 네가 정한 거잖아. 예시에서는 34.5%까지 「증가」, 61.0%부터 「급증」이었어. 둘 사이 어딘가야."]]'></div>
+  <figure class="scene"><img src="img/s02_numberline.webp" alt="Ikki nuqta o'rtasiga chegara chizuvchi Moa" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Ikki nuqta o'rtasiga chegara chizuvchi Moa</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Nega shu usulni tanlaymiz</h3>
+      <p>① Har bir so'z yozilgan maqolalarning o'sish darajasini to'playmiz. ② «O'sish» deb yozilgan eng katta qiymatni va «keskin o'sish» deb yozilgan eng kichik qiymatni topamiz. ③ Ikkisining o'rtasini chegara qilamiz.</p>
+      <p>Namunalarga eng kam zid keladigan chegarani topishning eng sodda usuli. Bu yerda sodda ko'rildi; namunalar ko'paygan sari chegara aniqlashadi.</p>
+      <p class="easy">Oddiy aytganda: «iliq» va «issiq» so'zlarini odamlar qaysi darajada almashtirishini yig'ib, o'rtasini chegara qilish</p></div>
+    <div class="box math"><h3>Matematikadan qo'rqadigan yordamchi o'rniga so'raydi</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Yordamchi Haru</b>«O'rtasi» formulada qanday yoziladi?</div></div>
+      <span class="f">Chegara = (pastki so'zning eng katta qiymati + yuqori so'zning eng kichik qiymati) ÷ 2</span>
+      <table><tr><th>bo'lak</th><th>O'qilishi va ma'nosi</th></tr>
+        <tr><td>Pastki so'zning eng katta qiymati</td><td>«O'sish» deb yozilgan maqolalarning eng katta o'sish darajasi</td></tr>
+        <tr><td>Yuqori so'zning eng kichik qiymati</td><td>«Keskin o'sish» deb yozilgan maqolalarning eng kichik o'sish darajasi</td></tr>
+        <tr><td>÷ 2</td><td>Ikkisini qo'shib ikkiga bo'lsak, sonlar chizig'ida ikki nuqta o'rtasi chiqadi</td></tr></table>
+      <p><b>Raqam bilan bir marta ko'ring</b> (34.5 + 61.0) ÷ 2 = 95.5 ÷ 2 = <b>47.75%</b>. Bu qiymatdan yuqori bo'lsa «keskin o'sish». Xuddi shunday «ozgina o'sish» va «o'sish» o'rtasidagi chegara (8.1 + 23.1) ÷ 2 = 15.6%.</p>
+      <p class="easy">Maktab matematikasi bilan qarasak: sonlar chizig'ida ikki nuqtaning o'rtasi va o'rtacha</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Yordamchi Haru</b>Demak, o'rtasini topish ekan! 50% emas, 47.75% bo'lishi namunada sabab bor ekan.</div></div>
+    </div>
+  </div>
+  <p>Bu chegara qiymati birja uchun «bizning maqola uslubi raqamlarni qanchalik kuchli ifodalaydi» degan mezondir. Muhofazakor nashr namunani o'zgartirib chegarani ko'tarishi mumkin.</p>
+  <p class="limit">Bu bosqichning chegarasi: so'zlarni tanladik, lekin sarlavha butunlay qaysi tartibda tuzilishi hali yo'q. → ④ Sarlavha shabloni</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ Qaysi shablonda — kompaniya nomi va raqamni bo'sh joy qilish</h3><span class="chip">Usul: sarlavhadan o'ziga xos qiymatlarni o'chirib qolgan shablonni sanash</span>
+  <div class="talk" data-talk='[["doctor","explain","「새벽게임즈(가상), 3분기 영업이익 108.1% 급증… 41.2억원」에서 회사 이름과 숫자를 지우면 무엇이 남을까요?"],["haru","think","「{회사}, {N}분기 영업이익 {N}% 급증… {N}억원」! 다른 회사에도 그대로 쓸 수 있는 틀이네요."],["moa","happy","틀마다 몇 번 나왔는지 세어 표로 모았어요. 아래 실험에서 볼 수 있어요."]]'></div>
+  <div class="box why"><h3>Nega shablon chiqaramiz</h3>
+    <p>Jurnalist yozgan sarlavha tartibini (kompaniya → davr → ko'rsatkich → o'zgarish → summa) olib foydalansak, o'quvchiga tanish maqola bo'ladi. 3-darajali bot shu shablonga ①–③ da o'rgangan ko'rsatkich, birlik va so'zni joylaydi.</p>
+    <p class="easy">Oddiy aytganda: yaxshi yozilgan xatdan ism va sanani bo'shatib qoldirilgan andoza</p>
+  </div>
+  <details><summary>O'quv kodidagi Python ko'rinishi (bilmasangiz ham bo'ladi)</summary>
+<pre class="code">NUM.sub("{N}", NAME.sub("{kompaniya}", headline))   # kompaniya nomi va raqamni bo'sh joy qilish
+(spans[lower][1] + spans[upper][0]) / 2        # ikki so'z o'rtasidagi chegara (o'rta nuqta)</pre>
+  <p>Birinchi qator sarlavha shablonini oladi, ikkinchisi so'z chegarasini hisoblaydi. To'liq kod <code>newsbot/learner.py</code> da.</p></details>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Amalda ko'ring</p>
+  <h2>Maqola namunalari soniga qarab o'zgaradigan robot-jurnalist</h2>
+  <p class="desc">O'qitiladigan maqolalar sonini tanlasangiz, shuncha maqoladan olingan natija chiqadi. Quyidagi qutiga o'sish darajasini kiritsangiz, o'sha model qaysi so'zni tanlashini ko'rsatadi.</p>
+  <div class="talk" data-talk='[["fruitfly","think","3편만 읽혔을 때 −58.2%를 넣어 봐. 어떤 낱말이 나오는지."],["jupanbot","cheer","3편이면 충분하지 않나요? 저는 3편 보고 다 알았는데!"]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>O'qitilgan maqolalar <select id="nsel"><option value="3">3 ta</option><option value="6">6 ta</option><option value="9">9 ta</option><option value="12">12 ta</option><option value="15">15 ta</option><option value="all" selected>18 ta (hammasi)</option></select></label>
+      <label>O'sish darajasi <input id="rate" type="number" step="0.1" value="24.7" style="width:110px">%</label>
+      <b id="word" style="font-size:20px;color:var(--c)"></b>
+    </div>
+    <div id="line"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><b>① Tez-tez ishlatiladigan ko'rsatkichlar</b><div id="rank" class="out" style="margin-top:6px"></div></div>
+      <div><b>④ Sarlavha shabloni (ko'p uchraganidan)</b><div id="tmpl" class="out" style="margin-top:6px;font-size:14px"></div></div>
+    </div>
+    <details><summary>O'qitilgan namuna maqolalarni ko'rish</summary><div id="corpus" style="font-size:14px"></div></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI hukmi burchagi</p>
+    <h2 style="margin-top:0">Faqat 3 ta maqola o'qigan robot-jurnalistning g'alati javobi</h2>
+    <p>Yuqoridagi tajribada faqat 3 ta o'qitilib −58.2% kiritilsa, robot-jurnalist «ozgina o'sish» deb javob beradi. Operatsion foyda yarimdan ko'proq kamaygan bo'lsa ham.</p>
+    <div class="talk" data-talk='[["jupanbot","think","어… 제가 배운 낱말이 급증, 증가, 소폭 증가뿐이라서 그중 제일 작은 걸 고른 건데요."],["fruitfly","explain","그게 문제야. 배운 적 없는 상황에서도 아는 낱말 중 하나를 자신 있게 골라 버려."],["doctor","explain","AI가 낸 답이 그럴듯해 보여도 「이 답을 낼 만큼 예시를 봤나?」를 먼저 물어야 해요. 줄어든 경우의 예시가 하나도 없었으니 이 답은 믿을 수 없어요."]]'></div>
+    <p>Shuning uchun o'sha paytda ham turli birja maqolalarini tizimli to'plash mumkin bo'lgan BigKinds muhim edi. Namunalar teng taqsimlansa, so'zlar ham teng o'rganiladi.</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Test</p>
+  <h2>Uch savol bilan xulosa</h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p>1. «Pasayish» deb yozilgan eng kichik qiymat −41.2%, «keskin pasayish» deb yozilgan eng katta qiymat −54.9% bo'lsa, ikki so'z o'rtasidagi chegara?</p>
+      <button>−41.2%</button><button>−50.0%</button><button>−48.05%</button>
+      <p class="ex" hidden>(−41.2 + (−54.9)) ÷ 2 = −96.1 ÷ 2 = −48.05%. Bundan ko'proq kamaysa — «keskin pasayish».</p></div>
+    <div class="q" data-answer="0"><p>2. Namunada «yuz million won» 39 marta, «million won» 0 marta uchrasa, bot qaysi pul birligini tanlaydi?</p>
+      <button>yuz million won</button><button>million won</button><button>won</button>
+      <p class="ex" hidden>Eng ko'p ishlatilgan birlikka ergashadi.</p></div>
+    <div class="q" data-answer="1"><p>3. Kam namuna o'qitilgan robot-jurnalistda qanday muammo chiqishi mumkin?</p>
+      <button>Juda sekin ishlaydi</button><button>Ko'rmagan holatda ham biladigan so'zlardan birini ishonch bilan tanlaydi</button><button>Qo'shimchalarni xato qo'yadi</button>
+      <p class="ex" hidden>O'rgatilgan doiradan tashqarida ham javob bergani uchun, namunalar teng borligini odam tekshirishi kerak.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Tarixiy yozuv</p>
+  <h2>2017-yil, yangilik ma'lumotlari bilan robot-jurnalistni o'qitish</h2>
+  <div class="tl">
+    <p><b>2017-yil may–dekabr</b> Koreya Matbuot Fondining yangilik katta ma'lumotlari startap qo'llab-quvvatlash dasturiga tanlandi (yangilik ma'lumotlaridan foydalanish)</p>
+    <p><b>Shu yili</b> turli birja maqolalari BigKinds orqali tizimli yig'ilib, robot-jurnalistning maqola yozish usulini o'rgatishda ishlatildi</p>
+    <p><b>Natija</b> 1-daraja (o'qitilmagan) → 2-daraja (o'rta bosqich) → 3-daraja (o'qitilgandan keyin) birja yangilik boti sifatida yaxshilandi. Batafsil jarayon — 03-qism</p>
+  </div>
+  <p class="src">Jadval manbasi: (Ö)M-Robo ning BigKinds dan foydalanish taqdimot materiali (2017), Money-Robo tanishtiruv sahifasidagi «R&amp;D va qo'llab-quvvatlash dasturlari» ro'yxati (<a href="https://money-robo.com/home/money-robo-intro/">money-robo.com</a>)</p>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Bilim indeksi</p>
+  <div class="kg"><span>#BigKinds</span><span>#yangilik-katta-ma'lumot</span><span>#korpus</span><span>#naqsh-o'rganish</span><span>#shablon</span><span>#o'rta-nuqta</span><span>#so'z-chegarasi</span><span>#o'qitish-ma'lumoti-chetlashishi</span><span>#robot-jurnalistika</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","18편을 다 읽히니 줄어든 경우도 제대로 골라요!"],["doctor","happy","배운 것을 어디에 썼는지, 다음 편에서 세 버전의 뉴스봇으로 확인해 봐요."]]'></div>
+<p><a href="../03_newsbot/">→ 03 · Birja yangilik boti 1·2·3</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, biologik moslik, da'volar va ochiq savollar bitta joyga yig'ilgan. Qidiring, bandni bosib qo'shnilarini ko'ring, «Tushuntirishga o'tish» bilan asosiy matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl qilib yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir necha sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "bigkinds2017__02_teacher__index", "nodes": [{"id": "lab:term/sorry-placeholder", "type": "Term", "label": {"ko": "빈자리(sorry)", "en": "sorry-placeholder", "uz": "bo'sh joy (sorry)"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.", "uz": "Keyinroq to'ldirilishi belgilangan joy; bittasi bo'lsa ham, isbot tugallangan emas."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "uz": "bo'lak (token)"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "uz": "Model matnni o'qiydigan birlik. So'zdan ham mayda bo'linishi mumkin."}}, {"id": "lab:concept/number-line", "type": "Concept", "label": {"ko": "수직선", "en": "Number line", "uz": "Sonlar chizig'i"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "한 줄 위의 자리를 숫자 하나로 적는 자.", "uz": "Bir chiziqdagi o'rinni bitta son bilan yozuvchi o'lchov."}}, {"id": "lab:topic/direct-proof", "type": "Topic", "label": {"ko": "직접 증명", "en": "Direct proof", "uz": "To'g'ridan-to'g'ri isbot"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["logic"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "uz": "Tokenlashtirish"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems", "uz": "Koordinatalar tizimi"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:term/sorry-placeholder", "p": "lab:broader", "o": "lab:topic/direct-proof", "anchor": "#step-4", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/number-line", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#step-3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업","schema:about":[{"@id":"lab:term/sorry-placeholder"},{"@id":"lab:concept/token"},{"@id":"lab:concept/number-line"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/sorry-placeholder","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"빈자리(sorry)","@language":"ko"},{"@value":"sorry-placeholder","@language":"en"}],"skos:definition":[{"@value":"나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-4","lab:broader":[{"@id":"lab:topic/direct-proof"}],"skos:broader":[{"@id":"lab:topic/direct-proof"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/number-line","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수직선","@language":"ko"},{"@value":"Number line","@language":"en"}],"skos:definition":[{"@value":"한 줄 위의 자리를 숫자 하나로 적는 자.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:topic/direct-proof","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"직접 증명","@language":"ko"},{"@value":"Direct proof","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Robot-jurnalistning ustozi, BigKinds — maqolalar bilan maqola yozishni o'rganish · BigKinds 2017", "number": "02", "series": "M-Robo eski versiya 03 · Yangiliklar big data startap qo‘llab-quvvatlash dasturi", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/sorry-placeholder", "lab:concept/token", "lab:concept/number-line"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/02_teacher/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Robot-jurnalistning ustozi, BigKinds — maqolalar bilan maqola yozishni o'rganish · BigKinds 2017. M-Robo eski 03 · Yangilik katta ma'lumotlari startap qo'llab-quvvatlash dasturi, v1.1.", "title_ko": "로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017", "series_ko": "M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업", "suggestedCitation_ko": "안상선 (2026). 로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017. M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Muallif · Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (Ö)M-Robo<br>2017-yil Koreya Matbuot Fondining yangilik katta ma'lumotlari startap qo'llab-quvvatlash dasturi natijasi o'sha paytdagi manba kodga asoslanib qayta yaratilib tanishtirildi. Namunaviy maqolalar laboratoriya yozgan xayoliy matnlar; investitsiya tavsiyasi emas.</div></footer>
+
+<script>
+(function(){
+  var nsel=document.getElementById('nsel'),rate=document.getElementById('rate'),word=document.getElementById('word'),M=null;
+  function load(){var n=nsel.value;Lab.getJSON('../api/v1/'+(n==='all'?'learn.json':'learn/n'+n+'.json')).then(function(m){M=m;render();}).catch(function(e){word.textContent='O\'qib bo\'lmadi: '+e.message;});}
+  function pick(r){if(!M.cuts.length)return M.words[0]||'?';var w=M.cuts[0].below;M.cuts.forEach(function(c){if(r>=c.at)w=c.above;});return w;}
+  function render(){
+    var r=parseFloat(rate.value);word.textContent=isNaN(r)?'':'→ 「'+pick(r)+'」';
+    var W=720,H=110,lo=-80,hi=120;function X(v){return 30+(W-60)*(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo);}
+    var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="O\'sish darajasi sonlar chizig\'i va so\'z chegarasi"><line x1="30" x2="'+(W-30)+'" y1="60" y2="60" stroke="#566078"/>';
+    [-80,-40,0,40,80,120].forEach(function(t){s+='<text x="'+X(t)+'" y="80" font-size="11" text-anchor="middle" fill="#566078">'+t+'%</text>';});
+    var pal=['#c0392b','#e07b39','#a07d12','#4d7a2a','#2f5f9e','#7a5fb0'];
+    Object.keys(M.spans).forEach(function(w,i){var sp=M.spans[w];s+='<rect x="'+X(sp.min)+'" y="44" width="'+Math.max(4,X(sp.max)-X(sp.min))+'" height="10" fill="'+pal[i%6]+'" rx="3"/><text x="'+X((sp.min+sp.max)/2)+'" y="'+(i%2?100:38)+'" font-size="12" text-anchor="middle" fill="'+pal[i%6]+'">'+w+'</text>';});
+    M.cuts.forEach(function(c){s+='<line x1="'+X(c.at)+'" x2="'+X(c.at)+'" y1="20" y2="66" stroke="#1d2433" stroke-dasharray="3 3"/><text x="'+X(c.at)+'" y="16" font-size="10" text-anchor="middle">'+c.at+'</text>';});
+    if(!isNaN(r))s+='<circle cx="'+X(r)+'" cy="60" r="6" fill="#1d2433"/>';
+    document.getElementById('line').innerHTML=s+'</svg>';
+    document.getElementById('rank').innerHTML=M.field_rank.map(function(f){return Lab.esc(f.name)+' <b>'+f.count+'</b>';}).join(' · ')+'<br><small>Pul birligi: '+M.unit+' (yuz million won '+M.units['억원']+'marta · million won '+M.units['백만원']+'marta)</small>';
+    document.getElementById('tmpl').innerHTML=M.templates.slice(0,6).map(function(t){return '<div>'+Lab.esc(t.template)+' <b>×'+t.count+'</b></div>';}).join('');
+    document.getElementById('corpus').innerHTML=M.corpus.map(function(a,i){return '<p><b>'+(i+1)+'. '+Lab.esc(a.headline)+'</b><br>'+Lab.esc(a.body)+'</p>';}).join('');
+  }
+  nsel.addEventListener('change',load);rate.addEventListener('input',function(){if(M)render();});load();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

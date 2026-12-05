@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The teacher of the robot reporter, BIG KINDS — learning how to write articles from articles · BIG KINDS 2017</title>
+<meta name="description" content="A service introduction where you can step through how the robot reporter learns &quot;what data and how&quot; to write from securities articles in the news big data (BIG KINDS). Rebuilt from the source code of that time.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="The robot journalist's teacher, BigKinds">
+<meta property="og:description" content="How the robot reporter's word choice changes as you feed it more article examples">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_02.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="The teacher of the robot reporter, BIG KINDS — learning how to write articles from articles · BIG KINDS 2017">
+<meta name="dc.title" content="The teacher of the robot reporter, BIG KINDS — learning how to write articles from articles · BIG KINDS 2017">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="M-Robo Legacy 03 · News Big Data Startup Support Program">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BIG KINDS 2017 · 02 Teacher</b>
+<nav><a href="#summary">3-line summary</a><a href="#flow">Big picture</a><a href="#step-1">Steps</a><a href="#demo">Try it</a><a href="#ai-check">AI judgment</a><a href="#quiz">Quiz</a><a href="../">← Index</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">02 · M-Robo use BigKinds</span>
+  <h1>The teacher of the robot reporter, BIG KINDS<br>Taught how to write articles by having it read articles</h1>
+  <p class="lead">To write a securities article, you must answer two questions: "what data do I write from?" and "how do I write the article?" The robot reporter learned those answers from the securities articles in the news big data.</p>
+  <img class="cover" src="img/cover_02.webp" alt="Intern Sia carrying a bundle of articles and Intern Moa marking word boundaries on the number line on the board" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:happy" alt="Doctor"><img data-crew="haru:think" alt="Assistant Haru"><img data-crew="sia:explain" alt="Intern Sia"><img data-crew="moa:happy" alt="Intern Moa"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="fruitfly:think" alt="Fruit Fly Researcher"></div>
+  <p class="note-origin">This service introduces a learning course that (Corp.) M-Robo built in 2017 using BIG KINDS (a news big-data analysis service from the Korea Press Foundation) in the Korea Press Foundation's news big data startup support program. It is <b>re-implemented today from the source code produced at the time</b>. Original press articles are copyrighted and not included; instead the same learning is reproduced with 18 example articles written by the lab.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>New here? This page in 3 lines</b>
+    <ol>
+      <li><b>What:</b> By reading example articles, the robot reporter learns ① which items to write about ② which units to use ③ which words to choose ④ which template to build headlines from.</li>
+      <li><b>Why it matters:</b> Writing down rules one by one by hand never ends. Articles that are already well written are the best textbook.</li>
+      <li><b>At work:</b> The same method (collect good examples → extract patterns) is used when matching a company's report or notice style for automatic writing.</li>
+    </ol>
+    <p style="margin:10px 0 0">You can read to the end without knowing code or formulas.</p>
+    <details><summary>English abbreviations explained</summary>
+      <p>BIG KINDS = a news big-data analysis service of the Korea Press Foundation · Corpus = a bundle of text collected for learning · Template = a sentence frame with blanks</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Cast</p>
+  <h2>Today's lab members</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Doctor</b><span>The teacher who guides you. Starts by explaining "why we learn from examples."</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Assistant Haru</b><span>Struggles with formulas but keeps asking until the end.</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Intern Sia</b><span>Finds and gathers example articles. Today brought 18.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Intern Moa</b><span>Record keeper who puts the learned results into tables.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>A hasty student who says "I've learned it all" after reading only a few.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Fruit Fly Researcher</b><span>The skeptic who always asks, "How many articles did you read to learn it?"</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Why a teacher was needed</p>
+  <h2>Disclosures are number tables, articles are sentences</h2>
+  <div class="talk" data-talk='[["doctor","explain","공시에는 숫자가 수십 개 있어요. 그중 기자는 무엇을 골라 제목에 올릴까요? 영업이익이 24% 늘면 「증가」일까요, 「급증」일까요?"],["haru","think","그건… 기자마다 느낌으로 정하는 거 아니에요?"],["sia","explain","그래서 기사를 많이 모아 봤어요. 모아 놓고 보니 기자들 사이에 꽤 일정한 습관이 있었어요."],["doctor","calm","그 습관을 기계가 찾아내게 하는 게 이 단계예요. 당시 빅카인즈는 증권 기사를 체계적으로 모아 볼 수 있어서 최고의 선생님이었어요."]]'></div>
+  <div class="daily">
+    <div><b>In everyday terms</b>A new employee reads a bundle of senior staff reports and picks up the company's writing style</div>
+    <div><b>In the newsroom</b>A trainee reporter looks through past article clippings and absorbs "this is how an earnings article is written"</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Big picture</p>
+  <h2>Extract four things from the example articles</h2>
+  <p class="desc">What you learned in the previous stage becomes the material for the next stage. The results go straight into the 03 news bot stages 2 and 3.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① What</b>Ranking of frequently used items</a>
+    <a href="#step-2"><b>② In what units</b>Hundreds of millions of won and %p</a>
+    <a href="#step-3"><b>③ With what words</b>Boundaries of surged, increased, slightly increased</a>
+    <a href="#step-4"><b>④ In what template</b>Headline template and frequency</a>
+  </div>
+  <p class="src">Previous concept → <a href="../01_dilemma/">01 The investment information dilemma</a> → this page → Next concept <a href="../03_newsbot/">03 News bot stages 1·2·3</a></p>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① What to write — counting item rankings</h3><span class="chip">Method: count items in each article and rank them</span>
+  <div class="talk" data-talk='[["doctor","explain","공시표에는 매출액, 영업이익, 당기순이익, 자산, 부채… 많아요. 기사에는 무엇이 가장 많이 나왔을까요?"],["jupanbot","cheer","매출액이요! 회사는 많이 팔아야 하니까요!"],["moa","explain","세어 보니 영업이익 16편, 매출액 14편, 당기순이익 4편이었어요. 1등은 영업이익이에요."]]'></div>
+  <figure class="scene"><img src="img/s02_corpus.webp" alt="Sia sorting the article bundle and Moa collecting the counts" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Sia sorting the article bundle and Moa collecting the counts</figcaption></figure>
+  <div class="box why"><h3>Why count?</h3>
+    <p>We assumed the item a reporter writes about most is the item readers most want to know. So the stage-3 bot puts operating profit first in the headline (an item whose sign changed goes first).</p>
+    <p class="easy">Simply put: putting the most-ordered dish at the top of the menu</p>
+  </div>
+  <p class="limit">Limit of this stage: We know what to write, but not yet what shape the numbers should take. → ② Units</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② In what units — hundreds of millions of won and %p</h3><span class="chip">Method: compare how often each unit word appears</span>
+  <div class="talk" data-talk='[["doctor","explain","공시는 금액을 백만 원 단위로 적어요. 기사도 그럴까요?"],["sia","think","18편에서 「억원」은 39번, 「백만원」은 한 번도 안 나왔어요."],["fruitfly","explain","지분 기사 두 편은 %가 아니라 %p, %포인트를 썼어. 비율끼리 뺀 값이니까."]]'></div>
+  <div class="box why"><h3>Why follow the unit?</h3>
+    <p>Readers expect the units they're used to in articles. "₩4.12 billion" is easier to take in than "412,000 million won". The bot picks the most-used unit and uses it from version 2 on.</p>
+    <p class="easy">Simply put: saying "172 centimeters" instead of "1,720 millimeters" for height</p>
+  </div>
+  <p class="limit">Limit of this stage: The number shape is fixed, but 24.7% and 108.1% both come out as the same "increased", so the difference is not felt. → ③ Words</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ With what words — choosing words by rate of change</h3><span class="chip">Method: look at the rate-of-change range for each word and set the boundary</span>
+  <div class="talk" data-talk='[["doctor","explain","기사들은 「급증」 「증가」 「소폭 증가」를 섞어 써요. 어디서부터 급증일까요?"],["jupanbot","cheer","딱 50%부터 급증이죠! 반올림하기 좋잖아요."],["fruitfly","think","그건 네가 정한 거잖아. 예시에서는 34.5%까지 「증가」, 61.0%부터 「급증」이었어. 둘 사이 어딘가야."]]'></div>
+  <figure class="scene"><img src="img/s02_numberline.webp" alt="Moa drawing a boundary at the midpoint of two points" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Moa drawing a boundary at the midpoint of two points</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Why this method?</h3>
+      <p>① For each word, collect the rates of change in the articles that used it. ② Find the largest value used with "increased" and the smallest value used with "surged". ③ Take the midpoint of those two as the boundary.</p>
+      <p>This is the simplest way to find a boundary that least conflicts with the examples. Here we kept it simple; with more examples the boundary becomes more accurate.</p>
+      <p class="easy">Simply put: collecting the degrees at which people switch between "warm" and "hot" and setting the boundary between them</p></div>
+    <div class="box math"><h3>The assistant, who finds math formulas hard, asks on your behalf</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Assistant Haru</b>How do you write "midpoint" as a formula?</div></div>
+      <span class="f">Boundary = (largest value of the lower word + smallest value of the upper word) ÷ 2</span>
+      <table><tr><th>piece</th><th>How to read it and what it means</th></tr>
+        <tr><td>Largest value of the lower word</td><td>The largest rate of change in articles written as "increased"</td></tr>
+        <tr><td>Smallest value of the upper word</td><td>The smallest rate of change in articles written as "surged"</td></tr>
+        <tr><td>÷ 2</td><td>Add the two values and halve them: the midpoint of two points on the number line</td></tr></table>
+      <p><b>Try the numbers</b> (34.5 + 61.0) ÷ 2 = 95.5 ÷ 2 = <b>47.75%</b>. At or above this, it's "surged". By the same method, the boundary between "slightly increased" and "increased" is (8.1 + 23.1) ÷ 2 = 15.6%.</p>
+      <p class="easy">In school math: the midpoint of two points on a number line, and the average</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Assistant Haru</b>So it was finding the midpoint! The reason it's 47.75% and not 50% is in the examples.</div></div>
+    </div>
+  </div>
+  <p>This boundary value is a standard for how strongly your company's article style expresses numbers. A conservative outlet could raise the boundary by changing the examples.</p>
+  <p class="limit">Limit of this stage: We picked the words, but the order of the whole headline is still open. → ④ Headline template</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ In what template — company name and numbers as blanks</h3><span class="chip">Method: remove unique values from the headline and count the remaining template</span>
+  <div class="talk" data-talk='[["doctor","explain","「새벽게임즈(가상), 3분기 영업이익 108.1% 급증… 41.2억원」에서 회사 이름과 숫자를 지우면 무엇이 남을까요?"],["haru","think","「{회사}, {N}분기 영업이익 {N}% 급증… {N}억원」! 다른 회사에도 그대로 쓸 수 있는 틀이네요."],["moa","happy","틀마다 몇 번 나왔는지 세어 표로 모았어요. 아래 실험에서 볼 수 있어요."]]'></div>
+  <div class="box why"><h3>Why extract the template?</h3>
+    <p>If you borrow the order human-written headlines use (company → period → item → change → amount), the article feels familiar to readers. The stage-3 bot fills this frame with the items, units, and words learned in ①–③.</p>
+    <p class="easy">Simply put: a good letter's form with only the name and date left blank</p>
+  </div>
+  <details><summary>Seen as the Python code of the lesson (you don't need to know it)</summary>
+<pre class="code">NUM.sub("{N}", NAME.sub("{company}", headline))   # replace company name and numbers with blanks
+(spans[lower][1] + spans[upper][0]) / 2        # boundary between two words (midpoint)</pre>
+  <p>The first line extracts the headline template, the second computes the word boundary. The full code is in <code>newsbot/learner.py</code>.</p></details>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Try it yourself</p>
+  <h2>The robot reporter changes depending on how many example articles it read</h2>
+  <p class="desc">Pick how many articles to read, and you get results learned only from that many. Enter a rate of change in the box below and it shows the words that model would choose.</p>
+  <div class="talk" data-talk='[["fruitfly","think","3편만 읽혔을 때 −58.2%를 넣어 봐. 어떤 낱말이 나오는지."],["jupanbot","cheer","3편이면 충분하지 않나요? 저는 3편 보고 다 알았는데!"]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>Articles read <select id="nsel"><option value="3">3</option><option value="6">6</option><option value="9">9</option><option value="12">12</option><option value="15">15</option><option value="all" selected>18 (all)</option></select></label>
+      <label>Rate of change <input id="rate" type="number" step="0.1" value="24.7" style="width:110px">%</label>
+      <b id="word" style="font-size:20px;color:var(--c)"></b>
+    </div>
+    <div id="line"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><b>① Frequently used items</b><div id="rank" class="out" style="margin-top:6px"></div></div>
+      <div><b>④ Headline template (most common first)</b><div id="tmpl" class="out" style="margin-top:6px;font-size:14px"></div></div>
+    </div>
+    <details><summary>View the example articles read</summary><div id="corpus" style="font-size:14px"></div></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI judgment corner</p>
+    <h2 style="margin-top:0">The strange answer from a robot reporter that read only 3 articles</h2>
+    <p>In the experiment above, if it reads only 3 articles and you enter −58.2%, the robot reporter answers "slightly increased," even though operating profit fell by more than half.</p>
+    <div class="talk" data-talk='[["jupanbot","think","어… 제가 배운 낱말이 급증, 증가, 소폭 증가뿐이라서 그중 제일 작은 걸 고른 건데요."],["fruitfly","explain","그게 문제야. 배운 적 없는 상황에서도 아는 낱말 중 하나를 자신 있게 골라 버려."],["doctor","explain","AI가 낸 답이 그럴듯해 보여도 「이 답을 낼 만큼 예시를 봤나?」를 먼저 물어야 해요. 줄어든 경우의 예시가 하나도 없었으니 이 답은 믿을 수 없어요."]]'></div>
+    <p>That is why BIG KINDS, which could systematically gather varied securities articles, mattered back then. Words are learned evenly only when examples are gathered evenly.</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Check quiz</p>
+  <h2>Summary in three questions</h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p>1. If the smallest value used with "decreased" is −41.2% and the largest used with "plunged" is −54.9%, what is the boundary between the two words?</p>
+      <button>−41.2%</button><button>−50.0%</button><button>−48.05%</button>
+      <p class="ex" hidden>(−41.2 + (−54.9)) ÷ 2 = −96.1 ÷ 2 = −48.05%. Any further drop counts as "plunged."</p></div>
+    <div class="q" data-answer="0"><p>2. If "hundreds of millions of won" appeared 39 times and "millions of won" 0 times in the examples, which amount unit does the bot choose?</p>
+      <button>Hundreds of millions of won</button><button>Millions of won</button><button>Won</button>
+      <p class="ex" hidden>It follows the most-used unit.</p></div>
+    <div class="q" data-answer="1"><p>3. What is likely to go wrong for a robot reporter that read few examples?</p>
+      <button>It becomes too slow</button><button>It confidently picks a word it knows even for cases it has never seen</button><button>It gets the particles wrong</button>
+      <p class="ex" hidden>Because it gives answers even outside the range it learned, a person must check that the examples are evenly distributed.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Historical record</p>
+  <h2>2017: teaching a robot reporter with news data</h2>
+  <div class="tl">
+    <p><b>May–December 2017</b> Selected for the Korea Press Foundation's news big data startup support program (using news data)</p>
+    <p><b>Same year</b> Systematically collected varied securities articles via BIG KINDS and used them to teach the robot reporter how to write articles</p>
+    <p><b>Result</b> Improved from stage 1 (before learning) → stage 2 (mid-learning) → stage 3 (after learning) securities news bots. Details in Part 03</p>
+  </div>
+  <p class="src">Schedule source: (Corp.) M-Robo's BIG KINDS case presentation (2017); the "R&amp;D and support programs" list on the Money-Robo intro page (<a href="https://money-robo.com/home/money-robo-intro/">money-robo.com</a>)</p>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Knowledge index</p>
+  <div class="kg"><span>#BIGKINDS</span><span>#NewsBigData</span><span>#Corpus</span><span>#PatternLearning</span><span>#Template</span><span>#Midpoint</span><span>#WordBoundary</span><span>#TrainingDataBias</span><span>#RobotJournalism</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","18편을 다 읽히니 줄어든 경우도 제대로 골라요!"],["doctor","happy","배운 것을 어디에 썼는지, 다음 편에서 세 버전의 뉴스봇으로 확인해 봐요."]]'></div>
+<p><a href="../03_newsbot/">→ 03 · News bot stages 1·2·3</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers the concepts, methods, biological correspondences, claims, and open questions on this page in one place. Search, click an item to see its neighbors, and use "Go to explanation" to return to the body text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index with sources as a file. Use it for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), or merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "bigkinds2017__02_teacher__index", "nodes": [{"id": "lab:term/sorry-placeholder", "type": "Term", "label": {"ko": "빈자리(sorry)", "en": "sorry-placeholder"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.", "en": "A marker left for filling in later. If even one remains, the proof is not complete."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "en": "The unit a model reads text in. Sometimes split finer than a word."}}, {"id": "lab:concept/number-line", "type": "Concept", "label": {"ko": "수직선", "en": "Number line"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "한 줄 위의 자리를 숫자 하나로 적는 자.", "en": "A ruler that records a position on one line as a single number."}}, {"id": "lab:topic/direct-proof", "type": "Topic", "label": {"ko": "직접 증명", "en": "Direct proof"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["logic"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:term/sorry-placeholder", "p": "lab:broader", "o": "lab:topic/direct-proof", "anchor": "#step-4", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/number-line", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#step-3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업","schema:about":[{"@id":"lab:term/sorry-placeholder"},{"@id":"lab:concept/token"},{"@id":"lab:concept/number-line"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/sorry-placeholder","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"빈자리(sorry)","@language":"ko"},{"@value":"sorry-placeholder","@language":"en"}],"skos:definition":[{"@value":"나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-4","lab:broader":[{"@id":"lab:topic/direct-proof"}],"skos:broader":[{"@id":"lab:topic/direct-proof"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/number-line","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수직선","@language":"ko"},{"@value":"Number line","@language":"en"}],"skos:definition":[{"@value":"한 줄 위의 자리를 숫자 하나로 적는 자.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:topic/direct-proof","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"직접 증명","@language":"ko"},{"@value":"Direct proof","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "The teacher of the robot reporter, BIG KINDS — learning how to write articles from articles · BIG KINDS 2017", "number": "02", "series": "M-Robo Legacy 03 · News Big Data Startup Support Program", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/sorry-placeholder", "lab:concept/token", "lab:concept/number-line"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/02_teacher/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). The teacher of the robot reporter, BIG KINDS — learning how to write articles from articles · BIG KINDS 2017. M-Robo Legacy 03 · News big data startup support program, v1.1.", "title_ko": "로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017", "series_ko": "M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업", "suggestedCitation_ko": "안상선 (2026). 로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017. M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Written by Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo<br>Introduces the results of the 2017 Korea Press Foundation news big data startup support program, re-implemented from the source code of that time. The example articles are fictional articles written by the lab, and this is not investment advice.</div></footer>
+
+<script>
+(function(){
+  var nsel=document.getElementById('nsel'),rate=document.getElementById('rate'),word=document.getElementById('word'),M=null;
+  function load(){var n=nsel.value;Lab.getJSON('../api/v1/'+(n==='all'?'learn.json':'learn/n'+n+'.json')).then(function(m){M=m;render();}).catch(function(e){word.textContent='Failed to read: '+e.message;});}
+  function pick(r){if(!M.cuts.length)return M.words[0]||'?';var w=M.cuts[0].below;M.cuts.forEach(function(c){if(r>=c.at)w=c.above;});return w;}
+  function render(){
+    var r=parseFloat(rate.value);word.textContent=isNaN(r)?'':'→ 「'+pick(r)+'」';
+    var W=720,H=110,lo=-80,hi=120;function X(v){return 30+(W-60)*(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo);}
+    var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Rate-of-change number line and word boundaries"><line x1="30" x2="'+(W-30)+'" y1="60" y2="60" stroke="#566078"/>';
+    [-80,-40,0,40,80,120].forEach(function(t){s+='<text x="'+X(t)+'" y="80" font-size="11" text-anchor="middle" fill="#566078">'+t+'%</text>';});
+    var pal=['#c0392b','#e07b39','#a07d12','#4d7a2a','#2f5f9e','#7a5fb0'];
+    Object.keys(M.spans).forEach(function(w,i){var sp=M.spans[w];s+='<rect x="'+X(sp.min)+'" y="44" width="'+Math.max(4,X(sp.max)-X(sp.min))+'" height="10" fill="'+pal[i%6]+'" rx="3"/><text x="'+X((sp.min+sp.max)/2)+'" y="'+(i%2?100:38)+'" font-size="12" text-anchor="middle" fill="'+pal[i%6]+'">'+w+'</text>';});
+    M.cuts.forEach(function(c){s+='<line x1="'+X(c.at)+'" x2="'+X(c.at)+'" y1="20" y2="66" stroke="#1d2433" stroke-dasharray="3 3"/><text x="'+X(c.at)+'" y="16" font-size="10" text-anchor="middle">'+c.at+'</text>';});
+    if(!isNaN(r))s+='<circle cx="'+X(r)+'" cy="60" r="6" fill="#1d2433"/>';
+    document.getElementById('line').innerHTML=s+'</svg>';
+    document.getElementById('rank').innerHTML=M.field_rank.map(function(f){return Lab.esc(f.name)+' <b>'+f.count+'</b>';}).join(' · ')+'<br><small>Amount unit: '+M.unit+' (hundreds of millions '+M.units['억원']+'times · millions '+M.units['백만원']+'times)</small>';
+    document.getElementById('tmpl').innerHTML=M.templates.slice(0,6).map(function(t){return '<div>'+Lab.esc(t.template)+' <b>×'+t.count+'</b></div>';}).join('');
+    document.getElementById('corpus').innerHTML=M.corpus.map(function(a,i){return '<p><b>'+(i+1)+'. '+Lab.esc(a.headline)+'</b><br>'+Lab.esc(a.body)+'</p>';}).join('');
+  }
+  nsel.addEventListener('change',load);rate.addEventListener('input',function(){if(M)render();});load();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

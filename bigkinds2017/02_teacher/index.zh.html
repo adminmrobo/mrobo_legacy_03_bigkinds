@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器人记者的老师，BigKinds — 通过阅读新闻学习写新闻 · BigKinds 2017</title>
+<meta name="description" content="直接操作机器人记者如何利用新闻大数据（BigKinds）中的证券新闻学习“用什么数据”“怎么写”的服务介绍。依据当时源代码重新实现。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="机器人记者的老师，BIG KINDS">
+<meta property="og:description" content="新闻示例增多时，机器人记者的用词如何变化">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_02.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="机器人记者的老师，BigKinds — 通过阅读新闻学习写新闻 · BigKinds 2017">
+<meta name="dc.title" content="机器人记者的老师，BigKinds — 通过阅读新闻学习写新闻 · BigKinds 2017">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="M-Robo 遗留项目 03 · 新闻大数据初创企业支援项目">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 02 老师</b>
+<nav><a href="#summary">三句话总结</a><a href="#flow">大图景</a><a href="#step-1">步骤</a><a href="#demo">亲自试试</a><a href="#ai-check">AI判断</a><a href="#quiz">测验</a><a href="../">← 目录</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">02 · M-Robo use BigKinds</span>
+  <h1>机器人记者的老师，BigKinds<br>靠阅读新闻来教会写新闻的方法</h1>
+  <p class="lead">要写证券新闻，需要回答两个问题：「用什么数据来写？」「怎样写新闻？」机器人记者是从新闻大数据中的证券新闻里学到这些答案的。</p>
+  <img class="cover" src="img/cover_02.webp" alt="搬运新闻资料的实习生西娅与在黑板数轴上标注用词边界的实习生茉雅" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:happy" alt="博士"><img data-crew="haru:think" alt="助手 Haru"><img data-crew="sia:explain" alt="实习生西娅"><img data-crew="moa:happy" alt="实习生茉雅"><img data-crew="jupanbot:cheer" alt="算盘宝"><img data-crew="fruitfly:think" alt="果蝇研究员"></div>
+  <p class="note-origin">本服务介绍的是（株）M-Robo在2017年韩国言论振兴财团新闻大数据创业支持项目中，利用BigKinds（韩国言论振兴财团的新闻大数据分析服务）制作的学习课程。<b>依据当时制作的源代码重新实现</b>。由于媒体新闻原文有版权，不予收录，改用研究室亲自撰写的18篇示例新闻重现同样的学习过程。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初次到访者 — 三句话看懂本页</b>
+    <ol>
+      <li><b>内容：</b>让机器人记者阅读新闻示例，学习①用什么项目 ②用什么单位 ③选什么词 ④标题用什么框架。</li>
+      <li><b>为什么重要：</b>如果人手逐条写下规则，永无止境。已经写得很好的新闻才是最好的教材。</li>
+      <li><b>在工作中：</b>将公司报告和公告的文体调整为自动写作时，也采用同样的方法（收集好的示例 → 归纳模式）。</li>
+    </ol>
+    <p style="margin:10px 0 0">不懂代码和公式也能读完。</p>
+    <details><summary>英文缩写解释</summary>
+      <p>BIG KINDS（BigKinds）= 韩国言论振兴财团的新闻大数据分析服务 · 语料库 = 为学习而收集的文本集合 · 模板 = 带空位的句子框架</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">登场人物</p>
+  <h2>今天研究室的成员们</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>博士</b><span>负责讲解的老师。先说“为什么要从示例中学习”。</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>助手 Haru</b><span>虽然不擅长公式，但会一直追问到底。</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>实习生西娅</b><span>负责寻找并收集新闻示例的人。今天带来了18篇。</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>实习生茉雅</b><span>负责把学习结果整理成表格保存的记录员。</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>算盘宝</b><span>只读几篇就说“全学会了”的急性子学生。</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>果蝇研究员</b><span>一定会问“读了几篇就学会了？”的怀疑派。</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">为什么需要老师</p>
+  <h2>公告是数字表，新闻是文章</h2>
+  <div class="talk" data-talk='[["doctor","explain","공시에는 숫자가 수십 개 있어요. 그중 기자는 무엇을 골라 제목에 올릴까요? 영업이익이 24% 늘면 「증가」일까요, 「급증」일까요?"],["haru","think","그건… 기자마다 느낌으로 정하는 거 아니에요?"],["sia","explain","그래서 기사를 많이 모아 봤어요. 모아 놓고 보니 기자들 사이에 꽤 일정한 습관이 있었어요."],["doctor","calm","그 습관을 기계가 찾아내게 하는 게 이 단계예요. 당시 빅카인즈는 증권 기사를 체계적으로 모아 볼 수 있어서 최고의 선생님이었어요."]]'></div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>新员工阅读前辈的报告，熟悉公司文风的情形</div>
+    <div><b>在新闻现场</b>实习记者翻阅过去的新闻剪报，熟记「业绩新闻这样写」的情形</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">大图景</p>
+  <h2>从示例新闻中提取四件事</h2>
+  <p class="desc">前一阶段学到的东西，会成为下一阶段的材料。学习结果会直接用于03篇新闻机器人第2、3代。</p>
+  <div class="flow">
+    <a href="#step-1"><b>① 写什么</b>常用项目排名</a>
+    <a href="#step-2"><b>② 用什么单位</b>亿韩元·百分点</a>
+    <a href="#step-3"><b>③ 用什么词</b>暴增·增加·小幅增加的界线</a>
+    <a href="#step-4"><b>④ 用什么框架</b>标题框架与频率</a>
+  </div>
+  <p class="src">前一概念 → <a href="../01_dilemma/">01 投资信息困境</a> → 本页 → 下一概念 <a href="../03_newsbot/">03 证券新闻机器人 第1·2·3代</a></p>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① 写什么 — 项目排名统计</h3><span class="chip">方法：统计每篇新闻中出现的项目并排名</span>
+  <div class="talk" data-talk='[["doctor","explain","공시표에는 매출액, 영업이익, 당기순이익, 자산, 부채… 많아요. 기사에는 무엇이 가장 많이 나왔을까요?"],["jupanbot","cheer","매출액이요! 회사는 많이 팔아야 하니까요!"],["moa","explain","세어 보니 영업이익 16편, 매출액 14편, 당기순이익 4편이었어요. 1등은 영업이익이에요."]]'></div>
+  <figure class="scene"><img src="img/s02_corpus.webp" alt="分类新闻文本的西娅，以及统计汇总的茉雅" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>分类新闻文本的西娅，以及统计汇总的茉雅</figcaption></figure>
+  <div class="box why"><h3>为什么要统计</h3>
+    <p>我们认为记者最常用的项目，就是读者最关心的项目。因此第3代机器人会把营业利润放在标题最前面（如果有符号改变的项目，则优先放它）。</p>
+    <p class="easy">简单说：把客人最常点的菜放在菜单最上面</p>
+  </div>
+  <p class="limit">这一阶段的局限：知道了该写什么，但还不知道数字应该用什么形式来写。→ ② 单位</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② 用什么单位 — 亿韩元与百分点</h3><span class="chip">方法：比较单位词出现的次数</span>
+  <div class="talk" data-talk='[["doctor","explain","공시는 금액을 백만 원 단위로 적어요. 기사도 그럴까요?"],["sia","think","18편에서 「억원」은 39번, 「백만원」은 한 번도 안 나왔어요."],["fruitfly","explain","지분 기사 두 편은 %가 아니라 %p, %포인트를 썼어. 비율끼리 뺀 값이니까."]]'></div>
+  <div class="box why"><h3>为什么要跟随单位</h3>
+    <p>독자는 기사에서 익숙한 단위를 기대합니다. 「412,000백만원」보다 「4,120억원」이 한눈에 들어옵니다. 봇은 가장 많이 쓰인 단위를 골라 2차 버전부터 씁니다.</p>
+    <p class="easy">简单说：身高说「172厘米」而不是「1,720毫米」</p>
+  </div>
+  <p class="limit">这一阶段的局限：数字形式对了，但把24.7%和108.1%都写成同样的「增加」，就感受不到差异。→ ③ 词语</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ 用什么词 — 按变化率选择词语</h3><span class="chip">方法：根据各词语所用变化率的范围确定界线</span>
+  <div class="talk" data-talk='[["doctor","explain","기사들은 「급증」 「증가」 「소폭 증가」를 섞어 써요. 어디서부터 급증일까요?"],["jupanbot","cheer","딱 50%부터 급증이죠! 반올림하기 좋잖아요."],["fruitfly","think","그건 네가 정한 거잖아. 예시에서는 34.5%까지 「증가」, 61.0%부터 「급증」이었어. 둘 사이 어딘가야."]]'></div>
+  <figure class="scene"><img src="img/s02_numberline.webp" alt="在两点的正中间划定界线的西娅" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>在两点的正中间划定界线的西娅</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>为什么用这个方法</h3>
+      <p>① 收集每个词语所用新闻的变化率。② 找出「增加」中的最大值和「暴增」中的最小值。③ 以两者的中点作为界线。</p>
+      <p>这是与示例最不冲突的界线的最简单方法。这里采用了简化处理，示例增多后界线会更精确。</p>
+      <p class="easy">简单说：收集人们在几度时把「温暖」改说成「炎热」，并以此划定中间界线的做法</p></div>
+    <div class="box math"><h3>不擅长数学公式的助手替大家发问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>「中点」用算式怎么表示？</div></div>
+      <span class="f">界线 = (下方词语的最大值 + 上方词语的最小值) ÷ 2</span>
+      <table><tr><th>片段</th><th>阅读方法与含义</th></tr>
+        <tr><td>下方词语的最大值</td><td>「增加」新闻中的最大变化率</td></tr>
+        <tr><td>上方词语的最小值</td><td>「暴增」新闻中的最小变化率</td></tr>
+        <tr><td>÷ 2</td><td>两值相加再除以2，就是数轴上两点的中间</td></tr></table>
+      <p><b>用数字试算一次</b> (34.5 + 61.0) ÷ 2 = 95.5 ÷ 2 = <b>47.75%</b>。达到此值以上即为「暴增」。同理，「小幅增加」与「增加」的界线为 (8.1 + 23.1) ÷ 2 = 15.6%。</p>
+      <p class="easy">用学校数学来看：数轴上两点的中点，以及平均值</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>原来是求加权中点！答案不是50%而是47.75%，理由就在示例里。</div></div>
+    </div>
+  </div>
+  <p>这个界线值在工作中代表「我们公司的新闻文体对数字的表达有多强烈」的标准。若是保守的媒体，可以通过更换示例来提高界线。</p>
+  <p class="limit">这一阶段的局限：词语已经选好，但整个标题应该按什么顺序排列还没解决。→ ④ 标题框架</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ 用什么框架 — 把公司名和数字变成空位</h3><span class="chip">方法：删除标题中的专有值，统计剩下的框架</span>
+  <div class="talk" data-talk='[["doctor","explain","「새벽게임즈(가상), 3분기 영업이익 108.1% 급증… 41.2억원」에서 회사 이름과 숫자를 지우면 무엇이 남을까요?"],["haru","think","「{회사}, {N}분기 영업이익 {N}% 급증… {N}억원」! 다른 회사에도 그대로 쓸 수 있는 틀이네요."],["moa","happy","틀마다 몇 번 나왔는지 세어 표로 모았어요. 아래 실험에서 볼 수 있어요."]]'></div>
+  <div class="box why"><h3>为什么要提取框架</h3>
+    <p>如果直接借用人类撰写标题的顺序（公司 → 时间 → 项目 → 变化 → 金额），新闻就会变得读者熟悉。第3代机器人会把①~③学到的项目、单位、词语嵌入这个框架中。</p>
+    <p class="easy">简单说：去掉姓名和日期的好信件模板</p>
+  </div>
+  <details><summary>从教学用Python代码来看（不懂也没关系）</summary>
+<pre class="code">NUM.sub("{N}", NAME.sub("{公司}", headline))   # 把公司名和数字变成空位
+(spans[lower][1] + spans[upper][0]) / 2        # 两个词语之间的界线（中点）</pre>
+  <p>第一行是提取标题框架，第二行是求词语界线。完整代码在<code>newsbot/learner.py</code>中。</p></details>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">亲自试试</p>
+  <h2>根据阅读的示例新闻数量不同，机器人记者的表现也不同</h2>
+  <p class="desc">选择阅读的新闻数量，就会得到只基于这些新闻学到的结果。在下方框中输入变化率，可以看到该模型会选择的词语。</p>
+  <div class="talk" data-talk='[["fruitfly","think","3편만 읽혔을 때 −58.2%를 넣어 봐. 어떤 낱말이 나오는지."],["jupanbot","cheer","3편이면 충분하지 않나요? 저는 3편 보고 다 알았는데!"]]'></div>
+  <div class="lab">
+    <div class="ctl">
+      <label>阅读的新闻 <select id="nsel"><option value="3">3篇</option><option value="6">6篇</option><option value="9">9篇</option><option value="12">12篇</option><option value="15">15篇</option><option value="all" selected>18篇（全部）</option></select></label>
+      <label>变化率 <input id="rate" type="number" step="0.1" value="24.7" style="width:110px">%</label>
+      <b id="word" style="font-size:20px;color:var(--c)"></b>
+    </div>
+    <div id="line"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><b>① 常用项目</b><div id="rank" class="out" style="margin-top:6px"></div></div>
+      <div><b>④ 标题框架（按使用频率排列）</b><div id="tmpl" class="out" style="margin-top:6px;font-size:14px"></div></div>
+    </div>
+    <details><summary>查看阅读过的示例新闻</summary><div id="corpus" style="font-size:14px"></div></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI判断角</p>
+    <h2 style="margin-top:0">只读3篇的机器人记者的奇怪回答</h2>
+    <p>在上面的实验中只读3篇，输入 −58.2%，机器人记者会回答「小幅增加」。营业利润减少了一半以上，它却这样说。</p>
+    <div class="talk" data-talk='[["jupanbot","think","어… 제가 배운 낱말이 급증, 증가, 소폭 증가뿐이라서 그중 제일 작은 걸 고른 건데요."],["fruitfly","explain","그게 문제야. 배운 적 없는 상황에서도 아는 낱말 중 하나를 자신 있게 골라 버려."],["doctor","explain","AI가 낸 답이 그럴듯해 보여도 「이 답을 낼 만큼 예시를 봤나?」를 먼저 물어야 해요. 줄어든 경우의 예시가 하나도 없었으니 이 답은 믿을 수 없어요."]]'></div>
+    <p>所以当时，能够系统收集各种证券新闻的BigKinds就很重要。示例只有均匀收集，词语才能被均匀地学到。</p>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">测验</p>
+  <h2>用三个问题做总结</h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p>1. 「减少」中的最小值为 −41.2%，「骤降」中的最大值为 −54.9%，则两词的界线是？</p>
+      <button>−41.2%</button><button>−50.0%</button><button>−48.05%</button>
+      <p class="ex" hidden>(−41.2 + (−54.9)) ÷ 2 = −96.1 ÷ 2 = −48.05%。比这更低的即为「骤降」。</p></div>
+    <div class="q" data-answer="0"><p>2. 示例新闻中「亿」出现39次，「百万」出现0次，那么机器人选择的金额单位是？</p>
+      <button>亿韩元</button><button>百万韩元</button><button>韩元</button>
+      <p class="ex" hidden>会遵循出现最多的单位。</p></div>
+    <div class="q" data-answer="1"><p>3. 阅读示例较少的机器人记者容易出现什么问题？</p>
+      <button>变得太慢</button><button>即使是没见过的情况，也会自信地选择某个已知词语</button><button>助词用错</button>
+      <p class="ex" hidden>因为即使超出学习范围也会给出答案，所以需要人工确认示例是否均匀覆盖。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">当时的记录</p>
+  <h2>2017年，用新闻大数据教导机器人记者</h2>
+  <div class="tl">
+    <p><b>2017年5～12月</b> 入选韩国言论振兴财团新闻大数据创业支持项目（利用新闻数据）</p>
+    <p><b>同年</b> 利用BigKinds系统收集各种证券新闻，用于机器人记者的写作学习</p>
+    <p><b>结果</b> 从第1代（学习前）→ 第2代（学习中期）→ 第3代（学习后）的证券新闻机器人得到改进。详见03篇</p>
+  </div>
+  <p class="src">日程来源：（株）M-Robo BigKinds应用案例发表材料（2017）、Money-Robo介绍页的「R&amp;D及支持项目」列表（<a href="https://money-robo.com/home/money-robo-intro/">money-robo.com</a>）</p>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知识索引</p>
+  <div class="kg"><span>#BigKinds</span><span>#新闻大数据</span><span>#语料库</span><span>#模式学习</span><span>#模板</span><span>#中点</span><span>#词语边界</span><span>#学习数据偏差</span><span>#机器人新闻</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","18편을 다 읽히니 줄어든 경우도 제대로 골라요!"],["doctor","happy","배운 것을 어디에 썼는지, 다음 편에서 세 버전의 뉴스봇으로 확인해 봐요."]]'></div>
+<p><a href="../03_newsbot/">→ 03 · 证券新闻机器人 第1·2·3代</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">本页出现的概念、方法、生物对应、主张与未解问题汇总于此。可搜索，点击条目查看邻接关系，通过“前往说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">连同来源一起将知识索引下载为文件。用于Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "bigkinds2017__02_teacher__index", "nodes": [{"id": "lab:term/sorry-placeholder", "type": "Term", "label": {"ko": "빈자리(sorry)", "en": "sorry-placeholder", "zh": "空位(sorry)"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.", "zh": "仅标记了以后再补的地方，只要有一个就不算完成的证明。"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "zh": "片段（token）"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "zh": "模型读取文本的单位，有时比词语切得更细。"}}, {"id": "lab:concept/number-line", "type": "Concept", "label": {"ko": "수직선", "en": "Number line", "zh": "数轴"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "한 줄 위의 자리를 숫자 하나로 적는 자.", "zh": "用一个数字记录一条直线上位置的尺子。"}}, {"id": "lab:topic/direct-proof", "type": "Topic", "label": {"ko": "직접 증명", "en": "Direct proof", "zh": "直接证明"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["logic"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "zh": "词元化"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems", "zh": "坐标系"}, "page": "bigkinds2017__02_teacher__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:term/sorry-placeholder", "p": "lab:broader", "o": "lab:topic/direct-proof", "anchor": "#step-4", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/number-line", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#step-3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업","schema:about":[{"@id":"lab:term/sorry-placeholder"},{"@id":"lab:concept/token"},{"@id":"lab:concept/number-line"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/sorry-placeholder","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"빈자리(sorry)","@language":"ko"},{"@value":"sorry-placeholder","@language":"en"}],"skos:definition":[{"@value":"나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-4","lab:broader":[{"@id":"lab:topic/direct-proof"}],"skos:broader":[{"@id":"lab:topic/direct-proof"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/number-line","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수직선","@language":"ko"},{"@value":"Number line","@language":"en"}],"skos:definition":[{"@value":"한 줄 위의 자리를 숫자 하나로 적는 자.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:topic/direct-proof","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"직접 증명","@language":"ko"},{"@value":"Direct proof","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"bigkinds2017__02_teacher__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "机器人记者的老师，BigKinds — 通过阅读新闻学习写新闻 · BigKinds 2017", "number": "02", "series": "M-Robo 遗留项目 03 · 新闻大数据初创企业支援项目", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/sorry-placeholder", "lab:concept/token", "lab:concept/number-line"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/02_teacher/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安尚善 (2026). 机器人记者的老师，BigKinds — 通过阅读新闻学习写新闻 · BigKinds 2017. M-Robo 旧项目 03 · 新闻大数据创业支持项目, v1.1.", "title_ko": "로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017", "series_ko": "M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업", "suggestedCitation_ko": "안상선 (2026). 로봇기자의 선생님, 빅카인즈 — 기사로 기사 쓰는 법 배우기 · 빅카인즈 2017. M-Robo 레거시 03 · 뉴스 빅데이터 스타트업 지원사업, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">撰文 · 安尚善 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (株)M-Robo<br>依据2017年韩国言论振兴财团新闻大数据创业支持项目的成果，按当时源代码重新实现后介绍。示例新闻为研究室撰写的虚构新闻，不构成投资建议。</div></footer>
+
+<script>
+(function(){
+  var nsel=document.getElementById('nsel'),rate=document.getElementById('rate'),word=document.getElementById('word'),M=null;
+  function load(){var n=nsel.value;Lab.getJSON('../api/v1/'+(n==='all'?'learn.json':'learn/n'+n+'.json')).then(function(m){M=m;render();}).catch(function(e){word.textContent='读取失败：'+e.message;});}
+  function pick(r){if(!M.cuts.length)return M.words[0]||'?';var w=M.cuts[0].below;M.cuts.forEach(function(c){if(r>=c.at)w=c.above;});return w;}
+  function render(){
+    var r=parseFloat(rate.value);word.textContent=isNaN(r)?'':'→ 「'+pick(r)+'」';
+    var W=720,H=110,lo=-80,hi=120;function X(v){return 30+(W-60)*(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo);}
+    var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="变化率数轴与词语界线"><line x1="30" x2="'+(W-30)+'" y1="60" y2="60" stroke="#566078"/>';
+    [-80,-40,0,40,80,120].forEach(function(t){s+='<text x="'+X(t)+'" y="80" font-size="11" text-anchor="middle" fill="#566078">'+t+'%</text>';});
+    var pal=['#c0392b','#e07b39','#a07d12','#4d7a2a','#2f5f9e','#7a5fb0'];
+    Object.keys(M.spans).forEach(function(w,i){var sp=M.spans[w];s+='<rect x="'+X(sp.min)+'" y="44" width="'+Math.max(4,X(sp.max)-X(sp.min))+'" height="10" fill="'+pal[i%6]+'" rx="3"/><text x="'+X((sp.min+sp.max)/2)+'" y="'+(i%2?100:38)+'" font-size="12" text-anchor="middle" fill="'+pal[i%6]+'">'+w+'</text>';});
+    M.cuts.forEach(function(c){s+='<line x1="'+X(c.at)+'" x2="'+X(c.at)+'" y1="20" y2="66" stroke="#1d2433" stroke-dasharray="3 3"/><text x="'+X(c.at)+'" y="16" font-size="10" text-anchor="middle">'+c.at+'</text>';});
+    if(!isNaN(r))s+='<circle cx="'+X(r)+'" cy="60" r="6" fill="#1d2433"/>';
+    document.getElementById('line').innerHTML=s+'</svg>';
+    document.getElementById('rank').innerHTML=M.field_rank.map(function(f){return Lab.esc(f.name)+' <b>'+f.count+'</b>';}).join(' · ')+'<br><small>金额单位：'+M.unit+'（亿韩元'+M.units['억원']+'次 · 百万韩元'+M.units['백만원']+'次）</small>';
+    document.getElementById('tmpl').innerHTML=M.templates.slice(0,6).map(function(t){return '<div>'+Lab.esc(t.template)+' <b>×'+t.count+'</b></div>';}).join('');
+    document.getElementById('corpus').innerHTML=M.corpus.map(function(a,i){return '<p><b>'+(i+1)+'. '+Lab.esc(a.headline)+'</b><br>'+Lab.esc(a.body)+'</p>';}).join('');
+  }
+  nsel.addEventListener('change',load);rate.addEventListener('input',function(){if(M)render();});load();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

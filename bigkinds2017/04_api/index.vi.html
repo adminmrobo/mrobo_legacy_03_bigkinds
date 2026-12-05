@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API cho phóng viên — tuyển chọn dữ liệu và phân loại tin tốt/xấu · BigKinds 2017</title>
+<meta name="description" content="Giới thiệu API tuyển chọn gói dữ liệu viết bài từ một công bố và dịch vụ giúp phân loại tin tốt/xấu theo biến động giá cổ phiếu sau công bố. Được cài đặt lại từ mã nguồn lúc đó.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="API cho phóng viên — tuyển chọn và phân loại tin tốt/xấu">
+<meta property="og:description" content="Giao dữ liệu viết bài nhanh chóng theo nhu cầu">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_04.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 04 API</b>
+<nav><a href="#summary">Tóm tắt 3 dòng</a><a href="#flow">Bức tranh lớn</a><a href="#curation">Tuyển chọn</a><a href="#goodbad">Tốt/Xấu</a><a href="#demo">Tự thử</a><a href="#api">Đặc tả API</a><a href="#run">Chạy</a><a href="../">← Mục lục</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">04 · M-Robo News Bot API service</span>
+  <h1>API cho phóng viên<br>Giao nguyên liệu viết bài theo nhu cầu, và chỉ ra tin tốt hay xấu</h1>
+  <p class="lead">Dữ liệu robot phóng viên tích lũy được giờ trả lại cho phóng viên con người. Chức năng 1 là tuyển chọn dữ liệu viết bài, chức năng 2 là phân loại tin tốt và tin xấu theo biến động giá sau công bố.</p>
+  <img class="cover" src="img/cover_04.webp" alt="Thực tập sinh Sia trao hộp dữ liệu cho phóng viên, nhà nghiên cứu Ruồi giấm chỉ vào biểu đồ giá" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Tiến sĩ"><img data-crew="haru:think" alt="Trợ lý Haru"><img data-crew="fruitfly:explain" alt="Nhà nghiên cứu Ruồi giấm"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="sia:happy" alt="Thực tập sinh Sia"><img data-crew="moa:explain" alt="Thực tập sinh Moa"></div>
+  <p class="note-origin">Dịch vụ này giới thiệu API dành cho phóng viên do M-Robo Co., Ltd. thiết kế trong chương trình hỗ trợ khởi nghiệp dữ liệu lớn tin tức của Korea Press Foundation năm 2017. <b>Đây là bản tái triển khai dựa trên mã nguồn được tạo lúc đó</b>, còn thông tin công bố và giá thị trường là giá trị ví dụ của các công ty giả định.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Nếu bạn mới đến — trang này trong 3 dòng</b>
+    <ol>
+      <li><b>Làm gì:</b> gửi một số hiệu công bố, nhận về một gói gồm ① phân loại ② con số chính và mức tăng giảm ③ đối tượng so sánh ④ phản ứng giá ⑤ phán định tốt/xấu ⑥ tiêu đề gợi ý.</li>
+      <li><b>Vì sao quan trọng:</b> giảm thời gian phóng viên phải đối chiếu công bố gốc, số liệu năm trước và cửa sổ giá. Có đủ sức viết tin về doanh nghiệp nhỏ và vừa.</li>
+      <li><b>Trong công việc:</b> trước hết xem "công bố này có được thị trường coi là tin tốt không" bằng một con số (điểm phán định), rồi mới quyết định hướng bài.</li>
+    </ol>
+    <p style="margin:10px 0 0">Bạn có thể đọc đến cuối mà không cần biết code hay công thức.</p>
+    <details><summary>Giải thích viết tắt tiếng Anh</summary>
+      <p>API = cửa giao tiếp để chương trình trao đổi dữ liệu · AR = lợi suất bất thường (phần vượt kỳ vọng thông thường) · CAR = lợi suất bất thường tích lũy · α (alpha) = lợi suất thông thường không liên quan thị trường · β (beta) = mức chuyển động của cổ phiếu khi thị trường biến động 1% · σ (sigma) = độ dao động thông thường (độ lệch chuẩn)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Nhân vật</p>
+  <h2>Thành viên phòng thí nghiệm hôm nay</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Tiến sĩ</b><span>Người hướng dẫn. Bắt đầu bằng ý "so với bình thường".</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Trợ lý Haru</b><span>Thấy chữ Hy Lạp là khựng lại, nhưng vẫn hỏi đến cùng.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>Nhà phân tích hấp tấp, cứ tin giá lên là tin tốt.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Nhà nghiên cứu Ruồi giấm</b><span>Người luôn hỏi "Hôm đó cả thị trường có tăng không?".</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Thực tập sinh Sia</b><span>Phụ trách tuyển chọn, tìm công bố và giá rồi đưa vào gói.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Thực tập sinh Moa</b><span>Phụ trách ghi kết quả phán định vào bảng.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Vì sao là API</p>
+  <h2>Đưa thứ robot phóng viên đã tích lũy cho phóng viên con người</h2>
+  <div class="talk" data-talk='[["doctor","explain","로봇기자는 공시를 읽고, 지난해와 비교하고, 시세를 붙이는 일을 매일 해 왔어요. 그 중간 결과물이 기자에게도 쓸모가 있지 않을까요?"],["haru","think","기사를 대신 쓰는 게 아니라, 기사 쓸 재료를 챙겨 주는 거네요?"],["sia","happy","택배처럼요! 필요한 데이터를 간편하고 빠르게, 맞춤으로 배송해 드리는 거예요."]]'></div>
+  <div class="daily">
+    <div><b>Trong đời thường</b>Như hộp meal kit giao nguyên liệu đã sơ chế sẵn trong một hộp để nấu</div>
+    <div><b>Ngoài hiện trường báo chí</b>Mùa công bố kết quả, khi hàng chục công bố đổ về cùng lúc, nhận ngay gói nguyên liệu theo từng công ty</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Bức tranh lớn</p>
+  <h2>Hai chức năng</h2>
+  <p class="desc">Chức năng 1 gom nguyên liệu, chức năng 2 thêm phán đoán "thị trường đón nhận thế nào" vào nguyên liệu đó.</p>
+  <div class="flow">
+    <a href="#curation"><b>Chức năng 1 · Tuyển chọn dữ liệu</b>Phân công bố thành năm gói và đưa nguyên liệu vào</a>
+    <a href="#goodbad"><b>Chức năng 2 · Phân loại tin tốt/xấu</b>Sau công bố, giá cổ phiếu dao động hơn bình thường bao nhiêu</a>
+    <a href="#demo"><b>Tự thử</b>Chọn một công bố và gọi cả hai chức năng cùng lúc</a>
+  </div>
+  <p class="src">Khái niệm trước → <a href="../03_newsbot/">03 Bot tin chứng khoán bản 1·2·3</a> → trang này → tiếp theo <a href="../05_mrobo/">05 Thành quả và câu chuyện sau đó</a></p>
+</section>
+
+<section class="step" id="curation">
+  <h3 class="t">Chức năng 1 · Tuyển chọn dữ liệu để viết tin chứng khoán</h3><span class="chip">Cách làm: phân loại công bố → gói nguyên liệu</span>
+  <div class="talk" data-talk='[["doctor","explain","공시 종류는 수십 가지예요. 당시에는 기자가 찾기 쉽게 다섯 묶음으로 나눴어요."],["jupanbot","cheer","그냥 공시 제목으로 검색하면 되지 않아요?"],["moa","explain","같은 일도 공시 제목이 여러 가지예요. 「최대주주등소유주식변동신고서」와 「주식등의대량보유상황보고서」는 제목은 달라도 둘 다 지분 이야기거든요."]]'></div>
+  <figure class="scene"><img src="img/s04_parcel.webp" alt="Sia đặt nguyên liệu của một công bố vào hộp chia ngăn, Moa kiểm tra bảng liệt kê" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Sia đặt nguyên liệu của một công bố vào hộp chia ngăn, Moa kiểm tra bảng liệt kê</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao chia năm gói</h3>
+      <p>① Công bố kết quả kinh doanh ② Cấu trúc sở hữu và quản trị (thay đổi tỷ lệ sở hữu, công ty liên kết, sáp nhập/chia tách) ③ Thay đổi đầu tư và vốn (phát hành trái phiếu, thay đổi vốn) ④ Sự kiện quan trọng (cổ tức/cổ phiếu quỹ, kiện tụng, hợp đồng v.v.) ⑤ Hoạt động kinh doanh (quyết định kinh doanh/đầu tư).</p>
+      <p>Được thiết kế để phóng viên có thể tìm theo chủ đề, chẳng hạn "hôm nay cho tôi xem tin thay đổi cổ phần". Máy chủ cài lại thực sự tạo gói nguyên liệu cho ① và ②.</p>
+      <p class="easy">Nói đơn giản: như xếp kệ siêu thị thành "rau·thịt·hải sản"</p></div>
+    <div class="box"><h3>Những gì có trong gói</h3>
+      <p>Thông tin cơ bản công bố · công ty (thị trường·quy mô·ngành) · con số chính và từ chỉ tăng giảm · so sánh với công ty khác cùng kỳ (biên lợi nhuận hoạt động) · giá và khối lượng giao dịch ngày công bố · phán định tốt/xấu · tiêu đề gợi ý do bot 3 chọn · danh sách nguồn</p>
+      <div class="kpi" style="margin-top:10px"><div><b>5</b><span>gói công bố</span></div><div><b>8</b><span>công bố ví dụ</span></div><div><b>1 lần</b><span>gọi để nhận nguyên liệu</span></div></div></div>
+  </div>
+  <p class="limit">Giới hạn của bước này: nguyên liệu đã đủ, nhưng công bố này tốt hay xấu vẫn do phóng viên phán đoán. → Chức năng 2</p>
+</section>
+
+<section class="step" id="goodbad">
+  <h3 class="t">Chức năng 2 · Phân loại tin tốt/xấu</h3><span class="chip">Cách làm: dùng biến động giá lúc công bố (mô hình thị trường)</span>
+  <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
+  <figure class="scene"><img src="img/s04_rain.webp" alt="Ngày mọi người bị ướt nhẹ, chỉ một người ướt sũng — ví dụ cho hiệu ứng công bố (lợi suất bất thường)" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Ngày mọi người bị ướt nhẹ, chỉ một người ướt sũng — ví dụ cho hiệu ứng công bố (lợi suất bất thường)</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao dùng cách này</h3>
+      <p>① Trong giai đoạn thông thường trước công bố (70~11 phiên trước), tìm đường thẳng "khi thị trường tăng 1%, cổ phiếu này tăng bao nhiêu". ② Từ lợi suất thực sau công bố, trừ phần đường thẳng đó dự đoán. Phần còn lại là phần chuyển động thêm do công bố (lợi suất bất thường). ③ Cộng từ ngày công bố đến hai ngày sau; nếu lớn đủ so với dao động thông thường thì phán định là tin tốt hoặc tin xấu.</p>
+      <p>Ở đây làm đơn giản. Nếu cùng lúc có tin khác chồng lên, ảnh hưởng đó cũng được tính.</p>
+      <p class="easy">Nói đơn giản: ngày trời mưa, chỉ người bị ướt sũng mới được xem là "có chuyện đặc biệt"</p></div>
+    <div class="box math"><h3>Trợ lý không giỏi công thức sẽ hỏi thay bạn</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>α, β, σ… ba chữ Hy Lạp! Giải thích từng cái một đi ạ.</div></div>
+      <span class="f">Lợi suất kỳ vọng = α + β × lợi suất thị trường<br>Lợi suất bất thường AR = thực tế − kỳ vọng<br>CAR = tổng AR ngày công bố, ngày kế tiếp và hai ngày sau<br>Điểm phán định t = CAR ÷ (σ × √3)</span>
+      <table><tr><th>thành phần</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>α</td><td>"Alpha". Lợi suất thông thường xảy ra dù thị trường đứng yên (tung độ gốc của đường thẳng)</td></tr>
+        <tr><td>β</td><td>"Beta". Mức cổ phiếu chuyển động khi thị trường thay đổi 1% (độ dốc của đường thẳng)</td></tr>
+        <tr><td>σ</td><td>"Sigma". Mức lệch khỏi đường thẳng trong giai đoạn thông thường (độ lệch chuẩn)</td></tr>
+        <tr><td>√3</td><td>"Căn 3". Vì cộng ba ngày nên độ dao động cũng tăng √3 lần</td></tr>
+        <tr><td>±1.96</td><td>Mức chuẩn: bình thường chỉ khoảng 5 trên 100 lần mới lệch lớn hơn mức này</td></tr></table>
+      <p><b>Thử tính bằng số</b> Saebyeok Games (giả định): CAR = +9,74%, σ = 1,229%. t = 9,74 ÷ (1,229 × 1,732) = 9,74 ÷ 2,129 ≈ <b>4,57</b>. Lớn hơn 1,96 nên là tin tốt.</p>
+      <p class="easy">Nhìn theo toán học phổ thông: hàm bậc nhất y = ax + b (α là b, β là a), và trung bình với độ lệch chuẩn</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Đường thẳng là "bình thường", phần lệch khỏi đường thẳng là "hiệu ứng công bố" đúng không ạ!</div></div>
+    </div>
+  </div>
+  <p>Điểm phán định 4,57 nghĩa là "gần như không thể giải thích bằng dao động thông thường, thị trường đã đón nhận kết quả này rất tích cực".</p>
+  <p class="limit">Giới hạn của bước này: phán định chỉ chốt sau hai ngày công bố. Với tin nhanh ngay sau công bố, dùng đoạn giá trong ngày của bot 3.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Thử trực tiếp</p>
+  <h2>Chọn công bố sẽ hiện cùng gói nguyên liệu và phán định</h2>
+  <p class="desc">Màn hình đọc bản sao cố định (<code>api/v1/</code>) của phản hồi do máy chủ tạo ra.</p>
+  <div class="talk" data-talk='[["fruitfly","think","한결전자(가상)를 골라 봐. 주가는 올랐는데 판정은 뭐가 나와?"],["moa","explain","맨 아래 표에 여덟 건 판정을 모아 뒀어요. 실적과 판정이 늘 같은 방향인지 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>Công bố <select id="dsel"></select></label></div>
+    <div class="grid2">
+      <div><b>Chức năng 1 · Gói nguyên liệu</b><div class="out" id="cur" style="margin-top:6px">Đang tải…</div></div>
+      <div><b>Chức năng 2 · Phán định</b><div class="out" id="gb" style="margin-top:6px"></div><div id="arc" style="margin-top:8px"></div></div>
+    </div>
+    <details><summary>API màn hình này đã gọi và phản hồi</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="tbl" id="alltbl"><tr><th>Ngày công bố</th><th>Công ty</th><th>Loại</th><th>Từ trong tiêu đề bản 3</th><th>CAR</th><th>Điểm t</th><th>Phán định</th></tr></table></div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">Góc phán đoán AI</p>
+    <h2 style="margin-top:0">Vì sao "chuyển sang lỗ" lại là trung lập?</h2>
+    <p>Trong bảng hãy xem Mirso Materials (giả định). Tiêu đề bot 3 là "lợi nhuận ròng chuyển sang lỗ" nhưng phán định là trung lập (t = −1,39). Kết quả của Nuri Bio (giả định) là tin tốt nhưng điểm 2,15 chỉ vừa vượt mốc 1,96.</p>
+    <div class="talk" data-talk='[["jupanbot","think","적자전환이면 무조건 배드 뉴스 아니었어요? 판별기가 고장 난 것 같은데요."],["fruitfly","explain","순손실은 0.9억원뿐이고 매출·영업이익은 늘었지. 시장은 제목의 낱말보다 내용을 봤을 수 있어."],["doctor","explain","두 가지를 함께 확인하는 습관이 중요해요. 기사 낱말이 주는 인상과 시장 반응이 다르면 둘 중 하나를 다시 봐야 해요. 그리고 2.15처럼 기준선 바로 위의 값은 「굿」이라고 단정하기보다 「약한 굿」으로 읽는 편이 안전합니다."]]'></div>
+    <p>Điểm phán định chỉ cho biết "so với dao động thông thường thì lớn đến đâu", không nói công ty tốt hay xấu.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">Đặc tả API</p>
+  <h2>Endpoint</h2>
+  <p class="desc">Mọi yêu cầu <code>/api/</code> cần header <code>X-API-Key</code> hoặc query <code>key</code> (khóa demo <code>demo-key-bigkinds</code>). Không có khóa sẽ trả về 401.</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>Yêu cầu</th><th>Trả về</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>6 công ty giả định (thị trường·quy mô·ngành)</td></tr>
+    <tr><td>GET /api/v1/disclosures?code=</td><td>Danh sách công bố ví dụ</td></tr>
+    <tr><td>GET /api/v1/learn?n=</td><td>Kết quả học từ n bài ví dụ (thứ tự mục·đơn vị·ranh giới từ·khuôn tiêu đề)</td></tr>
+    <tr><td>GET /api/v1/articles/{id}?version=1|2|3</td><td>Bài và biểu đồ·danh sách lỗi của bot phiên bản đó</td></tr>
+    <tr><td>GET /api/v1/articles/{id}/versions</td><td>Cả ba phiên bản cùng lúc</td></tr>
+    <tr><td>GET /api/v1/curation/groups</td><td>Năm gói công bố</td></tr>
+    <tr><td>GET /api/v1/curation/{id}</td><td>Chức năng 1 · Gói nguyên liệu viết bài</td></tr>
+    <tr><td>GET /api/v1/goodbad · /api/v1/goodbad/{id}</td><td>Chức năng 2 · Phán định tốt/xấu (toàn bộ · một công bố và lợi suất bất thường theo ngày)</td></tr>
+    <tr><td>GET /api/v1/prices/{code}?days=</td><td>Giá nến ngày</td></tr>
+  </table></div>
+  <details><summary>Ví dụ phản hồi (chức năng 1)</summary><pre class="code">{
+ "group": "실적발표", "item": "사업 실적",
+ "facts": [{"field": "영업이익", "cur_text": "23.1억원", "word": "흑자전환"}, …],
+ "compare": {"what": "영업이익률(영업이익 ÷ 매출액)", "mine": 12.5, "peer_avg": 9.5},
+ "market": {"close": 27025, "change_pct": 5.58, "volume_x5d": 4.87},
+ "goodbad": {"label": "GOOD", "car": 4.941, "t": 2.15},
+ "suggested_headline": "누리바이오(가상), 3분기 영업이익 흑자전환… 23.1억원"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Câu hỏi kiểm tra</p>
+  <h2>Tổng hợp qua ba câu hỏi</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. Sau công bố cổ phiếu tăng 3%, trong khi mô hình thị trường dự đoán phần do thị trường là 2%. Lợi suất bất thường là?</p>
+      <button>3%</button><button>1%</button><button>5%</button>
+      <p class="ex" hidden>Thực tế 3% − kỳ vọng 2% = 1% là phần chuyển động thêm do công bố.</p></div>
+    <div class="q" data-answer="2"><p>2. Cổ phiếu có β = 1,2 khi thị trường tăng 1% thì thông thường tăng bao nhiêu?</p>
+      <button>0.2%</button><button>1%</button><button>1.2%</button>
+      <p class="ex" hidden>β là độ dốc của đường thẳng. 1,2 × 1% = 1,2%.</p></div>
+    <div class="q" data-answer="0"><p>3. Điểm phán định t là −1,39 thì sao?</p>
+      <button>Trung lập — nằm trong dao động thông thường</button><button>Tin xấu</button><button>Tin tốt</button>
+      <p class="ex" hidden>Lớn hơn −1,96 và nhỏ hơn +1,96 nên là trung lập.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Ghi chép lúc đó</p>
+  <h2>Robot phóng viên giờ giúp cả phóng viên</h2>
+  <p class="desc">Chỉ đưa vào phần nội dung có thể công khai trong tài liệu trình bày ứng dụng BigKinds năm 2017.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Mục</th><th>Ghi chép lúc đó</th></tr>
+    <tr><td>Hướng dịch vụ</td><td>Dựa trên dữ liệu tích lũy, cung cấp API dịch vụ cho phóng viên. Giao dữ liệu viết bài nhanh và theo nhu cầu</td></tr>
+    <tr><td>Nguồn dữ liệu</td><td>OpenAPI của Koscom, hệ thống công bố điện tử DART của FSS, công bố của sở giao dịch (KIND), thông tin doanh nghiệp mạo hiểm, tin tức</td></tr>
+    <tr><td>Chức năng 1</td><td>Tuyển chọn dữ liệu để viết tin chứng khoán: công bố kết quả · cấu trúc sở hữu · thay đổi đầu tư và vốn · sự kiện quan trọng · hoạt động kinh doanh</td></tr>
+    <tr><td>Chức năng 2</td><td>Phân loại tin tốt/tin xấu: phán đoán bằng biến động giá lúc công bố</td></tr>
+  </table></div>
+  <p class="src">Các số liệu cụ thể của quy tắc phán định lúc đó không còn trong tài liệu công khai, nên khi cài lại đã dùng mô hình thị trường phổ biến và mốc ±1,96.</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Chạy trực tiếp</p>
+  <h2>Chạy máy chủ API trên máy bạn</h2>
+  <p class="desc">Chỉ cần Python 3.9 trở lên. Không cần cài thêm gì.</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot goodbad              # bảng phán định tám công bố
+python -m newsbot serve --port 8170    # máy chủ API
+curl -H "X-API-Key: demo-key-bigkinds" http://localhost:8170/api/v1/curation/D20171101001
+python -m unittest discover -s tests   # kiểm thử</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Chỉ mục tri thức</p>
+  <div class="kg"><span>#tuyenchondulieu</span><span>#phanloaicongbo</span><span>#nghiencuusukien</span><span>#motthitruong</span><span>#loisuatbatthuong</span><span>#loisuatbatthuongtichluy</span><span>#beta</span><span>#dolechchuan</span><span>#tintotxau</span><span>#APIchophongvien</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","재료 묶음 여덟 개, 배송 완료!"],["doctor","happy","여기까지가 2017년 사업의 결과물이에요. 마지막 편에서 그 뒤 이야기와 M-Robo를 소개할게요."]]'></div>
+<p><a href="../05_mrobo/">→ 05 · Thành quả, câu chuyện sau đó và M-Robo</a></p>
+</main>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (주)M-Robo<br>
+2017년 한국언론진흥재단 뉴스 빅데이터 스타트업 지원사업 결과물을 당시 소스코드를 바탕으로 다시 구현해 소개합니다. 기업명에 (가상)이 붙은 데이터는 모두 예시이며 투자 권유가 아닙니다.</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),cur=document.getElementById('cur'),gb=document.getElementById('gb'),arc=document.getElementById('arc'),raw=document.getElementById('raw');
+  var WORD={};
+  Promise.all([Lab.getJSON('../api/v1/disclosures.json'),Lab.getJSON('../api/v1/goodbad.json')]).then(function(r){
+    r[0].items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'Thay đổi cổ phần':'Kết quả kinh doanh quý 3')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];sel.value=h||'D20171030001';
+    var tb=document.getElementById('alltbl');
+    Promise.all(r[1].items.map(function(j){return Lab.getJSON('../api/v1/curation/'+j.id+'.json');})).then(function(bs){
+      r[1].items.forEach(function(j,i){var b=bs[i],w=b.suggested_headline.match(/(급증|증가|소폭 증가|소폭 감소|감소|급감|흑자전환|적자전환|지속|늘려|줄여)/);
+        var tr=document.createElement('tr');[j.date,j.name,j.type==='STAKE'?'Cổ phần':'Kết quả',w?w[1]:'',(j.car>0?'+':'')+j.car.toFixed(2)+'%',j.t.toFixed(2)].forEach(function(t){tr.appendChild(Lab.el('td','',t));});
+        var td=document.createElement('td');td.appendChild(Lab.el('span','pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':''),j.label_ko));tr.appendChild(td);tb.appendChild(tr);});
+    });
+    sel.addEventListener('change',show);show();
+  }).catch(function(e){cur.textContent='Không đọc được dữ liệu: '+e.message;});
+  function show(){
+    var id=sel.value;
+    Promise.all([Lab.getJSON('../api/v1/curation/'+id+'.json'),Lab.getJSON('../api/v1/goodbad/'+id+'.json')]).then(function(r){
+      var b=r[0],j=r[1],h='';
+      h+='<p><span class="pill ok">'+Lab.esc(b.group)+'</span> '+Lab.esc(b.item)+' · '+Lab.esc(b.company.market+' '+b.company.size+' · '+b.company.sector)+'</p>';
+      h+='<p><b>Tiêu đề gợi ý</b><br>'+Lab.esc(b.suggested_headline)+'</p><table class="tbl">';
+      b.facts.forEach(function(f){h+=f.field==='Tỷ lệ sở hữu'?'<tr><td>'+Lab.esc(f.holder+' ('+f.role+')')+'</td><td>'+f.before+'% → '+f.after+'% ('+(f.diff_pp>0?'+':'')+f.diff_pp+'%p, '+Lab.esc(f.reason)+')</td></tr>'
+        :'<tr><td>'+Lab.esc(f.field)+'</td><td>'+Lab.esc(f.cur_text)+' · '+(f.rate==null?'':Math.abs(f.rate)+'% ')+Lab.esc(f.word)+'</td></tr>';});
+      h+='</table>';
+      if(b.compare)h+='<p style="font-size:14px">'+Lab.esc(b.compare.what)+': công ty này '+b.compare.mine+'% · trung bình '+b.compare.peers+'công ty khác '+b.compare.peer_avg+'%</p>';
+      h+='<p style="font-size:14px">Giá đóng cửa ngày công bố '+b.market.close.toLocaleString('ko-KR')+'won ('+(b.market.change_pct>0?'+':'')+b.market.change_pct+'%), khối lượng giao dịch gấp '+b.market.volume_x5d+'lần trung bình 5 ngày</p>';
+      cur.innerHTML=h;
+      gb.innerHTML='<p style="font-size:20px;margin:0"><span class="pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':'')+'" style="font-size:16px">'+j.label_ko+'</span> Điểm t = '+j.t.toFixed(2)+'</p><p style="font-size:14px;margin:6px 0 0">CAR '+(j.car>0?'+':'')+j.car.toFixed(2)+'% · β '+j.beta+' · σ '+j.sigma+'% · chuẩn '+Lab.esc(j.rule)+'</p>';
+      arc.innerHTML=Lab.barChart(j.path.map(function(p){return p.k===0?'Ngày':(p.k>0?'+':'')+p.k;}),j.path.map(function(p){return p.ar;}),{label:'Lợi suất bất thường theo ngày (%)',colors:j.path.map(function(p){return p.k>=0&&p.k<=2?(p.ar>=0?'#1f8a4c':'#c0392b'):'#b8c2d6';})})+'<p style="font-size:13px;color:var(--sub);margin:4px 0 0">Lợi suất bất thường theo ngày (%). Tổng các cột đậm (từ ngày công bố đến +2 ngày) là CAR</p>';
+      raw.textContent='GET /api/v1/curation/'+id+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(b,null,1);
+    }).catch(function(e){cur.textContent='Không đọc được dữ liệu: '+e.message;});
+  }
+})();
+</script>
+</body>
+</html>

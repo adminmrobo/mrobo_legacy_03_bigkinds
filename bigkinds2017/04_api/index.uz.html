@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muxbirlar uchun API — ma’lumot kuratsiyasi va yaxshi/yomon yangilik hukmi · BigKinds 2017</title>
+<meta name="description" content="Bitta eʼlon bilan maqola uchun materiallarni guruhlab yetkazib beruvchi kuratsiya API va eʼlondan keyingi narx harakati bilan yaxshi/yomon yangilikni ajratish funksiyasini sinab ko‘rish. O‘sha paytdagi manba kodi asosida qayta amalga oshirildi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Muxbirlar uchun API — kuratsiya va yaxshi/yomon yangilik hukmi">
+<meta property="og:description" content="Maqola uchun ma’lumotlarni qulay va tez, maxsus yetkazib berish">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_04.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 04 API</b>
+<nav><a href="#summary">3 qatorli xulosa</a><a href="#flow">Katta rasm</a><a href="#curation">Kuratsiya</a><a href="#goodbad">Yaxshi/yomon</a><a href="#demo">O‘zingiz sinab ko‘ring</a><a href="#api">API spetsifikatsiyasi</a><a href="#run">Ishga tushirish</a><a href="../">← Mundarija</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">04 · M-Robo News Bot API service</span>
+  <h1>Muxbirlar uchun API<br>Maqola materiallarini yetkazish va yaxshi xabarni ajratish</h1>
+  <p class="lead">Robot-muxbir yig‘gan ma’lumotni endi inson muxbirlarga qaytaramiz. 1-funksiya maqola uchun ma’lumot kuratsiyasi, 2-funksiya eʼlondan keyingi narx harakati bilan yaxshi va yomon yangilikni ajratish.</p>
+  <img class="cover" src="img/cover_04.webp" alt="Muxbirga ma’lumot qutisini uzatayotgan stajyor Sia va narx grafigini ko‘rsatayotgan pashsha tadqiqotchisi" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Doktor"><img data-crew="haru:think" alt="Yordamchi Haru"><img data-crew="fruitfly:explain" alt="Meva pashshasi tadqiqotchisi"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="sia:happy" alt="Stajyor Sia"><img data-crew="moa:explain" alt="Stajyor Moa"></div>
+  <p class="note-origin">Bu xizmat (MChJ) M-Robo tomonidan 2017-yilgi Koreya matbuot fondining yangilik katta ma’lumotlari startap dasturida loyihalangan muxbirlar uchun API ni taqdim etadi. <b>O‘sha paytda yaratilgan manba kodi asosida hozir qayta amalga oshirilgan</b>, eʼlonlar va narxlar virtual kompaniyalarning namunaviy qiymatlari.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</b>
+    <ol>
+      <li><b>Nima:</b> bitta eʼlon raqamini yuborsangiz — ① toifa ② asosiy raqam va o‘zgarish ③ taqqoslash ④ narx reaksiyasi ⑤ yaxshi/yomon hukmi ⑥ tavsiya sarlavhasini bir to‘plam qilib qaytaradi.</li>
+      <li><b>Nega muhim:</b> muxbir eʼlon matni, o‘tgan yil raqamlari va narx oynasi orasida chopishga vaqt sarflamaydi. O‘rta va kichik aksiyalar haqida maqola yozish imkoniyati paydo bo‘ladi.</li>
+      <li><b>Ishda:</b> «bu eʼlon bozorda yaxshi xabar sifatida qabul qilindimi?» degan savolga avval bitta raqam (hukm balli) bilan qaraymiz va maqola yo‘nalishini belgilaymiz.</li>
+    </ol>
+    <p style="margin:10px 0 0">Kod va formulalarni bilmasangiz ham oxirigacha o'qishingiz mumkin.</p>
+    <details><summary>Ingliz qisqartmalari izohi</summary>
+      <p>API = dasturlar o‘rtasida ma’lumot almashish darvozasi · AR = g‘ayritabiiy daromadlilik (odatdagi kutilganidan ko‘proq harakat qilgan ulush) · CAR = yig‘indi g‘ayritabiiy daromadlilik · α (alfa) = bozordan qat’iy nazar paydo bo‘ladigan odatiy daromadlilik · β (beta) = bozor 1% harakat qilganda aksiyaning harakat darajasi · σ (sigma) = odatiy tebranish kattaligi (standart og‘ish)</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">Qahramonlar</p>
+  <h2>Bugungi laboratoriya oilasi</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>Doktor</b><span>Yo‘l boshlovchi ustoz. Avval «odatdagisi bilan solishtiramiz» degan fikrni aytadi.</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>Yordamchi Haru</b><span>Yunon harflarini ko‘rib to‘xtab qoladi, lekin oxirigacha so‘rab boradi.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>AbaBot</b><span>Narx ko‘tarilsa, albatta yaxshi xabar deb o‘ylaydigan shoshqaloq tahlilchi.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>Meva pashshasi tadqiqotchisi</b><span>«O‘sha kuni butun bozor ko‘tarilgandir-ku?» deb doim so‘raydigan mas’ul.</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>Stajyor Sia</b><span>Eʼlon va narxlarni topib, to‘plamga joylashtiradigan kuratsiya mas’uli.</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>Stajyor Moa</b><span>Hukm natijalarini jadvalga yig‘adigan yozuvchi mas’ul.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Nega API?</p>
+  <h2>Robot-muxbir yig‘ganini inson muxbirga</h2>
+  <div class="talk" data-talk='[["doctor","explain","로봇기자는 공시를 읽고, 지난해와 비교하고, 시세를 붙이는 일을 매일 해 왔어요. 그 중간 결과물이 기자에게도 쓸모가 있지 않을까요?"],["haru","think","기사를 대신 쓰는 게 아니라, 기사 쓸 재료를 챙겨 주는 거네요?"],["sia","happy","택배처럼요! 필요한 데이터를 간편하고 빠르게, 맞춤으로 배송해 드리는 거예요."]]'></div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b>Pishiriladigan ovqat uchun masalliqlarni tozalab, bir qutiga solib yetkazib beradigan «mealkit» yetkazib berish</div>
+    <div><b>Matbuot amaliyotida</b>Hisobot mavsumida o‘nlab kompaniyaning eʼlonlari bir vaqtda chiqqanda, har bir kompaniya uchun materiallar to‘plamini darhol olish</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Katta rasm</p>
+  <h2>Ikki funksiya</h2>
+  <p class="desc">1-funksiya materiallarni yig‘adi, 2-funksiya o‘sha materialga «bozor buni qanday qabul qildi?» degan hukmni qo‘shadi.</p>
+  <div class="flow">
+    <a href="#curation"><b>1-funksiya · Ma’lumot kuratsiyasi</b>Eʼlonlarni besh to‘plamga bo‘ladi va materiallarni joylaydi</a>
+    <a href="#goodbad"><b>2-funksiya · Yaxshi/yomon yangilik hukmi</b>Eʼlondan keyin narx odatdagidan qancha ko‘proq harakat qildi</a>
+    <a href="#demo"><b>O‘zingiz sinab ko‘ring</b>Eʼlonni tanlab, ikki funksiyani birga chaqiring</a>
+  </div>
+  <p class="src">Oldingi tushuncha → <a href="../03_newsbot/">03 Birja yangiliklari boti 1·2·3-versiya</a> → bu sahifa → keyingi <a href="../05_mrobo/">05 Natijalar va undan keyingi hikoya</a></p>
+</section>
+
+<section class="step" id="curation">
+  <h3 class="t">1-funksiya · Birja maqolasi uchun ma’lumot kuratsiyasi</h3><span class="chip">Usul: eʼlonni toifalash → materiallar to‘plami</span>
+  <div class="talk" data-talk='[["doctor","explain","공시 종류는 수십 가지예요. 당시에는 기자가 찾기 쉽게 다섯 묶음으로 나눴어요."],["jupanbot","cheer","그냥 공시 제목으로 검색하면 되지 않아요?"],["moa","explain","같은 일도 공시 제목이 여러 가지예요. 「최대주주등소유주식변동신고서」와 「주식등의대량보유상황보고서」는 제목은 달라도 둘 다 지분 이야기거든요."]]'></div>
+  <figure class="scene"><img src="img/s04_parcel.webp" alt="Bitta eʼlon materialini bo‘lingan yetkazib berish qutisiga joylaydigan Sia va ro‘yxatni tekshiradigan Moa" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Bitta eʼlon materialini bo‘lingan yetkazib berish qutisiga joylaydigan Sia va ro‘yxatni tekshiradigan Moa</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Nega besh to‘plam?</h3>
+      <p>① Hisobot (korporativ natija) ② Boshqaruv va mulk tuzilmasi (ulush o‘zgarishi, qo‘shilgan kompaniyalar, birlashma/bo‘linish) ③ Investitsiya va kapital o‘zgarishi (obligatsiya emissiyasi, kapital o‘zgarishi) ④ Muhim voqea (dividend yoki aksiya qaytarib sotib olish, sud, shartnoma) ⑤ Boshqaruv faoliyati (biznes va investitsiya qarorlari).</p>
+      <p>Muxbir «bugungi ulush o‘zgarishi xabarlarini ko‘rsat» deb mavzu bo‘yicha qidira olishi uchun shunday tuzilgan. Qayta yozilgan server ①va②to‘plamlar materialini haqiqatda yaratadi.</p>
+      <p class="easy">Oddiy qilib aytganda: supermarket javonini «sabzavot, go‘sht, baliq»ga bo‘lib qo‘yish</p></div>
+    <div class="box"><h3>To‘plamga nimalar kiradi?</h3>
+      <p>Eʼlon asosiy ma’lumoti · kompaniya (bozor, hajm, soha) · asosiy raqam va o‘zgarish so‘zlari · shu davrda boshqa kompaniyalar bilan taqqoslash (operatsion rentabellik) · eʼlon kuni narx va savdo hajmi · yaxshi/yomon hukmi · 3-versiya bot tavsiya qilgan sarlavha · manbalar ro‘yxati</p>
+      <div class="kpi" style="margin-top:10px"><div><b>5</b><span>eʼlon to‘plami</span></div><div><b>8</b><span>namunaviy eʼlon</span></div><div><b>1 chaqiriq</b><span>bilan olinadigan material</span></div></div></div>
+  </div>
+  <p class="limit">Bu bosqichning cheklovi: materiallar yig‘ildi, lekin bu eʼlon yaxshi yoki yomon xabarmi — buni muxbir hal qilishi kerak. → 2-funksiya</p>
+</section>
+
+<section class="step" id="goodbad">
+  <h3 class="t">2-funksiya · Yaxshi/yomon yangilik hukmi</h3><span class="chip">Usul: eʼlon chiqqanda narx harakati bo‘yicha hukm (bozor modeli)</span>
+  <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
+  <figure class="scene"><img src="img/s04_rain.webp" alt="Hammasi biroz ho‘l bo‘lgan kunda faqat bitta odam to‘la ho‘l bo‘lishi — eʼlon ta’siri (g‘ayritabiiy daromadlilik) misoli" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Hammasi biroz ho‘l bo‘lgan kunda faqat bitta odam to‘la ho‘l bo‘lishi — eʼlon ta’siri (g‘ayritabiiy daromadlilik) misoli</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>Nega shu usulni tanlaymiz</h3>
+      <p>① Eʼlondan oldingi odatiy davrda (70–11 savdo kuni oldin) «bozor 1% harakat qilganda bu aksiya qancha harakat qilgan» degan to‘g‘ri chiziqni topamiz. ② Eʼlondan keyingi haqiqiy daromadlilikdan shu chiziq kutgan ulushni ayiramiz. Qolgani eʼlon sababli ko‘proq harakat qilgan ulush (g‘ayritabiiy daromadlilik). ③ Eʼlon kunidan ikki kun keyingacha yig‘amiz va odatdagi tebranishga nisbatan yetarlicha katta bo‘lsa, yaxshi yoki yomon deb hukm qilamiz.</p>
+      <p>Bu yerda oddiy qilib ko‘rsatildi. Bir kunda boshqa xabar ham bo‘lsa, uning ta’siri ham hisobga olinadi.</p>
+      <p class="easy">Oddiy qilib aytganda: hamma yomg‘irda ho‘l bo‘lganda faqat bitta odam to‘liq ho‘l bo‘lsa — «maxsus voqea bo‘lgan» deb qarash</p></div>
+    <div class="box math"><h3>Matematikadan qo'rqadigan yordamchi o'rniga so'raydi</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Yordamchi Haru</b>α, β, σ… uchta yunon harfi chiqdi. Bittadan tushuntiring.</div></div>
+      <span class="f">Kutilgan daromadlilik = α + β × bozor daromadliligi<br>G‘ayritabiiy daromadlilik AR = haqiqiy − kutilgan<br>CAR = eʼlon kuni, keyingi kun va ikki kun keyingi AR yig‘indisi<br>Hukm balli t = CAR ÷ (σ × √3)</span>
+      <table><tr><th>bo'lak</th><th>O'qilishi va ma'nosi</th></tr>
+        <tr><td>α</td><td>«Alfa». Bozor qimirlamasa ham paydo bo‘ladigan odatiy daromadlilik (to‘g‘ri chiziqning y kesimi)</td></tr>
+        <tr><td>β</td><td>«Beta». Bozor 1% harakat qilganda shu aksiyaning harakati (to‘g‘ri chiziqning qiyaligi)</td></tr>
+        <tr><td>σ</td><td>«Sigma». Odatiy davrda to‘g‘ri chiziqdan chetga chiqish darajasi (standart og‘ish)</td></tr>
+        <tr><td>√3</td><td>«Kvadrat ildiz 3». Uch kunni qo‘shganimiz uchun tebranish √3 barobar katta bo‘ladi</td></tr>
+        <tr><td>±1.96</td><td>Odatda 100 ta holatdan 5 tasi shundan katta chetga chiqishi mumkin degan chegara</td></tr></table>
+      <p><b>Raqam bilan bir marta ko‘ring</b> Saxar O‘yinlari (virtual): CAR = +9,74%, σ = 1,229%. t = 9,74 ÷ (1,229 × 1,732) = 9,74 ÷ 2,129 ≈ <b>4,57</b>. 1,96 dan katta — yaxshi yangilik.</p>
+      <p class="easy">Maktab matematikasi bilan: chiziqli funksiya y = ax + b (α — b, β — a), hamda o‘rtacha va standart og‘ish</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Yordamchi Haru</b>To‘g‘ri chiziq «odatdagi», chiziqdan chiqqan qism «eʼlon ta’siri» ekan-da!</div></div>
+    </div>
+  </div>
+  <p>Hukm balli 4,57 ishda «odatdagi tebranish bilan deyarli tushuntirib bo‘lmaydigan darajada bozor bu natijani yaxshi qabul qildi» degani.</p>
+  <p class="limit">Bu bosqichning cheklovi: hukm eʼlondan keyin ikki kun o‘tgach tasdiqlanadi. Eʼlon zudlik bilan chiqqan xabarda 3-versiya botining o‘sha kungi narx bandi ishlatiladi.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Amalda ko'ring</p>
+  <h2>Eʼlonni tanlang — materiallar to‘plami va hukm birga keladi</h2>
+  <p class="desc">Sahifa server yaratgan javobning nusxasini (<code>api/v1/</code>) o‘qiydi.</p>
+  <div class="talk" data-talk='[["fruitfly","think","한결전자(가상)를 골라 봐. 주가는 올랐는데 판정은 뭐가 나와?"],["moa","explain","맨 아래 표에 여덟 건 판정을 모아 뒀어요. 실적과 판정이 늘 같은 방향인지 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>Eʼlon <select id="dsel"></select></label></div>
+    <div class="grid2">
+      <div><b>1-funksiya · Materiallar to‘plami</b><div class="out" id="cur" style="margin-top:6px">Yuklanmoqda…</div></div>
+      <div><b>2-funksiya · Hukm</b><div class="out" id="gb" style="margin-top:6px"></div><div id="arc" style="margin-top:8px"></div></div>
+    </div>
+    <details><summary>Bu sahifa chaqirgan API va javobni ko‘rish</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="tbl" id="alltbl"><tr><th>Eʼlon sanasi</th><th>Kompaniya</th><th>Turi</th><th>3-versiya sarlavhasidagi so‘z</th><th>CAR</th><th>Ball t</th><th>Hukm</th></tr></table></div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI hukmi burchagi</p>
+    <h2 style="margin-top:0">«Zararga o‘tdi» deb yozilgan, nega neytral?</h2>
+    <p>Jadvalda Mirsosiriy (virtual)ni ko‘ring. 3-versiya boti sarlavhasi «sof foyda zararga o‘tdi» edi, lekin hukm neytral (t = −1,39). Nurbio (virtual) natijasi yaxshi yangilik, ammo 2,15 bali 1,96 chegarasidan zo‘rg‘a o‘tdi.</p>
+    <div class="talk" data-talk='[["jupanbot","think","적자전환이면 무조건 배드 뉴스 아니었어요? 판별기가 고장 난 것 같은데요."],["fruitfly","explain","순손실은 0.9억원뿐이고 매출·영업이익은 늘었지. 시장은 제목의 낱말보다 내용을 봤을 수 있어."],["doctor","explain","두 가지를 함께 확인하는 습관이 중요해요. 기사 낱말이 주는 인상과 시장 반응이 다르면 둘 중 하나를 다시 봐야 해요. 그리고 2.15처럼 기준선 바로 위의 값은 「굿」이라고 단정하기보다 「약한 굿」으로 읽는 편이 안전합니다."]]'></div>
+    <p>Hukm balli «odatdagi tebranishga nisbatan qancha katta bo‘ldi» degan narsani ko‘rsatadi, kompaniya yaxshi yoki yomonligini aytmaydi.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API spetsifikatsiyasi</p>
+  <h2>Endpointlar</h2>
+  <p class="desc">Barcha <code>/api/</code> so‘rovlarida <code>X-API-Key</code> sarlavhasi yoki <code>key</code> so‘rov parametri kerak (namuna kaliti <code>demo-key-bigkinds</code>). Kalit bo‘lmasa 401 qaytaradi.</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>So‘rov</th><th>Qaytaradigan narsa</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>Virtual kompaniyalar 6 ta (bozor, hajm, soha)</td></tr>
+    <tr><td>GET /api/v1/disclosures?code=</td><td>Namunaviy eʼlonlar ro‘yxati</td></tr>
+    <tr><td>GET /api/v1/learn?n=</td><td>n ta namunaviy maqola bo‘yicha o‘rganish natijasi (ko‘rsatkichlar tartibi, birliklar, so‘z chegarasi, sarlavha shabloni)</td></tr>
+    <tr><td>GET /api/v1/articles/{id}?version=1|2|3</td><td>Shu versiyadagi bot yozgan maqola, grafik va xatolar ro‘yxati</td></tr>
+    <tr><td>GET /api/v1/articles/{id}/versions</td><td>Uch versiya bir vaqtda</td></tr>
+    <tr><td>GET /api/v1/curation/groups</td><td>Eʼlon besh to‘plami</td></tr>
+    <tr><td>GET /api/v1/curation/{id}</td><td>1-funksiya · Maqola uchun materiallar to‘plami</td></tr>
+    <tr><td>GET /api/v1/goodbad · /api/v1/goodbad/{id}</td><td>2-funksiya · Yaxshi/yomon hukmi (umumiy · bitta eʼlon va kunlik g‘ayritabiiy daromadlilik)</td></tr>
+    <tr><td>GET /api/v1/prices/{code}?days=</td><td>Kunlik narx</td></tr>
+  </table></div>
+  <details><summary>Javob namunasi (1-funksiya)</summary><pre class="code">{
+ "group": "실적발표", "item": "사업 실적",
+ "facts": [{"field": "영업이익", "cur_text": "23.1억원", "word": "흑자전환"}, …],
+ "compare": {"what": "영업이익률(영업이익 ÷ 매출액)", "mine": 12.5, "peer_avg": 9.5},
+ "market": {"close": 27025, "change_pct": 5.58, "volume_x5d": 4.87},
+ "goodbad": {"label": "GOOD", "car": 4.941, "t": 2.15},
+ "suggested_headline": "누리바이오(가상), 3분기 영업이익 흑자전환… 23.1억원"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Test</p>
+  <h2>Uch savol bilan xulosa</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. Eʼlondan keyin aksiya 3% ko‘tarildi, bozor modeli kutgan ulush 2% bo‘lsa, g‘ayritabiiy daromadlilik qancha?</p>
+      <button>3%</button><button>1%</button><button>5%</button>
+      <p class="ex" hidden>Haqiqiy 3% − kutilgan 2% = 1% — eʼlon sababli ko‘proq harakat qilgan ulush.</p></div>
+    <div class="q" data-answer="2"><p>2. β = 1,2 bo‘lgan aksiya bozor 1% ko‘tarilganda odatda qancha ko‘tariladi?</p>
+      <button>0.2%</button><button>1%</button><button>1.2%</button>
+      <p class="ex" hidden>β — to‘g‘ri chiziqning qiyaligi. 1,2 × 1% = 1,2%.</p></div>
+    <div class="q" data-answer="0"><p>3. Hukm balli t = −1,39 bo‘lsa?</p>
+      <button>Neytral — odatdagi tebranish ichida</button><button>Yomon yangilik</button><button>Yaxshi yangilik</button>
+      <p class="ex" hidden>−1,96 dan katta va +1,96 dan kichik, demak neytral.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Tarixiy yozuv</p>
+  <h2>Robot-muxbir endi muxbirga yordam beradi</h2>
+  <p class="desc">2017-yilgi BigKinds qo‘llanilishi bo‘yicha taqdimot hujjatida ochiqlash mumkin bo‘lgan mazmun ko‘chirildi.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Band</th><th>Tarixiy yozuv</th></tr>
+    <tr><td>Xizmat yo‘nalishi</td><td>Yig‘ilgan ma’lumotga asoslanib muxbirlar uchun API xizmati. Maqola uchun turli ma’lumotlarni qulay va tez, maxsus yetkazib berish</td></tr>
+    <tr><td>Ma’lumot manbalari</td><td>Koskom OpenAPI, Moliya nazorati xizmatining elektron eʼlonlari (DART), birja eʼlonlari (KIND), venchur ma’lumotlari, yangiliklar</td></tr>
+    <tr><td>1-funksiya</td><td>Birja maqolasi uchun ma’lumot kuratsiyasi: hisobot · boshqaruv va mulk tuzilmasi · investitsiya va kapital o‘zgarishi · muhim voqea · boshqaruv faoliyati</td></tr>
+    <tr><td>2-funksiya</td><td>Yaxshi/yomon yangilik ajratish: eʼlon chiqqanda narx o‘zgarishiga qarab hukm</td></tr>
+  </table></div>
+  <p class="src">O‘sha paytdagi hukm qoidalarining aniq raqamlari ochiq manbalarda qolmagan, shuning uchun qayta amalga oshirishda keng qo‘llaniladigan bozor modeli va ±1,96 chegarasi ishlatildi.</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Mahalliy ishga tushirish</p>
+  <h2>API serverni o‘z kompyuteringizda ishga tushiring</h2>
+  <p class="desc">Faqat Python 3.9 yoki undan yuqori bo‘lsa kifoya. Qo‘shimcha o‘rnatish kerak emas.</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot goodbad              # sakkizta eʼlon hukm jadvali
+python -m newsbot serve --port 8170    # API server
+curl -H "X-API-Key: demo-key-bigkinds" http://localhost:8170/api/v1/curation/D20171101001
+python -m unittest discover -s tests   # testlar</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Bilim indeksi</p>
+  <div class="kg"><span>#ma’lumotkuratsiyasi</span><span>#eʼlontoifalash</span><span>#voqeatadqiqoti</span><span>#bozormodeli</span><span>#gʻayritabiiydaromadlilik</span><span>#yigʻilganGAR</span><span>#beta</span><span>#standartogʻish</span><span>#yaxshiyomonyangilik</span><span>#muxbirlarAPI</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","재료 묶음 여덟 개, 배송 완료!"],["doctor","happy","여기까지가 2017년 사업의 결과물이에요. 마지막 편에서 그 뒤 이야기와 M-Robo를 소개할게요."]]'></div>
+<p><a href="../05_mrobo/">→ 05 · Natijalar va undan keyingi hikoya hamda M-Robo</a></p>
+</main>
+
+<footer><div class="wrap">Muallif · Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (MChJ) M-Robo<br>
+2017-yilgi Koreya matbuot fondining yangilik katta ma’lumotlari startap qo‘llab-quvvatlash dasturi natijasi, o‘sha paytdagi manba kodi asosida qayta amalga oshirilib taqdim etilmoqda. Kompaniya nomi yonida (virtual) yozilgan barcha ma’lumotlar namunaviy bo‘lib, investitsiya tavsiyasi emas.</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),cur=document.getElementById('cur'),gb=document.getElementById('gb'),arc=document.getElementById('arc'),raw=document.getElementById('raw');
+  var WORD={};
+  Promise.all([Lab.getJSON('../api/v1/disclosures.json'),Lab.getJSON('../api/v1/goodbad.json')]).then(function(r){
+    r[0].items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'Ulush o‘zgarishi':'3-chorak natijalari')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];sel.value=h||'D20171030001';
+    var tb=document.getElementById('alltbl');
+    Promise.all(r[1].items.map(function(j){return Lab.getJSON('../api/v1/curation/'+j.id+'.json');})).then(function(bs){
+      r[1].items.forEach(function(j,i){var b=bs[i],w=b.suggested_headline.match(/(급증|증가|소폭 증가|소폭 감소|감소|급감|흑자전환|적자전환|지속|늘려|줄여)/);
+        var tr=document.createElement('tr');[j.date,j.name,j.type==='STAKE'?'Ulush':'Natija',w?w[1]:'',(j.car>0?'+':'')+j.car.toFixed(2)+'%',j.t.toFixed(2)].forEach(function(t){tr.appendChild(Lab.el('td','',t));});
+        var td=document.createElement('td');td.appendChild(Lab.el('span','pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':''),j.label_ko));tr.appendChild(td);tb.appendChild(tr);});
+    });
+    sel.addEventListener('change',show);show();
+  }).catch(function(e){cur.textContent='Ma’lumotni o‘qib bo‘lmadi: '+e.message;});
+  function show(){
+    var id=sel.value;
+    Promise.all([Lab.getJSON('../api/v1/curation/'+id+'.json'),Lab.getJSON('../api/v1/goodbad/'+id+'.json')]).then(function(r){
+      var b=r[0],j=r[1],h='';
+      h+='<p><span class="pill ok">'+Lab.esc(b.group)+'</span> '+Lab.esc(b.item)+' · '+Lab.esc(b.company.market+' '+b.company.size+' · '+b.company.sector)+'</p>';
+      h+='<p><b>Tavsiya sarlavhasi</b><br>'+Lab.esc(b.suggested_headline)+'</p><table class="tbl">';
+      b.facts.forEach(function(f){h+=f.field==='Ulush'?'<tr><td>'+Lab.esc(f.holder+' ('+f.role+')')+'</td><td>'+f.before+'% → '+f.after+'% ('+(f.diff_pp>0?'+':'')+f.diff_pp+'%p, '+Lab.esc(f.reason)+')</td></tr>'
+        :'<tr><td>'+Lab.esc(f.field)+'</td><td>'+Lab.esc(f.cur_text)+' · '+(f.rate==null?'':Math.abs(f.rate)+'% ')+Lab.esc(f.word)+'</td></tr>';});
+      h+='</table>';
+      if(b.compare)h+='<p style="font-size:14px">'+Lab.esc(b.compare.what)+': bu kompaniya '+b.compare.mine+'% · boshqalar '+b.compare.peers+'ta o‘rtacha '+b.compare.peer_avg+'%</p>';
+      h+='<p style="font-size:14px">Eʼlon kuni yopilish narxi '+b.market.close.toLocaleString('ko-KR')+'so‘m ('+(b.market.change_pct>0?'+':'')+b.market.change_pct+'%), 5 kunlik o‘rtacha savdo hajmining '+b.market.volume_x5d+'barobari</p>';
+      cur.innerHTML=h;
+      gb.innerHTML='<p style="font-size:20px;margin:0"><span class="pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':'')+'" style="font-size:16px">'+j.label_ko+'</span> Ball t = '+j.t.toFixed(2)+'</p><p style="font-size:14px;margin:6px 0 0">CAR '+(j.car>0?'+':'')+j.car.toFixed(2)+'% · β '+j.beta+' · σ '+j.sigma+'% · me’yor '+Lab.esc(j.rule)+'</p>';
+      arc.innerHTML=Lab.barChart(j.path.map(function(p){return p.k===0?'Kun':(p.k>0?'+':'')+p.k;}),j.path.map(function(p){return p.ar;}),{label:'Kunlik g‘ayritabiiy daromadlilik (%)',colors:j.path.map(function(p){return p.k>=0&&p.k<=2?(p.ar>=0?'#1f8a4c':'#c0392b'):'#b8c2d6';})})+'<p style="font-size:13px;color:var(--sub);margin:4px 0 0">Kunlik g‘ayritabiiy daromadlilik (%). To‘q ustunlar (eʼlon kuni — +2 kun) yig‘indisi CAR</p>';
+      raw.textContent='GET /api/v1/curation/'+id+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(b,null,1);
+    }).catch(function(e){cur.textContent='Ma’lumotni o‘qib bo‘lmadi: '+e.message;});
+  }
+})();
+</script>
+</body>
+</html>

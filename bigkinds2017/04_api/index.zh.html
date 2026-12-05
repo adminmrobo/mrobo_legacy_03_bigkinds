@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为记者准备的API — 数据策展与好/坏新闻判定 · BigKinds 2017</title>
+<meta name="description" content="通过一则公告打包送达新闻素材的策展API，以及根据公告后股价变动判定好消息/坏消息的服务介绍。依据当时的源代码重新实现。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="为记者准备的API — 策展与好/坏新闻判定">
+<meta property="og:description" content="为新闻写作便捷快速地定制配送各类数据">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_04.webp">
+<link rel="stylesheet" href="../../assets/lab.css">
+<script src="../../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BigKinds 2017 · 04 API</b>
+<nav><a href="#summary">三句话总结</a><a href="#flow">整体框架</a><a href="#curation">策展</a><a href="#goodbad">好/坏新闻</a><a href="#demo">亲自试试</a><a href="#api">API说明</a><a href="#run">运行</a><a href="../">← 目录</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">04 · M-Robo News Bot API service</span>
+  <h1>为记者准备的API<br>定制配送新闻素材，并帮忙分辨是不是好消息</h1>
+  <p class="lead">机器人记者积累的数据，现在要交还给人类记者。功能1是为新闻写作做数据策展，功能2则根据公告后的股价变动来分辨好消息和坏消息。</p>
+  <img class="cover" src="img/cover_04.webp" alt="把数据包裹递给记者的实习生西娅，和指着股价图的果蝇研究员" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:explain" alt="博士"><img data-crew="haru:think" alt="助手 Haru"><img data-crew="fruitfly:explain" alt="果蝇研究员"><img data-crew="jupanbot:cheer" alt="算盘宝"><img data-crew="sia:happy" alt="实习生西娅"><img data-crew="moa:explain" alt="实习生茉雅"></div>
+  <p class="note-origin">本服务介绍的是(株)M-Robo在2017年韩国言论振兴财团新闻大数据初创企业支持项目中设计的记者用API。<b>它依据当时的源代码重新实现，</b>公告与行情数据为虚构企业的示例值。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初次到访者 — 三句话看懂本页</b>
+    <ol>
+      <li><b>做什么：</b>发送一个公告编号，就会一次返回 ① 分类 ② 核心数字与增减 ③ 比较对象 ④ 股价反应 ⑤ 好/坏判定 ⑥ 推荐标题。</li>
+      <li><b>为什么重要：</b>减少记者在公告原文、去年数字和行情窗口之间来回核对的时间，让中小型股新闻有了写作余力。</li>
+      <li><b>在工作中：</b>先用“这份公告在市场上是否被视为好消息”这一个数字（判定分数）看清楚，再决定报道的方向。</li>
+    </ol>
+    <p style="margin:10px 0 0">不懂代码和公式也能读完。</p>
+    <details><summary>英文缩写解释</summary>
+      <p>API = 程序之间交换数据的窗口 · AR = 异常收益率（比平时预期多出的变动部分） · CAR = 累计异常收益率 · α(阿尔法) = 与市场无关、平时就会产生的收益率 · β(贝塔) = 市场涨跌1%时，个股的变动幅度 · σ(西格玛) = 平时波动的大小（标准差）</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">登场人物</p>
+  <h2>今天研究室的成员们</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>博士</b><span>负责讲解的老师。先从“与平时相比”这个思路讲起。</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>助手 Haru</b><span>看到希腊字母会有点怵，但会一直追问到底。</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>算盘宝</b><span>股价一涨就坚信是好消息的急性子分析师。</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>果蝇研究员</b><span>一定会问“那天是不是整个市场都涨了？”的人。</span></div></div>
+    <div class="crew"><img data-crew="sia:explain" alt=""><div><b>实习生西娅</b><span>负责找出公告与行情并装入数据包的策展人员。</span></div></div>
+    <div class="crew"><img data-crew="moa:happy" alt=""><div><b>实习生茉雅</b><span>负责把判定结果整理成表格的记录人员。</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">为什么是API</p>
+  <h2>把机器人记者积累的东西，交给人类记者</h2>
+  <div class="talk" data-talk='[["doctor","explain","로봇기자는 공시를 읽고, 지난해와 비교하고, 시세를 붙이는 일을 매일 해 왔어요. 그 중간 결과물이 기자에게도 쓸모가 있지 않을까요?"],["haru","think","기사를 대신 쓰는 게 아니라, 기사 쓸 재료를 챙겨 주는 거네요?"],["sia","happy","택배처럼요! 필요한 데이터를 간편하고 빠르게, 맞춤으로 배송해 드리는 거예요."]]'></div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像把做饭要用的食材处理好、装进一个箱子里送来的半成品配送服务</div>
+    <div><b>在新闻现场</b>实绩季节，数十家公司的公告一起涌来时，直接拿到按公司分好的素材包</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">大图景</p>
+  <h2>两大功能</h2>
+  <p class="desc">功能1负责收集素材，功能2则在这些素材上加上“市场是如何接受的”这一判断。</p>
+  <div class="flow">
+    <a href="#curation"><b>功能1 · 数据策展</b>把公告分成五组，装入素材</a>
+    <a href="#goodbad"><b>功能2 · 好/坏新闻判定</b>公告后股价比平时多动了多少</a>
+    <a href="#demo"><b>亲自试试</b>选择一则公告，同时调用两项功能</a>
+  </div>
+  <p class="src">前一个概念 → <a href="../03_newsbot/">03 证券新闻机器人 第1·2·3版</a> → 本页 → 下一篇 <a href="../05_mrobo/">05 成果与之后的故事</a></p>
+</section>
+
+<section class="step" id="curation">
+  <h3 class="t">功能1 · 为证券新闻写作做数据策展</h3><span class="chip">方法：公告分类 → 素材打包</span>
+  <div class="talk" data-talk='[["doctor","explain","공시 종류는 수십 가지예요. 당시에는 기자가 찾기 쉽게 다섯 묶음으로 나눴어요."],["jupanbot","cheer","그냥 공시 제목으로 검색하면 되지 않아요?"],["moa","explain","같은 일도 공시 제목이 여러 가지예요. 「최대주주등소유주식변동신고서」와 「주식등의대량보유상황보고서」는 제목은 달라도 둘 다 지분 이야기거든요."]]'></div>
+  <figure class="scene"><img src="img/s04_parcel.webp" alt="西娅把一则公告的素材装进分好类的包裹，茉雅则核对检查表" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>西娅把一则公告的素材装进分好类的包裹，茉雅则核对检查表</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>为什么分成五组</h3>
+      <p>① 业绩发布（经营业绩）② 控股与所有权结构（股权变动、关联公司、合并分立）③ 投资与资本变动（债券发行、资本变动）④ 重大事件（分红与库存股、诉讼、合同等）⑤ 经营活动（业务与投资决定）。</p>
+      <p>这样设计是为了让记者能够按主题查找，比如“把今天的股权变动消息都列出来”。重新实现的服务器会真正生成①和②的素材包。</p>
+      <p class="easy">简单说：像超市货架把蔬菜、肉类、海鲜分开摆放一样</p></div>
+    <div class="box"><h3>包含的内容</h3>
+      <p>公告基本信息 · 公司（市场、规模、行业）· 核心数字与增减关键词 · 与同期其他公司的比较（营业利润率）· 公告当日股价与成交量 · 好/坏判定 · 第3版机器人推荐的标题 · 来源列表</p>
+      <div class="kpi" style="margin-top:10px"><div><b>5</b><span>公告分组</span></div><div><b>8</b><span>示例公告</span></div><div><b>1次</b><span>调用即可获得的素材</span></div></div></div>
+  </div>
+  <p class="limit">这一阶段的局限：素材是收齐了，但这份公告是好消息还是坏消息，仍需记者来判断。→ 功能2</p>
+</section>
+
+<section class="step" id="goodbad">
+  <h3 class="t">功能2 · 好消息/坏消息判定</h3><span class="chip">方法：用公告发布时的股价变化来判断（市场模型）</span>
+  <div class="talk" data-talk='[["doctor","explain","한결전자(가상)는 공시 뒤 사흘 동안 주가가 올랐어요. 좋은 소식이었을까요?"],["jupanbot","cheer","올랐으니까 당연히 굿 뉴스죠!"],["fruitfly","think","그 사흘 동안 시장 전체도 올랐다면? 한결전자(가상)는 시장을 따라 오른 것뿐일 수도 있어. 「평소 같으면 얼마나 올랐을지」를 빼 봐야 해."]]'></div>
+  <figure class="scene"><img src="img/s04_rain.webp" alt="大家都淋了点雨的那天，只有一个人被淋得湿透 —— 用来比喻公告效应（异常收益率）" width="1200" height="675" loading="lazy" onerror="this.parentNode.remove()"><figcaption>大家都淋了点雨的那天，只有一个人被淋得湿透 —— 用来比喻公告效应（异常收益率）</figcaption></figure>
+  <div class="grid2">
+    <div class="box why"><h3>为什么用这个方法</h3>
+      <p>① 用公告前的平时期间（公告前70~11个交易日）求出“市场每涨跌1%，这只股票涨跌多少”的直线。② 从公告后的实际收益率中减去该直线预测的部分。剩下的就是因公告而额外变动的部分（异常收益率）。③ 从公告当日加总到两天之后，若与平时的波动相比足够大，就判定为好消息或坏消息。</p>
+      <p>这里为了简化只做了基本处理。如果同一天有其他消息重叠，其影响也会一并纳入考虑。</p>
+      <p class="easy">简单说：大家都淋了雨的那天，只有一个人浑身湿透，才会判断为“发生了特别的事”</p></div>
+    <div class="box math"><h3>不擅长数学公式的助手替大家发问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>α、β、σ……一下子出现了三个希腊字母。请一个一个讲给我听。</div></div>
+      <span class="f">预期收益率 = α + β × 市场收益率<br>异常收益率 AR = 实际 − 预期<br>CAR = 公告当日、次日、两天后的 AR 之和<br>判定分数 t = CAR ÷ (σ × √3)</span>
+      <table><tr><th>片段</th><th>阅读方法与含义</th></tr>
+        <tr><td>α</td><td>“阿尔法”。市场不动时也会产生的平时收益率（直线的 y 截距）</td></tr>
+        <tr><td>β</td><td>“贝塔”。市场涨跌1%时，这只股票的变动幅度（直线的斜率）</td></tr>
+        <tr><td>σ</td><td>“西格玛”。平时期间偏离直线的程度（标准差）</td></tr>
+        <tr><td>√3</td><td>“根号3”。加了三天，所以波动也放大为√3倍</td></tr>
+        <tr><td>±1.96</td><td>按标准，平时100次里大约只有5次会偏离到这种程度以上</td></tr></table>
+      <p><b>用数字试算</b>Saebyeok Games(虚构)：CAR = +9.74%，σ = 1.229%。t = 9.74 ÷ (1.229 × 1.732) = 9.74 ÷ 2.129 ≈ <b>4.57</b>。大于1.96，所以是好消息。</p>
+      <p class="easy">用学校数学来看：一次函数 y = ax + b（α 为 b，β 为 a），以及平均值与标准差</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>直线是“平时”，偏离直线的部分就是“公告效应”，对吧！</div></div>
+    </div>
+  </div>
+  <p>判定分数4.57在工作中意味着“这份业绩被市场接受的程度，远超平时波动所能解释的范围”。</p>
+  <p class="limit">这一阶段的局限：判定要等公告后两天才能确定。公告刚出来的快讯就用第3版机器人的当日股价段落来写。</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">亲自试试</p>
+  <h2>选择一则公告，就会同时得到素材包和判定结果</h2>
+  <p class="desc">页面读取的是服务器生成的响应快照（<code>api/v1/</code>）。</p>
+  <div class="talk" data-talk='[["fruitfly","think","한결전자(가상)를 골라 봐. 주가는 올랐는데 판정은 뭐가 나와?"],["moa","explain","맨 아래 표에 여덟 건 판정을 모아 뒀어요. 실적과 판정이 늘 같은 방향인지 보세요."]]'></div>
+  <div class="lab">
+    <div class="ctl"><label>公告 <select id="dsel"></select></label></div>
+    <div class="grid2">
+      <div><b>功能1 · 素材包</b><div class="out" id="cur" style="margin-top:6px">加载中…</div></div>
+      <div><b>功能2 · 判定</b><div class="out" id="gb" style="margin-top:6px"></div><div id="arc" style="margin-top:8px"></div></div>
+    </div>
+    <details><summary>本页调用的API与响应查看</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="tbl" id="alltbl"><tr><th>公告日</th><th>公司</th><th>类型</th><th>第3版标题的关键词</th><th>CAR</th><th>分数 t</th><th>判定</th></tr></table></div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI判断角</p>
+    <h2 style="margin-top:0">“转亏为盈”的标题为什么是中性？</h2>
+    <p>请看表中的Mirso Materials(虚构)。第3版机器人的标题是“净利润转亏”，但判定却是中性（t = −1.39）。Nurybio(虚构)的业绩是好消息，但分数2.15只勉强超过1.96的基准线。</p>
+    <div class="talk" data-talk='[["jupanbot","think","적자전환이면 무조건 배드 뉴스 아니었어요? 판별기가 고장 난 것 같은데요."],["fruitfly","explain","순손실은 0.9억원뿐이고 매출·영업이익은 늘었지. 시장은 제목의 낱말보다 내용을 봤을 수 있어."],["doctor","explain","두 가지를 함께 확인하는 습관이 중요해요. 기사 낱말이 주는 인상과 시장 반응이 다르면 둘 중 하나를 다시 봐야 해요. 그리고 2.15처럼 기준선 바로 위의 값은 「굿」이라고 단정하기보다 「약한 굿」으로 읽는 편이 안전합니다."]]'></div>
+    <p>判定分数只表示“相对于平时的波动有多大”，并不能告诉你公司是好是坏。</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API说明</p>
+  <h2>端点</h2>
+  <p class="desc">所有 <code>/api/</code> 请求都需要请求头 <code>X-API-Key</code> 或查询参数 <code>key</code>（演示密钥 <code>demo-key-bigkinds</code>）。没有密钥则返回401。</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>请求</th><th>返回内容</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>6家虚构企业（市场、规模、行业）</td></tr>
+    <tr><td>GET /api/v1/disclosures?code=</td><td>示例公告列表</td></tr>
+    <tr><td>GET /api/v1/learn?n=</td><td>学习n篇示例新闻后的结果（项目排序、单位、词语边界、标题模板）</td></tr>
+    <tr><td>GET /api/v1/articles/{id}?version=1|2|3</td><td>该版本机器人写的新闻及图表与错误清单</td></tr>
+    <tr><td>GET /api/v1/articles/{id}/versions</td><td>一次获取三个版本</td></tr>
+    <tr><td>GET /api/v1/curation/groups</td><td>五组公告</td></tr>
+    <tr><td>GET /api/v1/curation/{id}</td><td>功能1 · 为新闻写作准备的素材包</td></tr>
+    <tr><td>GET /api/v1/goodbad · /api/v1/goodbad/{id}</td><td>功能2 · 好/坏判定（整体 · 单条及按日异常收益率）</td></tr>
+    <tr><td>GET /api/v1/prices/{code}?days=</td><td>日线行情</td></tr>
+  </table></div>
+  <details><summary>响应示例（功能1）</summary><pre class="code">{
+ "group": "业绩发布", "item": "经营业绩",
+ "facts": [{"field": "营业利润", "cur_text": "23.1亿韩元", "word": "转亏为盈"}, …],
+ "compare": {"what": "营业利润率（营业利润 ÷ 销售额）", "mine": 12.5, "peer_avg": 9.5},
+ "market": {"close": 27025, "change_pct": 5.58, "volume_x5d": 4.87},
+ "goodbad": {"label": "GOOD", "car": 4.941, "t": 2.15},
+ "suggested_headline": "Nurybio(虚构)第3季度营业利润转亏为盈……23.1亿韩元"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">测验</p>
+  <h2>用三个问题做总结</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 公告后股价上涨了3%，同期市场模型预期的部分为2%，那么异常收益率是多少？</p>
+      <button>3%</button><button>1%</button><button>5%</button>
+      <p class="ex" hidden>实际3% − 预期2% = 1%，这就是因公告而额外变动的部分。</p></div>
+    <div class="q" data-answer="2"><p>2. β = 1.2 的股票，在市场上涨1%时，平时大约会涨多少？</p>
+      <button>0.2%</button><button>1%</button><button>1.2%</button>
+      <p class="ex" hidden>β是直线的斜率。1.2 × 1% = 1.2%。</p></div>
+    <div class="q" data-answer="0"><p>3. 判定分数 t 为 −1.39，意味着什么？</p>
+      <button>中性 — 仍在平时波动范围之内</button><button>坏消息</button><button>好消息</button>
+      <p class="ex" hidden>大于 −1.96 且小于 +1.96，所以是中性。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">当时的记录</p>
+  <h2>机器人新闻，现在开始帮助记者</h2>
+  <p class="desc">这里只摘录了2017年BigKinds应用案例发布资料中可以公开的内容。</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>项目</th><th>当时的记录</th></tr>
+    <tr><td>服务方向</td><td>以积累的数据为基础，提供为记者准备的API服务。为新闻写作便捷快速地定制配送各类数据</td></tr>
+    <tr><td>数据来源</td><td>KOSCOM OpenAPI、金融监督院电子公示(DART)、交易所公示(KIND)、风险企业信息、新闻</td></tr>
+    <tr><td>功能1</td><td>为证券新闻写作做数据策展：业绩发布 · 控股与所有权结构 · 投资与资本变动 · 重大事件 · 经营活动</td></tr>
+    <tr><td>功能2</td><td>好消息/坏消息判定：以企业公告发布时的股价变化来判断</td></tr>
+  </table></div>
+  <p class="src">当时判定规则的具体参数未留存于公开资料中，因此本次重新实现时采用了广泛使用的市场模型与 ±1.96 的标准。</p>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">实际运行</p>
+  <h2>在自己的电脑上启动API服务器</h2>
+  <p class="desc">只需 Python 3.9 或以上版本，无需额外安装。</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot goodbad              # 八条公告的判定表
+python -m newsbot serve --port 8170    # API服务器
+curl -H "X-API-Key: demo-key-bigkinds" http://localhost:8170/api/v1/curation/D20171101001
+python -m unittest discover -s tests   # 测试</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知识索引</p>
+  <div class="kg"><span>#数据策展</span><span>#公告分类</span><span>#事件研究</span><span>#市场模型</span><span>#异常收益率</span><span>#累计异常收益率</span><span>#贝塔</span><span>#标准差</span><span>#好消息坏消息</span><span>#记者用API</span></div>
+</section>
+
+<div class="talk" data-talk='[["sia","happy","재료 묶음 여덟 개, 배송 완료!"],["doctor","happy","여기까지가 2017년 사업의 결과물이에요. 마지막 편에서 그 뒤 이야기와 M-Robo를 소개할게요."]]'></div>
+<p><a href="../05_mrobo/">→ 05 · 成果与之后的故事，以及 M-Robo</a></p>
+</main>
+
+<footer><div class="wrap">作者 · 安相善 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (株)M-Robo<br>
+根据2017年韩国言论振兴财团新闻大数据初创企业支持项目的成果，依据当时的源代码重新实现并介绍。公司名后带(虚构)的数据均为示例，不构成投资建议。</div></footer>
+
+<script>
+(function(){
+  var sel=document.getElementById('dsel'),cur=document.getElementById('cur'),gb=document.getElementById('gb'),arc=document.getElementById('arc'),raw=document.getElementById('raw');
+  var WORD={};
+  Promise.all([Lab.getJSON('../api/v1/disclosures.json'),Lab.getJSON('../api/v1/goodbad.json')]).then(function(r){
+    r[0].items.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' · '+(x.type==='STAKE'?'股权变动':'第3季度业绩')+' ('+x.date+')';sel.appendChild(o);});
+    var h=(location.hash.match(/id=(D\d{11})/)||[])[1];sel.value=h||'D20171030001';
+    var tb=document.getElementById('alltbl');
+    Promise.all(r[1].items.map(function(j){return Lab.getJSON('../api/v1/curation/'+j.id+'.json');})).then(function(bs){
+      r[1].items.forEach(function(j,i){var b=bs[i],w=b.suggested_headline.match(/(급증|증가|소폭 증가|소폭 감소|감소|급감|흑자전환|적자전환|지속|늘려|줄여)/);
+        var tr=document.createElement('tr');[j.date,j.name,j.type==='STAKE'?'股权':'业绩',w?w[1]:'',(j.car>0?'+':'')+j.car.toFixed(2)+'%',j.t.toFixed(2)].forEach(function(t){tr.appendChild(Lab.el('td','',t));});
+        var td=document.createElement('td');td.appendChild(Lab.el('span','pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':''),j.label_ko));tr.appendChild(td);tb.appendChild(tr);});
+    });
+    sel.addEventListener('change',show);show();
+  }).catch(function(e){cur.textContent='无法读取数据：'+e.message;});
+  function show(){
+    var id=sel.value;
+    Promise.all([Lab.getJSON('../api/v1/curation/'+id+'.json'),Lab.getJSON('../api/v1/goodbad/'+id+'.json')]).then(function(r){
+      var b=r[0],j=r[1],h='';
+      h+='<p><span class="pill ok">'+Lab.esc(b.group)+'</span> '+Lab.esc(b.item)+' · '+Lab.esc(b.company.market+' '+b.company.size+' · '+b.company.sector)+'</p>';
+      h+='<p><b>推荐标题</b><br>'+Lab.esc(b.suggested_headline)+'</p><table class="tbl">';
+      b.facts.forEach(function(f){h+=f.field==='持股比例'?'<tr><td>'+Lab.esc(f.holder+' ('+f.role+')')+'</td><td>'+f.before+'% → '+f.after+'% ('+(f.diff_pp>0?'+':'')+f.diff_pp+'%p, '+Lab.esc(f.reason)+')</td></tr>'
+        :'<tr><td>'+Lab.esc(f.field)+'</td><td>'+Lab.esc(f.cur_text)+' · '+(f.rate==null?'':Math.abs(f.rate)+'% ')+Lab.esc(f.word)+'</td></tr>';});
+      h+='</table>';
+      if(b.compare)h+='<p style="font-size:14px">'+Lab.esc(b.compare.what)+': 本公司 '+b.compare.mine+'% · 其他 '+b.compare.peers+'家平均 '+b.compare.peer_avg+'%</p>';
+      h+='<p style="font-size:14px">公告当日收盘价 '+b.market.close.toLocaleString('ko-KR')+'韩元 ('+(b.market.change_pct>0?'+':'')+b.market.change_pct+'%)，成交量为近5日平均的 '+b.market.volume_x5d+'倍</p>';
+      cur.innerHTML=h;
+      gb.innerHTML='<p style="font-size:20px;margin:0"><span class="pill '+(j.label==='GOOD'?'ok':j.label==='BAD'?'no':'')+'" style="font-size:16px">'+j.label_ko+'</span> 判定分数 t = '+j.t.toFixed(2)+'</p><p style="font-size:14px;margin:6px 0 0">CAR '+(j.car>0?'+':'')+j.car.toFixed(2)+'% · β '+j.beta+' · σ '+j.sigma+'% · 基准 '+Lab.esc(j.rule)+'</p>';
+      arc.innerHTML=Lab.barChart(j.path.map(function(p){return p.k===0?'当日':(p.k>0?'+':'')+p.k;}),j.path.map(function(p){return p.ar;}),{label:'按日异常收益率(%)',colors:j.path.map(function(p){return p.k>=0&&p.k<=2?(p.ar>=0?'#1f8a4c':'#c0392b'):'#b8c2d6';})})+'<p style="font-size:13px;color:var(--sub);margin:4px 0 0">按日异常收益率(%)。将深色柱（当日~+2日）相加即为 CAR</p>';
+      raw.textContent='GET /api/v1/curation/'+id+'\nX-API-Key: demo-key-bigkinds\n\n'+JSON.stringify(b,null,1);
+    }).catch(function(e){cur.textContent='无法读取数据：'+e.message;});
+  }
+})();
+</script>
+</body>
+</html>

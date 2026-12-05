@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_03_bigkinds_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>以新闻大数据学到的机器人记者 · BIG KINDS 2017</title>
+<meta name="description" content="(株)M-Robo 在 2017 年韩国新闻振兴财团新闻大数据初创企业支援项目中，以 BIG KINDS 教授的证券新闻机器人与记者用 API，依据当时源代码重新实现并予以介绍的五篇文档">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="以新闻大数据学到的机器人记者 (BIG KINDS 2017)">
+<meta property="og:description" content="信息困境 → BIG KINDS 学习 → 新闻机器人第1·2·3次 → 记者用 API → M-Robo">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/img/thumb/cover_hub.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>BIG KINDS 2017</b>
+<nav><a href="#summary">三行摘要</a><a href="#docs">五篇文档</a><a href="#service">服务运行</a><a href="#privacy">原始数据处理</a><a href="../">← M-Robo 遗留项目</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">M-Robo Legacy 03 · 新闻大数据初创企业支援项目 2017</span>
+  <h1>以新闻大数据学到的机器人记者<br>BIG KINDS 教授的证券新闻机器人</h1>
+  <p class="lead">(株)M-Robo 在 2017 年韩国新闻振兴财团新闻大数据初创企业支援项目中，借助 BIG KINDS 的证券新闻教会机器记者写稿。以五篇文档与实际运行的服务介绍这一过程与成果。</p>
+  <img class="cover" src="img/cover_hub.webp" alt="在研究室书桌上阅读报纸堆的小机器人记者，以及在旁观看的博士与助手哈鲁" width="1600" height="900" onerror="this.remove()">
+  <div class="crewrow"><img data-crew="doctor:happy" alt="博士"><img data-crew="haru:cheer" alt="助手 Haru"><img data-crew="sia:happy" alt="实习生西娅"><img data-crew="moa:happy" alt="实习生茉雅"><img data-crew="jupanbot:happy" alt="算盘宝"><img data-crew="fruitfly:explain" alt="果蝇研究员"></div>
+  <p class="note-origin">本系列是介绍服务的文档。画面中的服务是<b>据当时制作的源代码重新实现的</b>，行情与公告为名称后带（虚构）的虚构企业示例值，学习用新闻为实验室亲自撰写的示例新闻。</p>
+</div></div>
+
+<main class="wrap">
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初次阅读的朋友——三行概括本系列</b>
+    <ol>
+      <li><b>内容：</b>展示将公告变成证券新闻的机器人记者，如何通过阅读新闻大数据中的新闻学习撰写新闻的过程。</li>
+      <li><b>为何重要：</b>这是一次尝试，将人类记者无法全部覆盖的中小盘股消息，快速且准确地传递给个人投资者。</li>
+      <li><b>在工作中：</b>「以好的示例教学 → 分版本修改 → 以 API 分开使用」的流程，同样适用于如今的自动写作·AI 服务。</li>
+    </ol>
+    <p style="margin:10px 0 0">即使不懂代码与公式也能读完。建议从第01篇开始按顺序阅读。</p>
+  </div>
+</section>
+
+<section class="blk" id="docs">
+  <p class="kicker">五篇文档</p>
+  <h2>前一篇的局限，成为下一篇的理由</h2>
+  <div class="doclist" style="margin-top:14px">
+    <a href="01_dilemma/"><span class="no">01 · 问题</span><h3>个人投资者的信息困境</h3><p>数据·信息·知识，在信任与理解之间的困境，大盘股与中小盘股的错配。人类记者的计算器。</p></a>
+    <a href="02_teacher/"><span class="no">02 · 学习</span><h3>机器人记者的老师，BIG KINDS</h3><p>从示例新闻中学习项目·单位·词语边界·标题框架。机器人记者的能力随阅读的新闻数量而变化。</p></a>
+    <a href="03_newsbot/"><span class="no">03 · 服务</span><h3>证券新闻机器人第1·2·3次</h3><p>对比同一公告在学习前·中·后时，机器人如何撰写。直到持股比例公告的新闻。</p></a>
+    <a href="04_api/"><span class="no">04 · API</span><h3>面向记者的 API</h3><p>功能1 数据策展，功能2 好/坏新闻判别（市场模型）。端点规格。</p></a>
+    <a href="05_mrobo/"><span class="no">05 · 其后</span><h3>成果与其后的故事，以及 M-Robo</h3><p>2017年成果与聊天机器人计划，通向股票机器人与 Money-Robo 的道路。标注出处的公司介绍与前往 M-Robo 网站。</p></a>
+  </div>
+  <div class="talk" data-talk='[["doctor","explain","01편에서 문제를 정하고, 02편에서 배우고, 03편에서 고치고, 04편에서 나눠 쓰고, 05편에서 그 뒤를 봅니다."],["haru","cheer","그럼 저는 01편부터요!"]]'></div>
+</section>
+
+<section class="blk" id="service">
+  <p class="kicker">实际运行的服务</p>
+  <h2>仅用 Python 到服务器</h2>
+  <p class="desc">需要 Python 3.9 以上，无需额外安装（仅使用标准库）。文档中的「亲自动手」读取的是固定为此服务器响应的副本。</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_03_bigkinds
+cd mrobo_legacy_03_bigkinds/bigkinds2017
+python -m newsbot learn                 # 从18篇示例新闻中学到的内容
+python -m newsbot write D20171108001    # 第3次机器人新闻
+python -m newsbot goodbad               # 好/坏新闻判别
+python -m newsbot serve --port 8170     # API 服务器 (X-API-Key: demo-key-bigkinds)
+python -m unittest discover -s tests    # 测试</pre>
+</section>
+
+<section class="blk" id="privacy">
+  <p class="kicker">原始数据处理</p>
+  <h2>迁移了什么，删去了什么</h2>
+  <div class="grid2">
+    <div class="box"><b>迁移的内容</b><p>问题定义、BIG KINDS 活用方式、新闻机器人各版本状态、API 两个功能、公开的成果与计划。</p></div>
+    <div class="box"><b>删去的内容</b><p>发表人邮箱、团队成员姓名与履历、投资条件、实际公司的公告画面。以虚构企业代替真实公司名称。</p></div>
+  </div>
+  <p class="src">公司介绍依据 <a href="https://money-robo.com/home/money-robo-intro/">Money-Robo 介绍页</a>概括于第05篇。最后链接至 <a href="https://www.m-robo.com/">www.m-robo.com</a>。</p>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知识索引</p>
+  <div class="kg"><span>#BIGKINDS</span><span>#新闻大数据</span><span>#机器人新闻</span><span>#证券新闻机器人</span><span>#企业公告</span><span>#数据策展</span><span>#事件研究</span><span>#韩国言论振兴财团</span><span>#M-Robo</span></div>
+</section>
+<p style="margin-top:30px"><a class="gobtn" href="https://www.m-robo.com/">前往 M-Robo 网站 → www.m-robo.com</a></p>
+</main>
+
+<footer><div class="wrap">撰文 · 安商善（<a href="https://ahnboat.xyz/">ahnboat.xyz</a>）· (株)M-Robo · <a href="https://github.com/adminmrobo/mrobo_legacy_03_bigkinds">GitHub</a><br>
+将 2017 年韩国新闻振兴财团新闻大数据初创企业支援项目的成果，依据当时源代码重新实现后予以介绍。数据均为示例，不构成投资建议。</div></footer>
+</body>
+</html>
